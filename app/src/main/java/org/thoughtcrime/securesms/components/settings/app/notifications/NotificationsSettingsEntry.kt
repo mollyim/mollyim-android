@@ -75,7 +75,7 @@ fun NotificationsSettingsEntry(
   )
 
   val distributorLink = rememberLauncherForActivityResult(
-    contract = remember { UnifiedPushDefaultDistributorLinkActivity.Contract() },
+    contract = remember { UnifiedPushDefaultDistributorLinkActivity.Contract(useDefault = true) },
     onResult = { success -> viewModel.onDistributorLinkResult(success == true) }
   )
 
