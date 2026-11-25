@@ -2686,7 +2686,11 @@ class RegistrationEndToEndTest {
   /** From the Welcome screen: continues to phone number entry, then opts to register without a phone number. */
   private fun startSignalLoginRegistration() {
     goToPhoneNumberEntry()
-    composeTestRule.onNodeWithTag(TestTags.PHONE_NUMBER_REGISTER_WITHOUT_NUMBER_BUTTON).performClick()
+
+    // MOLLY: the purchase CTA is hidden; exercise the upstream flow from its entry route.
+    composeTestRule.runOnUiThread {
+      viewModel.onEvent(RegistrationFlowEvent.NavigateToScreen(RegistrationRoute.SignalLoginPayment))
+    }
   }
 
   /** From the Signal Login payment screen: buys a login, which registers an account with no phone number. */
