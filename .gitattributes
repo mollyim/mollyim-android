@@ -9,3 +9,6 @@
 /feature/*/src/main/res/values-*/strings.xml merge=theirs
 /lib/*/src/main/res/values-*/strings.xml merge=theirs
 /gradle/verification-metadata.xml merge=union
+
+# Hide git-carrier merge state from Git and GitHub PR diffs.
+.hangar/** -diff linguist-generated=true
