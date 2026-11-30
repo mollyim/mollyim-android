@@ -69,36 +69,24 @@ FROM toolchain AS source
 WORKDIR /molly
 COPY . .
 
-FROM source AS deps-overlay
+FROM source AS assemble
 
-# Stage 4: deps-overlay
-# Hook for pre-built dependencies, supplied via named build contexts.
-
-ARG LOA_DEP_LIBSIGNAL=scratch
-COPY --from=${LOA_DEP_LIBSIGNAL} / /molly/prebuilts/
-ARG LOA_DEP_RINGRTC=scratch
-COPY --from=${LOA_DEP_RINGRTC} / /molly/prebuilts/
-
-FROM deps-overlay AS assemble
-
-# Stage 5: assemble
+# Stage 4: assemble
 # Build stage for the project.
-# Can be overridden with a prebuilt image via:
-#  --build-context assemble=docker-image://<image>
 
 RUN make assemble
 
 FROM scratch AS artifacts
 
-# Stage 6: artifacts
+# Stage 5: artifacts
 # Build outputs only, laid out exactly as consumers expect.
 
 COPY --from=assemble /molly/app/build/outputs/apk /apk
 COPY --from=assemble /molly/app/build/outputs/bundle /bundle
 
-FROM deps-overlay AS default
+FROM source AS default
 
-# Stage 7: default
+# Stage 6: default
 # Runnable build environment without prebuilt outputs.
 # Left as the final stage so it becomes the default target.
 
