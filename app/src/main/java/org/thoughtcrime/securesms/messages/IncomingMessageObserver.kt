@@ -25,6 +25,7 @@ import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.signal.network.config.ProxyConfig
 import org.signal.network.config.SignalServiceConfiguration
+import org.signal.storage.keyvalue.isDecisionPending
 import org.signal.storageservice.storage.protos.groups.local.DecryptedGroup
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.R
@@ -40,7 +41,6 @@ import org.thoughtcrime.securesms.jobs.PushProcessMessageErrorJob
 import org.thoughtcrime.securesms.jobs.PushProcessMessageJob
 import org.thoughtcrime.securesms.jobs.RequestGroupV2InfoJob
 import org.thoughtcrime.securesms.keyvalue.SignalStore
-import org.thoughtcrime.securesms.keyvalue.isDecisionPending
 import org.thoughtcrime.securesms.messages.MessageDecryptor.FollowUpOperation
 import org.thoughtcrime.securesms.messages.protocol.BufferedProtocolStore
 import org.thoughtcrime.securesms.net.ConnectivityState
@@ -179,7 +179,7 @@ class IncomingMessageObserver(
     MessageRetrievalThread().start()
 
     val registered = SignalStore.account.isRegistered && !SignalStore.account.isUnauthorizedReceived
-    if (registered && (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.isEnabled)) {
+    if (registered && (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled))) {
       ForegroundService.startIfNotRunning(context)
     }
 
@@ -253,7 +253,7 @@ class IncomingMessageObserver(
     val pushAvailable = SignalStore.account.pushAvailable
     val hasNetwork = internetConnection.isAssumedOnline
     val hasProxy = AppDependencies.networkManager.isProxyEnabled
-    val forceWebsocket = SignalStore.settings.forceWebsocketMode.isEnabled
+    val forceWebsocket = SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled)
     val websocketAlreadyOpen = isConnectionAvailable()
     val clockSkewDetected = ClockSkewDetector.isDetected
     val clockSkew = ClockSkewDetector.skew
@@ -276,7 +276,7 @@ class IncomingMessageObserver(
 
   private fun isConnectionAvailable(): Boolean {
     val hasNetwork = internetConnection.isAssumedOnline
-    return !SignalStore.account.isUnauthorizedReceived && SignalStore.account.isRegistered && (authWebSocket.stateSnapshot == WebSocketConnectionState.CONNECTED || (authWebSocket.shouldSendKeepAlives() && hasNetwork))
+    return !SignalStore.account.isUnauthorizedReceived && SignalStore.account.isRegistered && (authWebSocket.stateSnapshot == WebSocketConnectionState.CONNECTED || (authWebSocket.hasKeepAliveTokens() && hasNetwork))
   }
 
   /** Conditions are evaluated outside of [connectionLock] so notifiers never block on them. We only park if nothing signaled since the version we evaluated against. */
@@ -464,7 +464,7 @@ class IncomingMessageObserver(
       Log.i(TAG, "Initializing! (${this.hashCode()})")
       uncaughtExceptionHandler = this
 
-      sleepTimer = if (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.isEnabled) AlarmSleepTimer(context) else UptimeSleepTimer()
+      sleepTimer = if (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled)) AlarmSleepTimer(context) else UptimeSleepTimer()
 
       canProcessMessages = !SignalStore.registration.restoreDecisionState.isDecisionPending
     }

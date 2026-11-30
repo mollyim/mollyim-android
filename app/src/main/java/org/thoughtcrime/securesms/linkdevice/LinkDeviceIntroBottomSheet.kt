@@ -18,8 +18,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.activityViewModels
-import androidx.navigation.NavController
-import androidx.navigation.fragment.findNavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
@@ -30,7 +28,6 @@ import org.signal.core.ui.compose.ComposeBottomSheetDialogFragment
 import org.signal.core.ui.compose.DayNightPreviews
 import org.signal.core.ui.compose.Previews
 import org.thoughtcrime.securesms.R
-import org.thoughtcrime.securesms.util.navigation.safeNavigate
 
 /**
  * Bottom sheet dialog displayed when users click 'Link a device'
@@ -43,12 +40,13 @@ class LinkDeviceIntroBottomSheet : ComposeBottomSheetDialogFragment() {
 
   @Composable
   override fun SheetContent() {
-    val navController: NavController by remember { mutableStateOf(findNavController()) }
-
+    // MOLLY: the sheet offers scanning or linking without a QR code, marks itself seen, and
+    // dismisses; the add-device screen reacts to the view-model state.
     EducationSheet(
       onClick = { shouldScanQrCode ->
+        viewModel.markQrEducationSheetSeen()
         viewModel.requestLinkWithoutQrCode(!shouldScanQrCode)
-        navController.safeNavigate(R.id.action_linkDeviceIntroBottomSheet_to_addLinkDeviceFragment)
+        dismissAllowingStateLoss()
       }
     )
   }

@@ -315,9 +315,9 @@
     <!-- Bullet point on the delete account screen, shown in place of the plain one when the account has a username. Placeholder is the username. -->
     <string name="DeleteAccountScreen__delete_your_account_info_and_profile_photo_including_your_username_s">ลบข้อมูลบัญชีและรูปโปรไฟล์ของคุณ รวมถึงชื่อผู้ใช้ \"%1$s\"</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, telling the user their account ID and recovery key will be deleted -->
-    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">Delete your account ID and recovery key.</string>
+    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">ลบไอดีบัญชีและกุญแจกู้คืนของคุณ</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, warning the user that the account can\'t be registered again or restored afterwards -->
-    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">You won\'t be able to re-register or restore your account.</string>
+    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">คุณจะไม่สามารถลงทะเบียนบัญชีนี้อีกครั้งหรือกู้คืนบัญชีได้</string>
     <!-- Bullet point on the delete account screen warning the user that the deletion is permanent -->
     <string name="DeleteAccountScreen__this_action_can_not_be_undone">เมื่อดำเนินการแล้วจะไม่สามารถแก้ไขหรือเปลี่ยนแปลงได้</string>
     <!-- Message of the deletion confirmation dialog, shown when the account has a username. Placeholder is the username. -->
@@ -438,8 +438,31 @@
     <string name="preferences_normal">ปกติ</string>
     <!-- Preference summary for compact navigation bar size -->
     <string name="preferences_compact">กะทัดรัด</string>
+
+    <!-- AppearanceSettingsScreen -->
     <!-- Dialog message body explaining that we have to restart the app in order to apply the user\'s new language setting.  -->
     <string name="preferences_language_change_confirmation_message">แอปจะรีสตาร์ทเพื่อเปลี่ยนภาษา</string>
+    <!-- Dialog message body shown when selecting a language that hasn\'t been downloaded yet, notifying the user that a download will happen and then restart. -->
+    <string name="preferences_language_change_download_confirmation_message">Signal จะดาวน์โหลดชุดภาษา จากนั้นจะรีสตาร์ทแอปเพื่อเริ่มใช้งานการตั้งค่าภาษาใหม่นี้</string>
+    <!-- Dialog message shown while a language pack is being downloaded after the user picks a language. -->
+    <string name="preferences_language_change_downloading_message">กำลังดาวน์โหลดชุดภาษา…</string>
+    <!-- Dialog message shown when downloading a language pack fails for a reason that trying again may fix. %1$d is Google Play\'s numeric error code, for example -6, shown so the user can report it. -->
+    <string name="preferences_language_change_download_failed_message">ไม่สามารถดาวน์โหลดชุดภาษา (ข้อผิดพลาด %1$d) โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
+    <!-- Dialog message shown when downloading a language pack fails because the device is out of storage. -->
+    <string name="preferences_language_change_download_failed_storage_message">ไม่สามารถดาวน์โหลดชุดภาษา โปรดเพิ่มพื้นที่จัดเก็บบนอุปกรณ์แล้วลองอีกครั้ง</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the Google Play Store or Google Play services app is missing, or Google Play didn\'t install this copy of Signal. Directs the user to download a universal build with full language support from signal.org. "Google Play" is a product name and "signal.org" is a web address; do not translate either. -->
+    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play ไม่สามารถดาวน์โหลดชุดภาษาสำหรับ Signal เวอร์ชันนี้ได้ โปรดดาวน์โหลดไฟล์ APK จาก signal.org เพื่อใช้ภาษาที่รองรับทั้งหมด</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play Store app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_disabled_message">การดาวน์โหลดชุดภาษาจะดำเนินการผ่าน Google Play ซึ่งถูกปิดใช้งานอยู่บนอุปกรณ์เครื่องนี้ โปรดเปิดใช้งานในการตั้งค่าเพื่อดาวน์โหลดภาษานี้</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play services app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_services_disabled_message">การดาวน์โหลดชุดภาษาจะดำเนินการผ่านบริการ Google Play ซึ่งถูกปิดใช้งานอยู่บนอุปกรณ์เครื่องนี้ โปรดเปิดใช้งานในการตั้งค่าเพื่อดาวน์โหลดภาษานี้</string>
+    <!-- Positive button label on the language pack download failure dialog when the Google Play Store or Google Play services app is turned off. Opens that app\'s page in system settings, where it can be turned on. -->
+    <string name="preferences_language_unavailable_open_settings">เปิดการตั้งค่า</string>
+    <!-- Positive button label on the language pack download failure dialog. Starts the download again. -->
+    <string name="preferences_language_change_download_retry">ลองอีกครั้ง</string>
+    <!-- Positive button label on the language pack download failure dialog when Google Play cannot download the pack. Opens signal.org/android/apk in a browser. -->
+    <string name="preferences_language_unavailable_visit_website">ไปที่เว็บไซต์</string>
+
     <!-- Phone number heading displayed as a screen title -->
     <string name="preferences_app_protection__phone_number">หมายเลขโทรศัพท์</string>
     <!-- Section title above two radio buttons for enabling and disabling phone number display -->
@@ -499,6 +522,10 @@
     <string name="DataAndStorageSettingsFragment__staying_connected_while_in_the_background_will_likely_result_in_increased_battery_usage">การทำงานแบบเชื่อมต่อเสมอในพื้นหลังจะทำให้อุปกรณ์ใช้แบตเตอรี่มากขึ้น อุปกรณ์ส่วนใหญ่มักไม่จำเป็นต้องใช้ตัวเลือกนี้ เราขอแนะนำให้เปิดใช้งานในกรณีที่คุณประสบปัญหาเกี่ยวกับการแจ้งเตือนเท่านั้น</string>
     <!-- Button label that enables the "Stay connected in background" setting from a confirmation dialog -->
     <string name="DataAndStorageSettingsFragment__enable">เปิดใช้งาน</string>
+    <!-- Body of a confirmation dialog shown when a user without Google Play Services tries to disable the "Stay connected in background" setting -->
+    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">อุปกรณ์เครื่องนี้ไม่มีบริการ Google Play หากการตั้งค่านี้ถูกปิดใช้งาน คุณจะไม่ได้รับข้อความในระหว่างที่แอปทำงานอยู่ในพื้นหลัง</string>
+    <!-- Button label that disables the "Stay connected in background" setting from a confirmation dialog -->
+    <string name="DataAndStorageSettingsFragment__continue">ดำเนินการต่อ</string>
   <!-- Setting option that can be selected to default media to be sent as high quality by default -->
   <string name="SentMediaQuality__high">สูง</string>
   <!-- Setting option that can be selected to default media to be sent as standard quality by default -->
@@ -594,7 +621,7 @@
     <!-- PrivacySettingsScreen -->
     <string name="ApplicationPreferenceActivity_you_havent_set_a_passphrase_yet">คุณยังไม่ได้ตั้งวลีรหัสผ่าน</string>
     <string name="ApplicationPreferencesActivity_disable">ปิดใช้งาน</string>
-    <string name="ApplicationPreferencesActivity_disable_passphrase">ปิดใช้งานวลีรหัสผ่านหรือไม่?</string>
+    <string name="ApplicationPreferencesActivity_disable_passphrase">ปิดใช้งานวลีรหัสผ่านหรือไม่</string>
     <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Molly และการแจ้งเตือนข้อความจะถูกปลดล็อกอย่างถาวร</string>
     <string name="PrivacySettingsFragment__app_security">ความปลอดภัยของแอป</string>
     <!-- This refers to the multi-tasking overview (recent apps) from the Android operating system.-->
@@ -623,8 +650,8 @@
     <string name="preferences__change_your_passphrase">เปลี่ยนวลีรหัสผ่านของคุณ</string>
     <!-- Legacy preference menu item to enable a passphrase screen lock that is only available to those who have previously had a passphrase -->
     <string name="preferences__enable_passphrase">เปิดใช้งานการล็อกหน้าจอด้วยวลีรหัสผ่าน</string>
-    <string name="preferences__if_read_receipts_are_disabled_you_wont_be_able_to_see_read_receipts">ถ้าใบตอบรับเมื่ออ่านถูกปิดใช้งาน คุณจะไม่เห็นใบตอบรับเมื่ออ่านที่ส่งมาจากผู้อื่น</string>
-    <string name="preferences__if_typing_indicators_are_disabled_you_wont_be_able_to_see_typing_indicators">ถ้าสัญลักษณ์กำลังพิมพ์อยู่ถูกปิดใช้งาน คุณจะไม่เห็นสัญลักษณ์ว่ากำลังพิมพ์อยู่จากคนอื่น</string>
+    <string name="preferences__if_read_receipts_are_disabled_you_wont_be_able_to_see_read_receipts">หากปิดใช้งานฟีเจอร์การแจ้งว่าอ่านแล้ว คุณจะไม่เห็นสัญลักษณ์การแจ้งว่าอ่านแล้วจากคนอื่น</string>
+    <string name="preferences__if_typing_indicators_are_disabled_you_wont_be_able_to_see_typing_indicators">หากปิดใช้งานสัญลักษณ์ที่บ่งบอกว่าพิมพ์อยู่ คุณจะไม่เห็นสัญลักษณ์ที่บ่งบอกว่าพิมพ์อยู่จากคนอื่น</string>
     <!-- Legacy preference menu item to choose the interval of inactivity before lockout -->
     <string name="preferences__inactivity_timeout_interval">ช่วงระยะเวลาเมื่อไม่มีการใช้งานเกินเวลาที่กำหนด</string>
     <!-- Legacy preference menu item to enable locking of app after inactivity -->
@@ -638,7 +665,7 @@
     <string name="preferences__request_keyboard_to_disable">ขอให้แป้นพิมพ์ปิดใช้งานการเรียนรู้การแนะนำคำ</string>
     <string name="preferences__screen_security">ความปลอดภัยหน้าจอ</string>
     <string name="preferences__this_setting_is_not_a_guarantee">การตั้งค่านี้ไม่ได้รับการรับประกัน และแป้นพิมพ์ของคุณอาจละเลยไป</string>
-    <string name="preferences__typing_indicators">แสดงว่ากำลังพิมพ์</string>
+    <string name="preferences__typing_indicators">สัญลักษณ์ที่บ่งบอกว่าพิมพ์อยู่</string>
     <!-- Subtext below option to launch into phone number privacy settings screen -->
     <string name="preferences_app_protection__choose_who_can_see">เลือกว่าจะให้ใครเห็นหมายเลขโทรศัพท์ของคุณและใช้หมายเลขโทรศัพท์นั้นติดต่อคุณบน Molly ได้</string>
     <!-- Privacy settings payments section title -->
@@ -648,7 +675,7 @@
     <!-- Title of the privacy settings screen -->
     <string name="PrivacySettingsScreen__privacy">ความเป็นส่วนตัว</string>
     <!-- Section header in privacy settings for disappearing message defaults -->
-    <string name="PrivacySettingsScreen__disappearing_messages">ข้อความที่ลบตัวเอง</string>
+    <string name="PrivacySettingsScreen__disappearing_messages">ข้อความที่จะหายไป</string>
     <!-- Row in privacy settings that opens advanced privacy settings -->
     <string name="PrivacySettingsScreen__advanced">ขั้นสูง</string>
     <!-- Confirm button on the dialog explaining payment lock needs a device screen lock; opens the system settings -->
@@ -659,6 +686,30 @@
     <string name="PrivacySettingsScreen__signal">Molly</string>
     <!-- Link after the incognito keyboard disclaimer that opens a support article -->
     <string name="PrivacySettingsScreen__learn_more">เรียนรู้เพิ่มเติม</string>
+    <!-- Section header in privacy settings above the rows for hidden and blocked contacts -->
+    <string name="PrivacySettingsScreen__hidden_and_blocked">ซ่อนและถูกบล็อก</string>
+    <!-- Row label in privacy settings shown when the user has no hidden contacts or no blocked contacts -->
+    <string name="PrivacySettingsScreen__none">ไม่มี</string>
+    <!-- Row title in privacy settings that opens the list of contacts the user has hidden -->
+    <string name="PrivacySettingsScreen__hidden">ถูกซ่อน</string>
+    <!-- Row label in privacy settings showing how many contacts the user has hidden. Placeholder is the count. -->
+    <plurals name="PrivacySettingsScreen__d_hidden_contacts">
+        <item quantity="other">ผู้ติดต่อ %1$d คน</item>
+    </plurals>
+
+    <!-- HiddenContactsScreen -->
+    <!-- Title of the screen listing the contacts the user has hidden -->
+    <string name="HiddenContactsScreen__hidden_contacts">ผู้ติดต่อที่ถูกซ่อน</string>
+    <!-- Explanation at the top of the hidden contacts screen -->
+    <string name="HiddenContactsScreen__hidden_contacts_description">ผู้ติดต่อที่ถูกซ่อนจะไม่ปรากฏในหน้าค้นหา และคุณจะได้รับคำขอส่งข้อความหากผู้ติดต่อส่งข้อความหาคุณ แตะที่ผู้ติดต่อเพื่อยกเลิกการซ่อน</string>
+    <!-- Shown on the hidden contacts screen when the user hasn\'t hidden anyone -->
+    <string name="HiddenContactsScreen__no_hidden_contacts">ไม่มีผู้ติดต่อที่ถูกซ่อน</string>
+    <!-- Dialog title asking whether to unhide a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__unhide_s">ยกเลิกการซ่อน %1$s ใช่หรือไม่</string>
+    <!-- Dialog body explaining what unhiding a contact does -->
+    <string name="HiddenContactsScreen__unhide_body">คนคนนี้จะกลับมาปรากฏในหน้าค้นหาของคุณและจะสามารถเห็นโปรไฟล์ของคุณ</string>
+    <!-- Dialog button that unhides a contact -->
+    <string name="HiddenContactsScreen__unhide">ยกเลิกการซ่อน</string>
 
     <!-- AppSettingsScreen -->
     <!-- String alerting user that backup storage limit has been reached -->
@@ -682,9 +733,9 @@
     <!-- Warning row in app settings shown when the user\'s backups subscription was already redeemed -->
     <string name="AppSettingsScreen__couldnt_redeem_your_backups_subscription">ไม่สามารถใช้งานแพ็กเกจสำรองข้อมูลของคุณได้</string>
     <!-- App settings row that opens donations -->
-    <string name="AppSettingsScreen__donate_to_signal">บริจาคให้ Signal</string>
+    <string name="AppSettingsScreen__donate_to_signal">บริจาคให้ Molly</string>
     <!-- App settings row that opens internal-only preferences -->
-    <string name="AppSettingsScreen__internal_preferences">Internal Preferences</string>
+    <string name="AppSettingsScreen__internal_preferences">ค่ากำหนดภายใน</string>
     <!-- App settings row that opens linked devices -->
     <string name="AppSettingsScreen__linked_devices">อุปกรณ์ที่เชื่อมโยงอยู่</string>
     <!-- App settings row that opens notification settings -->
@@ -706,6 +757,21 @@
 
     <!-- Content description for the back button on the chats settings screen -->
     <string name="ChatsSettingsScreen__go_back">ย้อนกลับ</string>
+
+    <!-- StorageUsageOverview -->
+    <string name="preferences_storage__photos">รูปภาพ</string>
+    <string name="preferences_storage__videos">วิดีโอ</string>
+    <string name="preferences_storage__files">แฟ้ม</string>
+    <string name="preferences_storage__audio">เสียง</string>
+    <!-- Storage usage legend label for the size of the main message database -->
+    <string name="preferences_storage__messages">ข้อความ</string>
+    <!-- Storage usage legend label for the size of downloaded sticker packs -->
+    <string name="preferences_storage__stickers">สติกเกอร์</string>
+    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
+    <string name="preferences_storage__other">อื่นๆ</string>
+    <!-- Shown in place of the total storage size while usage is still being computed -->
+    <string name="preferences_storage__calculating">กำลังคำนวณ…</string>
+    <string name="preferences_storage__review_storage">ดูพื้นที่จัดเก็บ</string>
 
     <!-- TwoFactorVerifyScreen -->
     <!-- Title of the screens where the user verifies one of their two-factor authentication methods -->
@@ -735,13 +801,42 @@
     <!-- Title of the screen for editing your profile name -->
     <string name="EditProfileNameFragment_your_name">ชื่อของคุณ</string>
     <!-- Hint for the first name field when editing your profile name -->
-    <string name="EditProfileNameFragment_first_name">ชื่อตัว</string>
+    <string name="EditProfileNameFragment_first_name">ชื่อจริง</string>
     <!-- Hint for the last name field when editing your profile name -->
-    <string name="EditProfileNameFragment_last_name_optional">ชื่อสกุล (ไม่จำเป็น)</string>
+    <string name="EditProfileNameFragment_last_name_optional">นามสกุล (ไม่จำเป็น)</string>
     <!-- Button that saves your edited profile name -->
     <string name="EditProfileNameScreen__save">บันทึก</string>
     <!-- Snackbar shown when your profile name couldn\'t be saved because of a network problem -->
-    <string name="EditProfileNameScreen__failed_to_save_due_to_network_issues">การบันทึกล้มเหลวเนื่องจากความผิดพลาดของเครือข่าย โปรดลองอีกครั้งภายหลัง</string>
+    <string name="EditProfileNameScreen__failed_to_save_due_to_network_issues">บันทึกไม่สำเร็จเนื่องจากความผิดพลาดของเครือข่าย โปรดลองอีกครั้งภายหลัง</string>
+
+    <!-- KeepMessagesSettingsScreen -->
+    <string name="preferences__keep_messages">เก็บข้อความ</string>
+    <!-- Option for keeping messages forever when managing storage -->
+    <string name="preferences_storage__forever">ตลอดไป</string>
+    <string name="preferences_storage__one_year">1 ปี</string>
+    <string name="preferences_storage__six_months">6 เดือน</string>
+    <string name="preferences_storage__thirty_days">30 วัน</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
+    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">ข้อความที่เก่ากว่าช่วงเวลาที่เลือกจะถูกลบอย่างถาวร</string>
+    <string name="preferences_storage__delete_older_messages">ลบข้อความเก่าหรือไม่</string>
+    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">การดำเนินการนี้จะทำให้ประวัติการส่งข้อความและสื่อในอุปกรณ์ของคุณซึ่งเก่ากว่า %1$s ถูกลบอย่างถาวร</string>
+    <!-- Dialog action that confirms deleting older messages -->
+    <string name="preferences_storage__delete">ลบ</string>
+
+    <!-- ChatLengthLimitSettingsScreen -->
+    <string name="preferences__conversation_length_limit">จำกัดจำนวนข้อความในแชทสูงสุด</string>
+    <plurals name="preferences_storage__s_messages_plural">
+        <item quantity="other">%1$s ข้อความ</item>
+    </plurals>
+    <!-- Option for setting no limit of the length of chat messages -->
+    <string name="preferences_storage__none">ไม่มี</string>
+    <string name="preferences_storage__custom">ค่ากำหนดเอง</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
+    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">ข้อความที่เกินจากจำนวนที่เลือกจะถูกลบอย่างถาวร</string>
+    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
+    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
+        <item quantity="other">นี่จะเป็นการตัดการแสดงแชททั้งหมดโดยถาวร ให้เหลือเพียง %1$s ข้อความล่าสุด</item>
+    </plurals>
 
     <!-- EditAboutScreen -->
     <!-- Title of the screen for editing the about text on your profile -->
@@ -771,7 +866,7 @@
     <!-- Content description for the button that opens the emoji picker for the about text -->
     <string name="EditAboutScreen__choose_emoji">เลือกอีโมจิ</string>
     <!-- Snackbar shown when your about text couldn\'t be saved because of a network problem -->
-    <string name="EditAboutScreen__failed_to_save_due_to_network_issues">การบันทึกล้มเหลวเนื่องจากความผิดพลาดของเครือข่าย โปรดลองอีกครั้งภายหลัง</string>
+    <string name="EditAboutScreen__failed_to_save_due_to_network_issues">บันทึกไม่สำเร็จเนื่องจากความผิดพลาดของเครือข่าย โปรดลองอีกครั้งภายหลัง</string>
 
     <!-- UsernameEditScreen -->
     <!-- Placeholder text for custom discriminator -->
@@ -971,4 +1066,235 @@
     <string name="UsernameLinkSettingsScreen__allow_access">อนุญาตให้เข้าถึง</string>
     <!-- Shown when the camera permission was denied, or permanently denied, and a QR code can\'t be scanned -->
     <string name="UsernameLinkSettingsScreen__camera_needed">Molly จำเป็นต้องได้รับสิทธิ์เข้าถึงกล้องเพื่อสแกนคิวอาร์โค้ด</string>
+
+    <!-- ManageStorageSettingsScreen -->
+    <string name="preferences__storage">พื้นที่จัดเก็บ</string>
+    <string name="preferences_storage__storage_usage">การใช้พื้นที่จัดเก็บ</string>
+    <!-- Setting section title header for storage optimization -->
+    <string name="ManageStorageSettingsFragment__on_device_storage">พื้นที่จัดเก็บของ Molly</string>
+    <!-- Setting row title for storage optimization -->
+    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">เพิ่มประสิทธิภาพพื้นที่จัดเก็บของ Molly</string>
+    <!-- Setting row explanation for storage optimization -->
+    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">ไฟล์สื่อที่ไม่ได้ใช้งานจะถูกออฟโหลด แต่คุณสามารถดาวน์โหลดไฟล์กลับมาจากข้อมูลสำรองได้ทุกเมื่อ</string>
+    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
+    <string name="ManageStorageSettingsFragment_chat_limit">จำกัดข้อความในแชทสูงสุด</string>
+    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_title">ใช้การตั้งค่าการจำกัดข้อความในแชทกับอุปกรณ์ที่เชื่อมโยงอยู่</string>
+    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_description">หากเปิดใช้งาน ระบบจะลบข้อความออกจากอุปกรณ์ที่เชื่อมโยงอยู่ตามการตั้งค่าการจำกัดข้อความในแชทสูงสุด</string>
+    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
+    <string name="ManageStorageSettingsFragment_delete_message_history">ลบประวัติการส่งข้อความ</string>
+    <!-- Dialog title shown when selecting delete message history from manage storage -->
+    <string name="preferences_storage__delete_message_history">ลบประวัติการส่งข้อความใช่หรือไม่</string>
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">การดำเนินการนี้จะทำให้ประวัติการส่งข้อความและสื่อในอุปกรณ์ของคุณถูกลบอย่างถาวร</string>
+    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">การดำเนินการนี้จะทำให้ประวัติการส่งข้อความและสื่อทั้งหมดในอุปกรณ์เครื่องนี้รวมถึงอุปกรณ์ที่เชื่อมโยงอยู่ทุกเครื่องถูกลบอย่างถาวร</string>
+    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">คุณแน่ใจหรือไม่ว่าต้องการลบประวัติการส่งข้อความทั้งหมด</string>
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">ประวัติการส่งข้อความทั้งหมดจะถูกลบอย่างถาวร การดำเนินการนี้ไม่สามารถยกเลิกได้</string>
+    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">ประวัติการส่งข้อความทั้งหมดจะถูกลบออกจากอุปกรณ์ทุกเครื่องอย่างถาวร การกระทำนี้ไม่สามารถยกเลิกได้</string>
+    <string name="preferences_storage__delete_all_now">ลบทั้งหมดเดี๋ยวนี้</string>
+    <!-- Dialog message for paid tier pending dialog -->
+    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">ฟีเจอร์การเพิ่มประสิทธิภาพพื้นที่จัดเก็บจะสามารถใช้งานได้ในกรณีที่มีการชำระค่าแพ็กเกจสำรองข้อมูลที่ปลอดภัยของ Signal การสมัครแพ็กเกจสำรองข้อมูลของคุณยังอยู่ระหว่างดำเนินการและยังไม่ได้เปิดใช้งาน โปรดลองอีกครั้งในภายหลัง</string>
+    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">ไฟล์สื่อจะถูกลบออกจากข้อมูลสำรองบนอุปกรณ์ของคุณ</string>
+    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">การเปิดใช้งานตัวเลือก \"เพิ่มประสิทธิภาพพื้นที่จัดเก็บของ Molly\" จะทำให้ไฟล์สื่อที่เก่าแล้วถูกออฟโหลดจากอุปกรณ์ของคุณ (โดยคุณสามารถดาวน์โหลดไฟล์กลับมาได้ทุกเมื่อ) นอกจากนี้ นี่ยังจะทำให้ไฟล์สื่อที่เก่าแล้วถูกลบออกจากข้อมูลสำรองบนอุปกรณ์ของคุณอีกด้วย</string>
+    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <string name="ManageStorageSettingsFragment__turn_on">เปิดใช้งาน</string>
+
+    <!-- MutedNotificationsScreen -->
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body">ส่งเสียงเรียกหรือแจ้งให้ทราบเมื่อมีการเริ่มต้นการโทรในระหว่างที่แชทนี้ถูกปิดการแจ้งเตือน</string>
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body_global">ส่งเสียงเรียกหรือแจ้งให้ทราบเมื่อมีการเริ่มต้นการโทรในแชทที่ถูกปิดการแจ้งเตือน</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body">แจ้งให้ทราบเมื่อมีคนกล่าวถึงคุณในระหว่างที่แชทนี้ถูกปิดการแจ้งเตือน</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body_global">แจ้งให้ทราบเมื่อมีคนกล่าวถึงคุณในแชทที่ถูกปิดการแจ้งเตือน</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body">แจ้งให้ทราบเมื่อมีคนตอบกลับข้อความของคุณในระหว่างที่แชทนี้ถูกปิดการแจ้งเตือน</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body_global">แจ้งให้ทราบเมื่อมีคนตอบกลับข้อความของคุณในแชทที่ถูกปิดการแจ้งเตือน</string>
+    <!-- Header to describe screen that shows while muted settings -->
+    <string name="MutedNotificationsFragment__while">เมื่อปิดการแจ้งเตือน</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsScreen__calls">การโทร</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsScreen__mentions">การกล่าวถึง</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsScreen__replies">ตอบกลับ</string>
+
+    <!-- NotificationsSettingsScreen -->
+    <!-- Displayed in a toast when we fail to open the ringtone picker -->
+    <string name="NotificationSettingsFragment__failed_to_open_picker">การเปิดตัวเลือกล้มเหลว</string>
+    <!-- Banner title when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__to_enable_notifications">เปิดใช้งานโดยอนุญาตให้ Molly ได้รับสิทธิ์การเข้าถึงเพื่อแสดงการแจ้งเตือน</string>
+    <!-- Banner action when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__turn_on">เปิดใช้งาน</string>
+    <string name="NotificationsSettingsFragment__calls">การโทร</string>
+    <string name="NotificationsSettingsFragment__contact_joins_signal">ผู้ติดต่อเริ่มใช้ Signal</string>
+    <!-- Notification preference summary text -->
+    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">สร้างโปรไฟล์เพื่อรับการแจ้งเตือนจากคนหรือกลุ่มที่คุณเลือกเองเท่านั้น</string>
+    <!-- Notification body to get notified when someone joins Signal -->
+    <string name="NotificationsSettingsFragment__notify_contact">แจ้งเตือนเมื่อผู้ติดต่อบนโทรศัพท์เริ่มใช้ Signal</string>
+    <!-- Option to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset">รีเซ็ตการตั้งค่าการแจ้งเตือน</string>
+    <!-- Dialog to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_body">รีเซ็ตการตั้งค่าการแจ้งเตือนทั้งหมดของแชททุกแชทกลับเป็นค่าเริ่มต้นใช่หรือไม่</string>
+    <!-- Confirmation button to reset dialog -->
+    <string name="NotificationsSettingsFragment__reset_confirm">รีเซ็ต</string>
+    <!-- Option body to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_notifications">รีเซ็ตการตั้งค่าการแจ้งเตือนกลับเป็นค่าเริ่มต้น (รวมถึงการตั้งค่าต่างๆ ที่คุณกำหนดเองในแชท)</string>
+    <!-- Notification header for sounds -->
+    <string name="NotificationsSettingsFragment__sounds">เสียง</string>
+    <string name="NotificationsSettingsFragment__unknown_ringtone">เสียงเรียกเข้าที่ไม่รู้จัก</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="NotificationsSettingsScreen__calls">การโทร</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="NotificationsSettingsScreen__mentions">การกล่าวถึง</string>
+    <!-- Notification preference header -->
+    <string name="NotificationsSettingsScreen__notification_profiles">โปรไฟล์การแจ้งเตือน</string>
+    <string name="NotificationsSettingsScreen__notifications">การแจ้งเตือน</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="NotificationsSettingsScreen__replies">ตอบกลับ</string>
+    <string name="NotificationsSettingsScreen__silent">ไม่ส่งเสียง</string>
+    <!-- Option in settings to turn on unread reminders -->
+    <string name="NotificationsSettingsScreen__unread_reminders">เตือนความจำสำหรับข้อความที่ไม่ได้อ่าน</string>
+    <string name="arrays__default">ค่าเริ่มต้น</string>
+    <string name="arrays__high">สูง</string>
+    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
+    <string name="arrays__max">สูงสุด</string>
+    <string name="arrays__name_and_message">ชื่อและข้อความ</string>
+    <string name="arrays__name_only">ชื่อเท่านั้น</string>
+    <string name="arrays__no_name_or_message">ไม่มีชื่อหรือข้อความ</string>
+    <string name="preferences__blue">น้ำเงิน</string>
+    <!-- Preference header for call notifications -->
+    <string name="preferences__call_notifications">การแจ้งเตือนในการโทร</string>
+    <string name="preferences__change_sound_and_vibration">เปลี่ยนเสียงและการสั่น</string>
+    <string name="preferences__customize">ปรับแต่ง</string>
+    <string name="preferences__cyan">ฟ้าอมเขียว</string>
+    <!-- Preference menu item to use the default sound for notifications -->
+    <string name="preferences__default">ค่าเริ่มต้น</string>
+    <!-- Preference item menu to enable notifications -->
+    <string name="preferences__enable_notifications">เปิดใช้งานการแจ้งเตือน</string>
+    <string name="preferences__fast">เร็ว</string>
+    <string name="preferences__five_times">ห้าครั้ง</string>
+    <string name="preferences__green">เขียว</string>
+    <string name="preferences__led_color">สี LED</string>
+    <string name="preferences__magenta">แดงอมม่วง</string>
+    <string name="preferences__never">ไม่เลย</string>
+    <string name="preferences__normal">ปกติ</string>
+    <string name="preferences__one_time">หนึ่งครั้ง</string>
+    <string name="preferences__orange">ส้ม</string>
+    <string name="preferences__pref_led_blink_title">รูปแบบการกระพริบไฟ LED</string>
+    <string name="preferences__red">แดง</string>
+    <string name="preferences__repeat_alerts">ย้ำเสียงตั้งเตือน</string>
+    <string name="preferences__slow">ช้า</string>
+    <!-- Preference menu item to control the sound of notifications -->
+    <string name="preferences__sound">เสียง</string>
+    <string name="preferences__ten_times">สิบครั้ง</string>
+    <string name="preferences__three_times">สามครั้ง</string>
+    <string name="preferences__two_times">สองครั้ง</string>
+    <string name="preferences__vibrate">สั่น</string>
+    <string name="preferences__white">ขาว</string>
+    <string name="preferences_notifications__in_chat_sounds">เสียงในแชท</string>
+    <!-- Body option in settings to turn on reaction notifications    -->
+    <string name="preferences_notifications__notify_reaction">แจ้งเตือนเมื่อมีการแสดงความรู้สึกต่อข้อความที่คุณส่ง</string>
+    <!-- Body option to turn on unread reminders -->
+    <string name="preferences_notifications__notify_unread">เตือนความจำเป็นครั้งคราวเมื่อคุณมีข้อความที่ยังไม่ได้อ่านในแชทที่ปิดการแจ้งเตือนไว้</string>
+    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
+    <string name="preferences_notifications__priority">ความสำคัญ</string>
+    <!-- Option in settings to turn on reaction notifications -->
+    <string name="preferences_notifications__reaction">การแจ้งเตือนการแสดงความรู้สึก</string>
+    <string name="preferences_notifications__ringtone">เสียงเรียกเข้า</string>
+    <string name="preferences_notifications__show">แสดง</string>
+    <!-- Option in settings to trouble shoot delayed notifications -->
+    <string name="preferences_notifications__troubleshoot">แก้ไขปัญหาเกี่ยวกับการแจ้งเตือน</string>
+    <!-- Preference item to set notification settings when chats are muted -->
+    <string name="preferences_notifications__while_muted">เมื่อปิดการแจ้งเตือน</string>
+
+    <!-- SelectRecipientsScreen -->
+    <!-- Call to action button on contact picker for adding to profile -->
+    <string name="SelectRecipientsFragment__add">เพิ่ม</string>
+    <!-- Title for add recipients to notification profile screen in create flow -->
+    <string name="SelectRecipientsScreen__allowed_notifications">อนุญาตการแจ้งเตือนแล้ว</string>
+
+    <!-- AdvancedPrivacySettingsScreen -->
+    <string name="preferences__advanced">ขั้นสูง</string>
+    <string name="preferences_advanced__always_relay_calls">ส่งต่อการโทรเสมอ</string>
+    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">ส่งต่อสายทั้งหมดผ่านเซิร์ฟเวอร์ Signal เพื่อหลีกเลี่ยงการเปิดเผยที่อยู่ IP ของคนที่คุณติดต่อด้วย การเปิดใช้งานจะลดคุณภาพการโทรลง</string>
+    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
+    <string name="preferences_communication__category_censorship_circumvention">การหลบเลี่ยงการเซ็นเซอร์</string>
+    <!-- Title of the \'censorship circumvention\' toggle switch -->
+    <string name="preferences_communication__censorship_circumvention">การหลบเลี่ยงการเซ็นเซอร์</string>
+    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">หากเปิดใช้ Molly จะพยายามหลบเลี่ยงการเซ็นเซอร์ อย่าเปิดใช้ความสามารถนี้ เว้นแต่ว่าคุณอยู่ในที่ที่ Molly ถูกปิดกั้น</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">การหลบเลี่ยงการเซ็นเซอร์ถูกเปิดใช้ เนื่องจากหมายเลขโทรศัพท์ของบัญชีของคุณ</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">คุณได้ปิดใช้งานการหลบเลี่ยงการเซ็นเซอร์</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
+    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">ไม่จำเป็นต้องใช้การหลบเลี่ยงการเซ็นเซอร์ คุณเชื่อมต่อกับเซิร์ฟเวอร์ Signal อยู่แล้ว</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
+    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">การหลบเลี่ยงการเซ็นเซอร์จะใช้ได้ก็ต่อเมื่อเชื่อมต่อกับอินเทอร์เน็ต</string>
+    <string name="preferences_communication__category_sealed_sender">ผู้ส่งที่ปกปิดตัวตน</string>
+    <string name="AdvancedPrivacySettingsFragment__show_status_icon">แสดงไอคอนสถานะ</string>
+    <string name="AdvancedPrivacySettingsFragment__show_an_icon">แสดงไอคอนในรายละเอียดข้อความเมื่อเป็นข้อความที่ส่งโดยใช้ผู้ส่งที่ปกปิดตัวตน</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone">อนุญาตจากทุกคน</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">เปิดใช้งานผู้ส่งที่ปกปิดตัวตนสำหรับข้อความขาเข้าจากคนที่ไม่ใช่ผู้ติดต่อและคนที่คุณไม่ได้แชร์โปรไฟล์</string>
+    <!-- Preference title for automatic key verification -->
+    <string name="preferences_automatic_key_verification">การตรวจสอบคีย์อัตโนมัติ</string>
+    <!-- Preference summary for automatic key verification -->
+    <string name="preferences_automatic_key_verification_body">หากเปิดใช้งาน Molly จะพยายามตรวจยืนยันการเข้ารหัสของแชทส่วนตัวโดยอัตโนมัติ</string>
+
+    <!-- ExpireTimerSettingsScreen -->
+    <!-- Title of the screen for choosing a disappearing messages timer -->
+    <string name="ExpireTimerSettingsScreen__disappearing_messages">ข้อความที่จะหายไป</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">เมื่อเปิดใช้งาน ข้อความใหม่ที่ส่งและได้รับในแชทใหม่ที่คุณเป็นคนเริ่มจะหายไปหลังจากที่ได้เห็นแล้ว</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">เมื่อเปิดใช้งาน ข้อความใหม่ที่ส่งและได้รับในแชทนี้จะหายไปหลังจากที่ได้เห็นแล้ว</string>
+    <string name="ExpireTimerSettingsFragment__off">ปิด</string>
+    <string name="ExpireTimerSettingsFragment__4_weeks">4 สัปดาห์</string>
+    <string name="ExpireTimerSettingsFragment__1_week">1 สัปดาห์</string>
+    <string name="ExpireTimerSettingsFragment__1_day">1 วัน</string>
+    <string name="ExpireTimerSettingsFragment__8_hours">8 ชั่วโมง</string>
+    <string name="ExpireTimerSettingsFragment__1_hour">1 ชั่วโมง</string>
+    <string name="ExpireTimerSettingsFragment__5_minutes">5 นาที</string>
+    <string name="ExpireTimerSettingsFragment__30_seconds">30 วินาที</string>
+    <string name="ExpireTimerSettingsFragment__custom_time">กำหนดเวลาเอง</string>
+    <string name="ExpireTimerSettingsFragment__save">บันทึก</string>
+
+    <!-- AccountSettingsScreen -->
+    <!-- Snackbar shown after the user creates a PIN -->
+    <string name="AccountSettingsScreen__pin_created">สร้างรหัส PIN แล้ว</string>
+    <!-- Snackbar shown when wiping all of the app\'s data on this device fails -->
+    <string name="AccountSettingsScreen__delete_all_data_failed">ลบข้อมูลไม่สำเร็จ</string>
+    <string name="preferences_app_protection__failed_to_enable_registration_lock">เปิดใช้งานกุญแจลงทะเบียนไม่สำเร็จ</string>
+    <string name="preferences_app_protection__failed_to_disable_registration_lock">ปิดใช้งานกุญแจลงทะเบียนไม่สำเร็จ</string>
+
+    <!-- AdvancedPinSettingsScreen -->
+    <!-- Title of toolbar for the advanced pin settings screen -->
+    <string name="preferences__advanced_pin_settings_title">การตั้งค่า PIN ขั้นสูง</string>
+    <string name="preferences__enable_pin">เปิดใช้งาน PIN</string>
+    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">รหัส PIN รักษาข้อมูลที่เก็บไว้ใน Signal ได้เข้ารหัสไว้ ดังนั้นจึงมีแต่คุณที่เข้าถึงข้อมูลนี้ได้ โปรไฟล์ของคุณ การตั้งค่า และรายชื่อผู้ติดต่อจะถูกกู้คืนเมื่อคุณติดตั้งแอปอีกครั้ง คุณไม่จำเป็นต้องมีรหัส PIN ของคุณเพื่อเปิดแอป</string>
+    <string name="preferences__disable_pin">ปิดใช้งาน PIN</string>
+    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">หากคุณปิดใช้งาน PIN คุณจะสูญเสียข้อมูลเมื่อคุณลงทะเบียนบัญชี Signal ใหม่ นอกจากว่าคุณได้สำรองข้อมูลและกู้มันคืนมาเอง คุณไม่สามารถเปิดการใช้งานกุญแจลงทะเบียนในขณะที่ PIN ปิดการใช้งานอยู่</string>
+    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">กุญแจลงทะเบียนต้องใช้รหัส PIN หากต้องการเลิกใช้ PIN โปรดปิดใช้งานกุญแจลงทะเบียนก่อน</string>
+    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">บันทึกวลีกู้คืนสำหรับการชำระเงิน</string>
+    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">ก่อนที่คุณจะปิดใช้งานรหัส PIN ของคุณได้ คุณต้องจดบันทึกวลีกู้คืนการชำระเงิน เพื่อให้แน่ใจว่าคุณสามารถกู้คืนบัญชีการชำระเงินของคุณได้</string>
+    <string name="ApplicationPreferencesActivity_record_phrase">วลีกู้คืน</string>
+    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">สร้างกุญแจกู้คืนใหม่</string>
+    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">คุณจะต้องสร้างและบันทึกกุญแจกู้คืนใหม่ก่อนปิดใช้งาน PIN</string>
+    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">สร้างกุญแจ</string>
+    <string name="ApplicationPreferencesActivity_pin_created">สร้างรหัส PIN แล้ว</string>
+    <string name="ApplicationPreferencesActivity_pin_disabled">ปิดใช้ PIN อยู่</string>
+
+    <!-- Title of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard_changes">ยกเลิกการเปลี่ยนแปลงหรือไม่</string>
+    <!-- Body of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__you_will_lose_changes">คุณจะสูญเสียการเปลี่ยนแปลงทั้งหมดที่ทำไว้</string>
+    <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard">ยกเลิก</string>
 </resources>

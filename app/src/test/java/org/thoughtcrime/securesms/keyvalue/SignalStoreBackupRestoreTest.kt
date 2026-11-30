@@ -16,8 +16,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
 import org.thoughtcrime.securesms.testutil.DirectExecutor
 import org.thoughtcrime.securesms.testutil.MasterSecretRule
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 import org.thoughtcrime.securesms.util.SecurePreferenceManager
 
 @RunWith(RobolectricTestRunner::class)
@@ -32,7 +36,7 @@ class SignalStoreBackupRestoreTest {
 
   @Before
   fun setUp() {
-    PlainTextKeyValueStore.init(context)
+    PreferenceStores.init(context)
     clearLegacyValues()
   }
 

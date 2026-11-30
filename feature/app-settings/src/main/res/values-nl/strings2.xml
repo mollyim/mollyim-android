@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Vergrendel Molly met vingerafdruk of gezichtsherkenning</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Dit apparaat bevat geen biometrische functies</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Configureer eerst je biometrische instellingen in Android</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Check periodiek voor nieuwe versies en vraag of ze geinstalleerd moeten worden</string>
+    <string name="preferences__autoupdate_molly">Molly automatisch updaten</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta versies zijn bedoeld om te testen en kunnen fouten bevatten</string>
+    <string name="preferences__include_beta_updates">Inclusief beta updates</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Controleren op updates</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Sorry, deze functie vereist pushberichten via FCM of UnifiedPush en deze zijn momenteel niet beschikbaar.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nieuwe activiteit tijdens lock</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Ontvang notificaties voor berichten en oproepen als de app gelockt is.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Raadpleeg uw appstore voor updates, deze versie heeft geen ingebouwde updater.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Laatste keer gecontroleerd: %s</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Selecteer de gewenste service voor pushberichten. Indien niet beschikbaar zal de app automatisch WebSockets gebruiken om te garanderen dat notificaties afgeleverd worden.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Afleverservice</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Push notificaties</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Er is een fout opgetreden bij het registreren voor push notificaties. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Controleer of Google Play Services geïnstalleerd en actief zijn, of gebruik een andere push service.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket server</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configureer UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Om UnifiedPush te gebruiken heb je toegang nodig tot een MollySocket server om je Signal account te linken.\n\nStart door de QR code van de server te scannen.</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">De versie van Google Play Services op dit apparaat is verouderd.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services wordt momenteel bijgewerkt of is tijdelijk niet beschikbaar. Probeer het nog eens.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Geef me een melding wanneer…</string>
 </resources>

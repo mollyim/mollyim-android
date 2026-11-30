@@ -30,7 +30,6 @@ import org.thoughtcrime.securesms.database.StickerTables.StickerRecordReader
 import org.thoughtcrime.securesms.database.model.StickerPackRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyboard.sticker.StickerSearchRepository
-import org.thoughtcrime.securesms.util.RemoteConfig
 
 /**
  * [StickerKeyboardRepository] backed by the app's sticker database.
@@ -47,9 +46,6 @@ class SignalStickerKeyboardRepository(
   }
 
   override val allowStickerAnimation: Boolean = true
-
-  override val favoritesEnabled: Boolean
-    get() = RemoteConfig.internalUser
 
   override fun observeStickerPacks(): Flow<List<KeyboardStickerPack>> {
     return callbackFlow {
@@ -99,19 +95,14 @@ class SignalStickerKeyboardRepository(
 
     val packs = loadInstalledPackRecords().map { it.toKeyboardStickerPack() }
 
-    val favoritesPack = if (favoritesEnabled) {
-      val favoriteStickers = StickerRecordReader(stickerTable.getFavoriteStickers()).use { reader -> reader.asSequence().toList() }
-
-      KeyboardStickerPack(
-        id = StickerKeyboardRepository.FAVORITES_PACK_ID,
-        packKey = null,
-        title = null,
-        cover = null,
-        stickers = favoriteStickers.map { it.toKeyboardSticker() }
-      )
-    } else {
-      null
-    }
+    val favoriteStickers = StickerRecordReader(stickerTable.getFavoriteStickers()).use { reader -> reader.asSequence().toList() }
+    val favoritesPack = KeyboardStickerPack(
+      id = StickerKeyboardRepository.FAVORITES_PACK_ID,
+      packKey = null,
+      title = null,
+      cover = null,
+      stickers = favoriteStickers.map { it.toKeyboardSticker() }
+    )
 
     val recentStickers = StickerRecordReader(stickerTable.getRecentlyUsedStickers(RECENT_LIMIT)).use { reader -> reader.asSequence().toList() }
     if (recentStickers.isEmpty()) {

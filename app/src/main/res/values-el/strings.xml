@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">Σφάλμα κατά τη σύνδεση με τον διακομιστή!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">Τα PIN χρειάζονται για το κλείδωμα εγγραφής. Για να απενεργοποιήσεις τα PIN, πρέπει πρώτα να απενεργοποιήσεις το κλείδωμα εγγραφής.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">Το PIN δημιουργήθηκε.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">Το PIN απενεργοποιήθηκε.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Ηχογραφήστε το συνθηματικό της αποκατάστασης πληρωμών</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">Καταγραφή φράσης</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">Πριν μπορέσετε να απενεργοποιήσετε το PIN σας, πρέπει να καταγράψετε τη φράση ανάκτησης πληρωμών για να διασφαλίσετε ότι μπορείτε να ανακτήσετε τον λογαριασμό πληρωμών σας.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Δημιουργία νέου κλειδιού ανάκτησης</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">Πρέπει να δημιουργήσεις και να καταγράψεις ένα νέο κλειδί ανάκτησης προτού απενεργοποιήσεις το PIN σου.</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Δημιουργία κλειδιού</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -370,8 +358,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">Ο χρήστης %1$s διέγραψε αυτό το μήνυμα</string>
     <string name="ConversationItem_you_deleted_this_message">Διέγραψες αυτό το μήνυμα</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">Διαγραφή για όλους;</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">Ο διαχειριστής %1$s διέγραψε αυτό το μήνυμα</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -526,6 +512,8 @@
     <string name="ConversationFragment_deleting_messages">Διαγραφή μηνυμάτων…</string>
     <string name="ConversationFragment_delete_for_me">Διαγραφή για μένα</string>
     <string name="ConversationFragment_delete_for_everyone">Διαγραφή για όλους</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">Έγινε διαγραφή για μένα</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="one">Διαγραφή επιλεγμένου μηνύματος;</item>
@@ -1228,6 +1216,14 @@
         <item quantity="one">Το μέλος δεν μπορεί να προστεθεί.</item>
         <item quantity="other">Τα μέλη δεν μπορούν να προστεθούν.</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"Η γλώσσα της εφαρμογής %1$s είναι έτοιμη για χρήση. Κάνε επανεκκίνηση του Signal για να αλλάξεις σε αυτή."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">Επανεκκίνηση</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">Όχι τώρα</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">Αποχώρηση απ\' την ομάδα;</string>
@@ -2934,28 +2930,15 @@
     <string name="KeyCachingService_lock">Κλείδωμα του Molly</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">Εσύ</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">Μη υποστηριζόμενος τύπος πολυμέσων</string>
-    <string name="MediaPreviewActivity_draft">Πρόχειρο</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">Διαγραφή μηνύματος;</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">Αυτή η επιλογή θα διαγράψει οριστικά αυτό το μήνυμα.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s προς %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">Εσύ προς %1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s προς εσένα</string>
     <string name="MediaPreviewActivity_media_no_longer_available">Το πολυμέσο δεν είναι πια διαθέσιμο.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">Μη δυνατότητα αναπαραγωγής πολυμέσων.</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">Σφάλμα κατά την εύρεση του μηνύματος.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">Δεν βρέθηκε εφαρμογή που να μπορεί να διαμοιραστεί αυτό το πολυμέσο.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Κλείσιμο</string>
     <string name="MediaPreviewFragment_edit_media_error">Σφάλμα πολυμέσων</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">Σφάλμα κατά τη διαγραφή του μηνύματος, το μήνυμα μπορεί να υπάρχει ακόμα</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">Διάβασε Περισσότερα</string>
     <string name="MediaPreviewFragment_share">Μοιράσου</string>
 
     <!-- MessageNotifier -->
@@ -3691,16 +3674,9 @@
     <string name="arrays__enabled">Ενεργοποιημένο</string>
     <string name="arrays__disabled">Απενεργοποιημένο</string>
 
-    <string name="arrays__name_and_message">Όνομα και μήνυμα</string>
-    <string name="arrays__name_only">Μόνο όνομα</string>
-    <string name="arrays__no_name_or_message">Χωρίς όνομα ή μήνυμα</string>
 
 
 
-    <string name="arrays__default">Προκαθορισμένη</string>
-    <string name="arrays__high">Υψηλή</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">Μέγιστη</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3709,7 +3685,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">Εφαρμογές βοηθών AI, όπως το Gemini, μπορούν να σαρώνουν το περιεχόμενο του Signal. Για να αποτραπεί αυτό, έχει ενεργοποιηθεί η ασφάλεια οθόνης. Αυτό θα απενεργοποιήσει και τα στιγμιότυπα οθόνης.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">Η ασφάλεια οθόνης είναι ενεργοποιημένη</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3717,139 +3693,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">Απενεργοποίηση ασφάλειας οθόνης;</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Αν το απενεργοποιήσεις, βοηθοί AI όπως το Google Gemini ενδέχεται να αποκτήσουν πρόσβαση στο περιεχόμενο του Signal και να το χρησιμοποιούν για λειτουργίες που μπορεί να μην διασφαλίζουν το απόρρητό σου.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">Απενεργοποίηση</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">Η ασφάλεια οθόνης είναι απενεργοποιημένη</string>
     <string name="preferences__notifications">Ειδοποιήσεις</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">Ενεργοποίηση ειδοποιήσεων</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">Ειδοποιήσεις κλήσεων</string>
-    <string name="preferences__led_color">Χρώμα LED</string>
     <string name="preferences__led_color_unknown">Άγνωστο</string>
-    <string name="preferences__pref_led_blink_title">Μοτίβο LED</string>
-    <string name="preferences__customize">Προσαρμογή</string>
-    <string name="preferences__change_sound_and_vibration">Αλλαγή ήχου και δόνησης</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">Ήχος</string>
     <string name="preferences__silent">Σε σίγαση</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">Προκαθορισμένη</string>
-    <string name="preferences__repeat_alerts">Επανάληψη ειδοποιήσεων</string>
-    <string name="preferences__never">Ποτέ</string>
-    <string name="preferences__one_time">Μια φορά</string>
-    <string name="preferences__two_times">Δύο φορές</string>
-    <string name="preferences__three_times">Τρεις φορές</string>
-    <string name="preferences__five_times">Πέντε φορές</string>
-    <string name="preferences__ten_times">Δέκα φορές</string>
-    <string name="preferences__vibrate">Δόνηση</string>
-    <string name="preferences__green">Πράσινο</string>
-    <string name="preferences__red">Κόκκινο</string>
-    <string name="preferences__blue">Μπλε</string>
-    <string name="preferences__orange">Πορτοκαλί</string>
-    <string name="preferences__cyan">Γαλάζιο</string>
-    <string name="preferences__magenta">Φούξια</string>
-    <string name="preferences__white">Λευκό</string>
-    <string name="preferences__fast">Γρήγορο</string>
-    <string name="preferences__normal">Κανονικό</string>
-    <string name="preferences__slow">Αργό</string>
-    <string name="preferences__advanced">Για προχωρημένους</string>
     <string name="preferences__donate_to_signal">Κάνε μια δωρεά στο Molly</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Ιστορίες</string>
-    <string name="preferences__storage">Αποθηκευτικός χώρος</string>
     <string name="preferences__payments">Πληρωμές</string>
-    <string name="preferences__conversation_length_limit">Όριο μεγέθους συνομιλίας</string>
-    <string name="preferences__keep_messages">Διατήρηση μηνυμάτων</string>
     <string name="preferences__linked_devices">Συνδεμένες συσκευές</string>
-    <string name="preferences__disable_pin">Απενεργοποίηση PIN</string>
-    <string name="preferences__enable_pin">Ενεργοποίηση PIN</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">Αν απενεργοποιήσεις το PIN, θα χάσεις όλα τα δεδομένα όταν επανεγγραφτείς στο Signal, εκτός εάν δημιουργήσεις χειροκίνητα αντίγραφο ασφαλείας και το ανακτήσεις. Δεν μπορείς να ενεργοποιήσεις το Κλείδωμα Εγγραφής όσο το PIN είναι απενεργοποιημένο.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">Τα PIN κρατούν τις πληροφορίες που αποθηκεύονται στο Signal κρυπτογραφημένες, οπότε μόνο εσύ έχεις πρόσβαση σε αυτές. Το προφίλ σου, οι ρυθμίσεις και οι επαφές να επαναφερθούν όταν επανεγκαταστήσεις το Signal. Δεν θα χρειάζεται να γράψεις το PIN για να ανοίξεις την εφαρμογή.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">Ρυθμίσεις PIN για προχωρημένους</string>
     <string name="preferences__submit_debug_log">Αποστολή αρχείου συμβάντων αποσφαλμάτωσης</string>
-    <string name="preferences_storage__storage_usage">Χρήση αποθηκευτικού χώρου</string>
-    <string name="preferences_storage__photos">Φωτογραφίες</string>
-    <string name="preferences_storage__videos">Βίντεο</string>
-    <string name="preferences_storage__files">Αρχεία</string>
-    <string name="preferences_storage__audio">Ήχος</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">Μηνύματα</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">Αυτοκόλλητα</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">Άλλο</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">Υπολογισμός…</string>
-    <string name="preferences_storage__review_storage">Ανασκόπηση χώρου</string>
-    <string name="preferences_storage__delete_older_messages">Διαγραφή παλαιότερων μηνυμάτων;</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">Διαγραφή ιστορικού μηνυμάτων;</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Με αυτή την ενέργεια, θα διαγραφεί μόνιμα όλο το ιστορικό μηνυμάτων και τα πολυμέσα από τη συσκευή σου, τα οποία είναι παλαιότερα από %1$s.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="one">Περιορίζει όλες τις συνομιλίες στο πιο πρόσφατα μήνυμα.</item>
-        <item quantity="other">Περιορίζει όλες τις συνομιλίες στα %1$s πιο πρόσφατα μηνύματα.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Με αυτή την ενέργεια, θα διαγραφεί μόνιμα όλο το ιστορικό μηνυμάτων και τα πολυμέσα από τη συσκευή σου.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Αυτό θα διαγράψει μόνιμα όλο το ιστορικό μηνυμάτων και τα πολυμέσα από τη συσκευή σου και τυχόν συνδεδεμένες συσκευές.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Θέλεις σίγουρα να διαγράψεις όλο το ιστορικό των μηνυμάτων;</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Όλο το ιστορικό των μηνυμάτων θα αφαιρεθεί μόνιμα. Δεν θα έχεις τη δυνατότητα να αναιρέσεις την ενέργεια.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Όλο το ιστορικό των μηνυμάτων θα αφαιρεθεί μόνιμα από όλες τις συσκευές. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
-    <string name="preferences_storage__delete_all_now">Διαγραφή όλων τώρα</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">Για πάντα</string>
-    <string name="preferences_storage__one_year">1 έτος</string>
-    <string name="preferences_storage__six_months">6 μήνες</string>
-    <string name="preferences_storage__thirty_days">30 ημέρες</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">Κανένα</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="one">%1$s μήνυμα</item>
-        <item quantity="other">%1$s μηνύματα</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">Προσαρμοσμένο</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">Αναμετάδοση όλων των κλήσεων μέσω του σέρβερ Signal για να αποφύγεις την αποκάλυψη της διεύθυνσης IP σου στην επαφή. Η ενεργοποίηση θα ρίξει την ποιότητα των κλήσεων.</string>
-    <string name="preferences_advanced__always_relay_calls">Αναμετάδοση κλήσεων πάντα</string>
-    <string name="preferences_notifications__in_chat_sounds">Ήχοι μέσα στη συνομιλία</string>
-    <string name="preferences_notifications__show">Εμφάνιση</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">Σε σίγαση</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">Ειδοποιήσεις αντιδράσεων</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">Προβολή ειδοποιήσεων για αντιδράσεις σε μηνύματα που έστειλες</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">Μη αναγνωσμένες υπενθυμίσεις</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">Περιστασιακές ειδοποιήσεις όταν υπάρχουν μη αναγνωσμένα μηνύματα σε συνομιλίες σε σίγαση</string>
-    <string name="preferences_notifications__ringtone">Ήχος κλήσης</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">Προτεραιότητα</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">Ειδοποιήσεις αντιμετώπισης προβλημάτων</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">Παράκαμψη λογοκρισίας</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">Παράκαμψη λογοκρισίας</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Αν είναι ενεργοποιημένο, το Molly θα προσπαθήσει να παρακάμψει την λογοκρισία. Μην ενεργοποιήσεις αυτή την επιλογή εκτός και αν βρίσκεσαι σε περιοχή όπου το Molly έχει λογοκριθεί/μπλοκαριστεί.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Η παράκαμψη λογοκρισίας ενεργοποιήθηκε βάσει του αριθμού τηλεφώνου του λογαριασμού σου.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Απενεργοποίησες χειροκίνητα την παράκαμψη λογοκρισίας.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Η παράκαμψη λογοκρισίας δεν είναι απαραίτητη, είσαι ήδη συνδεμένος/η στις υπηρεσίες του Signal.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Η παράκαμψη λογοκρισίας μπορεί να ενεργοποιηθεί μόνο όταν υπάρχει σύνδεση στο διαδίκτυο.</string>
-    <string name="preferences_communication__category_sealed_sender">Προστατευμένος αποστολέας</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">Να επιτρέπεται από οποιονδήποτε</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Ενεργοποίηση του προστατευμένου αποστολέα για εισερχόμενα μηνύματα από άτομα που δεν έχεις στις επαφές σου και άτομα με τα οποία δεν έχεις μοιραστεί το προφίλ σου.</string>
     <string name="preferences_proxy_address">Διεύθυνση proxy</string>
     <string name="preferences_only_use_a_proxy_if">Χρησιμοποίησε proxy μόνο αν δεν μπορείς να συνδεθείς στο Signal από δεδομένα κινητής ή Wi-Fi.</string>
     <string name="preferences_share">Μοιράσου</string>
@@ -3863,10 +3723,6 @@
     <string name="preferences_success">Επιτυχία</string>
     <string name="preferences_failed_to_connect">Αποτυχία σύνδεσης</string>
     <string name="preferences_enter_proxy_address">Εισαγωγή διεύθυνσης proxy</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">Αυτόματη επαλήθευση κλειδιού</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">Όταν είναι ενεργοποιημένο, το Molly θα επιχειρήσει να επαληθεύσει αυτόματα την κρυπτογράφηση των προσωπικών συνομιλιών.</string>
 
 
     <!-- Internal only preferences -->
@@ -4247,11 +4103,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">Μάθε περισσότερα</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">Αποθήκευση</string>
-    <string name="media_preview__edit_title">Eπεξεργασία</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">Προεπισκόπιση</string>
@@ -4380,6 +4231,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Ομαδική κλήση Molly σε εξέλιξη</string>
 
     <string name="CallNotificationBuilder_connecting">Συνδέεται…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Άνοιγμα Signal</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">Για να απαντήσεις στη κλήση, δώσε στο Signal πρόσβαση στο μικρόφωνο.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">Το άλλο άτομο δεν μπορεί να σε ακούσει μέχρι να ανοίξεις το Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">Συνθηματικό αντίγραφου ασφαλείας</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">Τα αντίγραφα ασφαλείας αποθηκεύονται στην εξωτερική μνήμη και κρυπτογραφούνται με το παρακάτω συνθηματικό. Πρέπει να γνωρίζεις αυτό το συνθηματικό για να επανακτήσεις το αντίγραφο ασφαλείας.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">Θα πρέπει να έχεις αυτο το συνθηματικό για να επανακτήσεις αντίγραφα ασφαλείας.</string>
@@ -4425,8 +4282,6 @@
     <string name="BackupUtil_never">Ποτέ</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">Άγνωστο</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">Αποτυχία ενεργοποίησης Κλειδώματος εγγραφής.</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">Αποτυχία απενεργοποίησης Κλειδώματος εγγραφής.</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">Πρέπει να εισάγεις το PIN Κλειδώματος εγγραφής σου</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">Το PIN έχει τουλάχιστον %1$d ψηφία ή χαρακτήρες</string>
     <string name="RegistrationActivity_too_many_attempts">Υπερβολικά πολλές προσπάθειες</string>
@@ -5102,45 +4957,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">Τέλος</string>
 
-    <string name="NotificationsSettingsFragment__calls">Κλήσεις</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">Ήχοι</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">Νέα επαφή έρχεται στο Signal</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">Προβολή ειδοποίησης όταν μια επαφή σου έρχεται στο Signal</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">Επαναφορά ρυθμίσεων ειδοποιήσεων</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">Επαναφορά προκαθορισμένων ρυθμίσεων ειδοποιήσεων, συμπεριλαμβανομένων προσαρμοσμένων ρυθμίσεων στις συνομιλίες</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">Επαναφορά όλων των προκαθορισμέων ρυθμίσεων ειδοποιήσεων για όλες τις συνομιλίες;</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">Επαναφορά</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">Προφίλ ειδοποιήσεων</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Δημιούργησε ένα προφίλ για να λαμβάνεις ειδοποιήσεις μόνο από τα άτομα και τις ομάδες που επιλέγεις.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">Σε σίγαση</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">Κλήσεις</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">Κουδούνισμα ή ειδοποίηση όταν ξεκινά μια κλήση σε συνομιλίες σε σίγαση.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">Αναφορές</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">Ειδοποίηση όταν σε αναφέρουν σε συνομιλίες σε σίγαση.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">Απαντήσεις</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">Ειδοποίηση όταν κάποιος απαντάει σε μήνυμά σου σε συνομιλία σε σίγαση.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">Κουδούνισμα ή ειδοποίηση όταν ξεκινά μια κλήση σε αυτή τη συνομιλία σε σίγαση.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">Ειδοποίηση όταν σε αναφέρουν σε αυτή τη συνομιλία σε σίγαση.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">Ειδοποίηση όταν κάποιος απαντάει σε μήνυμά σου σε αυτή τη συνομιλία σε σίγαση.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">Περιστασιακές ειδοποιήσεις όταν υπάρχουν μη αναγνωσμένα μηνύματα όσο αυτή η συνομιλία βρίσκεται σε σίγαση.</string>
 
@@ -5157,22 +4982,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Εμφάνιση εικονιδίου κατάστασης</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">Εμφάνιση εικονιδίου στις λεπτομέρειες μηνύματος όταν αυτά έχουν παραδοθεί με χρήση του προστατευμένου αποστολέα.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Όταν ενεργοποιηθεί, τα νέα μηνύματα που στέλνονται και λαμβάνονται σε σε νέες συνομιλίες που ξεκινάς εσύ θα εξαφανίζονται αφού διαβαστούν.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Όταν ενεργοποιηθεί, τα νέα μηνύματα που στέλνονται και λαμβάνονται σε αυτή τη συνομιλία θα εξαφανίζονται αφού διαβαστούν.</string>
-    <string name="ExpireTimerSettingsFragment__off">Ανενεργό</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 εβδομάδες</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 εβδομάδα</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 ημέρα</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 ώρες</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 ώρα</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5 λεπτά</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30 δευτερόλεπτα</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">Προσαρμοσμένος χρόνος</string>
-    <string name="ExpireTimerSettingsFragment__save">Αποθήκευση</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5224,12 +5034,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">Γίνε υποστηρικτής/τρια</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">Αναζήτηση emoji</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">Πίσω στα emoji</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">Εκκαθάριση αναζήτησης</string>
     <string name="KeyboardPagerFragment_search_giphy">Αναζήτηση στο GIPHY</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">Άγνωστος ήχος κλήσης</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5338,6 +5144,8 @@
     <string name="NewConversationActivity__video_call">Βιντεοκλήση</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">Αφαίρεση</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">Απόκρυψη</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">Αποκλεισμός</string>
     <!-- Dialog title when removing a contact -->
@@ -5346,6 +5154,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">Δεν θα βλέπεις αυτό το άτομο στην αναζήτηση. Θα λάβεις ένα αίτημα μηνύματος εάν σου στείλει μήνυμα στο μέλλον.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">Ο/Η %1$s έχει αφαιρεθεί</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Απόκρυψη %1$s;</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">Αυτό το άτομο δεν θα εμφανίζεται στη λίστα επαφών και στην αναζήτηση. Εάν σου στείλει μήνυμα στο μέλλον, θα λάβεις αίτημα μηνύματος. Μπορείς να διαχειριστείς στις ρυθμίσεις τα άτομα που έχεις αποκρύψει.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">Έγινε απόκρυψη του χρήστη %1$s</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">Ο/Η %1$s έχει αποκλειστεί</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5398,6 +5212,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">Επιλογή χρώματος</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">Χρώμα %1$d από %2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">Μοιράσου</string>
@@ -5776,8 +5594,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">Ειδοποίηση για όλες τις αναφορές</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">Προσθήκη</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">Δημιούργησε ένα προφίλ για να λαμβάνεις ειδοποιήσεις και κλήσεις μόνο από τα άτομα και τις ομάδες που θέλεις.</string>
@@ -5853,12 +5669,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">Ενεργό μέχρι %1$s</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">Αποτυχία ανοίγματος επιλογέα.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">Για να ενεργοποιήσεις τις ειδοποιήσεις, το Molly χρειάζεται άδεια για να τις εμφανίσει.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">Ενεργοποίηση</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">Αυτή είναι η επίσημη και μοναδική συνομιλία από το Signal</string>
@@ -7143,28 +6953,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">Θα σε ρωτήσουμε ξανά σε μια εβδομάδα.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Επιβεβαίωσε τη μέθοδο ελέγχου ταυτότητας δύο παραγόντων σου</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">Θα σου ζητάμε κατά καιρούς να επιβεβαιώνεις τη μέθοδο ελέγχου ταυτότητας δύο παραγόντων σου για να βεβαιωθούμε ότι εξακολουθεί να είναι σωστά ρυθμισμένη.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">Επιβεβαίωση</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">Όχι τώρα</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Ευχαριστούμε που επιβεβαίωσες την εφαρμογή επαλήθευσης ταυτότητας.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Ευχαριστούμε που επιβεβαίωσες το κλειδί πρόσβασης.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Επιβεβαίωσε το Signal Login σου</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">Θα σου ζητάμε κατά καιρούς να επιβεβαιώνεις τα στοιχεία σύνδεσης σου για να βεβαιωθούμε ότι τα θυμάσαι.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">Επιβεβαίωση</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">Όχι τώρα</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Ευχαριστούμε που επιβεβαίωσες το Signal Login.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">Ενεργοποίηση ειδοποιήσεων σε πλήρη οθόνη;</string>
@@ -7485,34 +7295,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">Μάθε περισσότερα</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Δεν μπορείς να εγγραφείς στα ασφαλή αντίγραφα Signal επειδή το τηλέφωνό σου δεν υποστηρίζει τις υπηρεσίες Google Play. Επικοινώνησε με τον κατασκευαστή του τηλεφώνου για βοήθεια.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">Όρια συνομιλίας</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">Διαγραφή ιστορικού μηνυμάτων</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Τα μηνύματα που είναι παλαιότερα από τον επιλεγμένο χρόνο θα διαγραφούν οριστικά.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Τα μηνύματα που υπερβαίνουν το επιλεγμένο μέγεθος θα διαγραφούν οριστικά.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">Εφαρμογή ορίων σε συνδεδεμένες συσκευές</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">Όταν η επιλογή είναι ενεργοποιημένη, τα όρια συνομιλίας θα διαγράφουν επίσης μηνύματα από τις συνδεδεμένες συσκευές σου.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Αποθηκευτικός χώρος Molly</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Βελτιστοποίηση χώρου αποθήκευσης Molly</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Ο φόρτος των αχρησιμοποίητων πολυμέσων θα μειωθεί, αλλά μπορούν να ληφθούν από το αντίγραφο ασφαλείας σου ανά πάσα στιγμή.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Η βελτιστοποίηση αποθηκευτικού χώρου μπορεί να χρησιμοποιηθεί μόνο με την πληρωμένη βαθμίδα των αντιγράφων ασφαλείας Signal Secure Backups. Η συνδρομή για αντίγραφα ασφαλείας βρίσκεται ακόμη υπό επεξεργασία και δεν είναι ακόμη ενεργή. Δοκίμασε αργότερα.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Τα αρχεία πολυμέσων θα διαγραφούν από το αντίγραφο ασφαλείας που βρίσκεται στη συσκευή σου</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Η ενεργοποίηση της επιλογής «Βελτιστοποίηση αποθηκευτικού χώρου Molly» θα διαγράψει τα παλιά αρχεία πολυμέσων από τη συσκευή σου. Μπορείς να τα κατεβάσεις ξανά ανά πάσα στιγμή. Επίσης, θα διαγράψει τα παλιά αρχεία πολυμέσων από το αντίγραφο ασφαλείας στη συσκευή σου.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">Ενεργοποίηση</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -8159,6 +7941,8 @@
     <string name="MainToolbar__notification_profile_content_description">Προφίλ ειδοποιήσεων</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">Proxy</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">Δωρεά</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

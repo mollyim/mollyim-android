@@ -28,6 +28,7 @@ import org.signal.libsignal.zkgroup.InvalidInputException;
 import org.signal.libsignal.zkgroup.ServerPublicParams;
 import org.signal.libsignal.zkgroup.profiles.ClientZkProfileOperations;
 import org.signal.libsignal.zkgroup.receipts.ClientZkReceiptOperations;
+import org.signal.locale.LanguageSplitRepository;
 import org.signal.network.api.AccountApiV2;
 import org.signal.network.api.ArchiveApiV2;
 import org.signal.network.api.AttachmentApi;
@@ -53,11 +54,13 @@ import org.signal.network.rest.SignalRestClient;
 import org.signal.network.util.Tls12SocketFactory;
 import org.signal.network.service.ArchiveService;
 import org.signal.network.service.CdnService;
+import org.signal.network.service.GroupMessageService;
 import org.signal.network.service.IndividualMessageService;
 import org.signal.network.service.MessageService;
 import org.signal.network.service.StorageServiceService;
 import org.signal.network.service.TwoFactorMethodService;
 import org.signal.network.service.UsernameService;
+import org.signal.remoteconfig.RemoteConfig;
 import org.signal.video.exo.ExoPlayerPool;
 import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.backup.v2.SignalStoreArchiveCacheStore;
@@ -86,6 +89,7 @@ import org.thoughtcrime.securesms.jobs.AttachmentUploadJob;
 import org.thoughtcrime.securesms.jobs.FastJobStorage;
 import org.thoughtcrime.securesms.jobs.GroupCallUpdateSendJob;
 import org.thoughtcrime.securesms.jobs.IndividualSendJob;
+import org.thoughtcrime.securesms.jobs.IndividualSendJobV2;
 import org.thoughtcrime.securesms.jobs.JobManagerFactories;
 import org.thoughtcrime.securesms.jobs.MarkerJob;
 import org.thoughtcrime.securesms.jobs.PreKeysSyncJob;
@@ -96,6 +100,7 @@ import org.thoughtcrime.securesms.jobs.SendDeliveryReceiptJob;
 import org.thoughtcrime.securesms.jobs.TypingSendJob;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.megaphone.MegaphoneRepository;
+import org.thoughtcrime.securesms.messages.AppMessageSendDependencies;
 import org.thoughtcrime.securesms.messages.IncomingMessageObserver;
 import org.thoughtcrime.securesms.net.DeviceTransferBlockingInterceptor;
 import org.thoughtcrime.securesms.net.NetworkManager;
@@ -124,7 +129,6 @@ import org.thoughtcrime.securesms.util.EarlyMessageCache;
 import org.thoughtcrime.securesms.util.Environment;
 import org.thoughtcrime.securesms.util.FrameRateTracker;
 import org.thoughtcrime.securesms.util.PreKeyBatcher;
-import org.thoughtcrime.securesms.util.RemoteConfig;
 import org.thoughtcrime.securesms.video.exo.GiphyMp4Cache;
 import org.thoughtcrime.securesms.video.exo.SimpleExoPlayerPool;
 import org.thoughtcrime.securesms.webrtc.audio.AudioManagerCompat;
@@ -251,12 +255,13 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   public @NonNull MessageService provideMessageService(@NonNull SignalServiceDataStore protocolStore,
                                                        @NonNull MessageApiV2 messageApiV2,
                                                        @NonNull KeysApiV2 keysApiV2) {
-    SignalServiceAddress          localAddress  = new SignalServiceAddress(SignalStore.account().requireAci(), SignalStore.account().getE164());
-    int                           localDeviceId = SignalStore.account().getDeviceId();
-    SignalServiceAccountDataStore aciStore      = protocolStore.aci();
-    SignalServiceCipher           cipher        = new SignalServiceCipher(localAddress, localDeviceId, aciStore, ReentrantSessionLock.INSTANCE, null);
+    SignalServiceAccountDataStore store        = protocolStore.aci();
+    AppMessageSendDependencies    dependencies = new AppMessageSendDependencies(context);
+    SignalServiceCipher           cipher       = new SignalServiceCipher(new SignalServiceAddress(dependencies.getLocalAci()), dependencies.getLocalDeviceId(), store, ReentrantSessionLock.INSTANCE, null);
+    IndividualMessageService      individual   = new IndividualMessageService(messageApiV2, keysApiV2, store, ReentrantSessionLock.INSTANCE, cipher, dependencies);
+    GroupMessageService           group        = new GroupMessageService(individual, messageApiV2, store, ReentrantSessionLock.INSTANCE, cipher, dependencies);
 
-    return new MessageService(new IndividualMessageService(localAddress, localDeviceId, messageApiV2, keysApiV2, aciStore, ReentrantSessionLock.INSTANCE, cipher, RemoteConfig.maxEnvelopeSizeBytes()));
+    return new MessageService(individual, group, dependencies);
   }
 
   @Override
@@ -296,6 +301,7 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
                                        .addReservedJobRunner(new FactoryJobPredicate(AttachmentUploadJob.KEY, AttachmentCompressionJob.KEY))
                                        .addReservedJobRunner(new FactoryJobPredicate(
                                            IndividualSendJob.KEY,
+                                           IndividualSendJobV2.KEY,
                                            PushGroupSendJob.KEY,
                                            ReactionSendJob.KEY,
                                            TypingSendJob.KEY,
@@ -370,6 +376,11 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   }
 
   @Override
+  public @NonNull LanguageSplitRepository provideLanguageSplitRepository() {
+    return new LanguageSplitRepository(context, BuildConfig.LANGUAGE_SPLITS);
+  }
+
+  @Override
   public @NonNull UnreadReminderManager provideUnreadReminderManager() {
     return new UnreadReminderManager(context);
   }
@@ -419,7 +430,7 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   @Override
   public @NonNull SignalWebSocket.AuthenticatedWebSocket provideAuthWebSocket(@NonNull Supplier<SignalServiceConfiguration> signalServiceConfigurationSupplier, @NonNull Supplier<Network> libSignalNetworkSupplier) {
     SleepTimer                   sleepTimer    = new AdaptiveSleepTimer(context);
-    SignalWebSocketHealthMonitor healthMonitor = new SignalWebSocketHealthMonitor(sleepTimer, true);
+    SignalWebSocketHealthMonitor healthMonitor = new SignalWebSocketHealthMonitor();
 
     WebSocketFactory authFactory = () -> {
       DynamicCredentialsProvider credentialsProvider = new DynamicCredentialsProvider();
@@ -453,7 +464,7 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   @Override
   public @NonNull SignalWebSocket.UnauthenticatedWebSocket provideUnauthWebSocket(@NonNull Supplier<SignalServiceConfiguration> signalServiceConfigurationSupplier, @NonNull Supplier<Network> libSignalNetworkSupplier) {
     SleepTimer                   sleepTimer    = new AdaptiveSleepTimer(context);
-    SignalWebSocketHealthMonitor healthMonitor = new SignalWebSocketHealthMonitor(sleepTimer, false);
+    SignalWebSocketHealthMonitor healthMonitor = new SignalWebSocketHealthMonitor();
 
     WebSocketFactory unauthFactory = () -> {
       Network network = libSignalNetworkSupplier.get();
@@ -620,6 +631,11 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   }
 
   @Override
+  public @NonNull KeysApiV2 provideKeysApiV2(@NonNull SignalWebSocket.AuthenticatedWebSocket authWebSocket, @NonNull SignalWebSocket.UnauthenticatedWebSocket unauthWebSocket) {
+    return new KeysApiV2(authWebSocket, unauthWebSocket);
+  }
+
+  @Override
   public @NonNull AttachmentApi provideAttachmentApi(@NonNull SignalWebSocket.AuthenticatedWebSocket authWebSocket) {
     return new AttachmentApi(authWebSocket);
   }
@@ -720,8 +736,8 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   }
 
   @Override
-  public @NonNull RemoteConfigApi provideRemoteConfigApi(@NonNull SignalWebSocket.AuthenticatedWebSocket authWebSocket, @NonNull PushServiceSocket pushServiceSocket) {
-    return new RemoteConfigApi(authWebSocket, pushServiceSocket);
+  public @NonNull RemoteConfigApi provideRemoteConfigApi(@NonNull SignalWebSocket.AuthenticatedWebSocket authWebSocket) {
+    return new RemoteConfigApi(authWebSocket);
   }
 
   @Override

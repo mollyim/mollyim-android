@@ -13,11 +13,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.util.logging.Log
-import org.thoughtcrime.securesms.keyvalue.KeyValueDataSet
-import org.thoughtcrime.securesms.keyvalue.KeyValueStore
-import org.thoughtcrime.securesms.keyvalue.MockKeyValuePersistentStorage
+import org.signal.remoteconfig.RemoteConfig
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
+import org.thoughtcrime.securesms.dependencies.AppRemoteConfigDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.testutil.DirectExecutor
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 import org.thoughtcrime.securesms.testutil.LogRecorder
 
 @RunWith(RobolectricTestRunner::class)
@@ -31,6 +34,7 @@ class RemoteConfigInitializationTest {
     wasUnderTest = RemoteConfig.underTest
 
     SignalStore.testInject(null)
+    RemoteConfig.initDependencies(AppRemoteConfigDependencies)
     resetRemoteConfig()
     RemoteConfig.underTest = true
     Log.initialize(LogRecorder())
@@ -86,6 +90,9 @@ class RemoteConfigInitializationTest {
 
   private fun installSignalStore() {
     val application = ApplicationProvider.getApplicationContext<Application>()
+    // MOLLY: as in ApplicationContext.attachBaseContext, the preference views are installed
+    // before the first SignalStore so its legacy migrations can read them.
+    PreferenceStores.init(application)
     val store = KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())
     SignalStore.testInject(SignalStore(application, store))
   }

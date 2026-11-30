@@ -16,4 +16,24 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Блокировка доступа к Molly с помощью отпечатка пальца или распознавания лица</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">На этом устройстве нет доступных биометрических функций</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Сначала настройте вашу биометрию в настройках Android</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Периодически проверять новые релизы и предлагать их установить</string>
+    <string name="preferences__autoupdate_molly">Автообновление Molly</string>
+    <string name="preferences__include_beta_updates">Включить бета-версии обновлений</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Бета-версии предназначены для тестирования и могут содержать ошибки</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Проверить наличие обновлений</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Получайте уведомления о сообщениях или пропущенных вызовах, когда приложение заблокировано.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">К сожалению, для этой функции требуются push-уведомления, доставляемые через FCM или UnifiedPush, которые в настоящее время недоступны.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Новая активность при блокировке</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Для получения обновлений проверьте ваш магазин приложений. Эту версию приложения нельзя обновить без магазина.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Последняя проверка: %s</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Push-уведомления</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Сервер MollySocket</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Выберите предпочтительный сервис для push-уведомлений. Если он недоступен, приложение автоматически использует WebSocket для обеспечения доставки уведомлений.</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Чтобы использовать UnifiedPush, вам нужен доступ к серверу MollySocket для связи с учетной записью Signal.\n\nНачните со сканирования QR-кода, предоставленного вашим сервером.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Служба доставки</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Проверьте, установлен ли и включен ли сервис Google Play Services, или переключитесь на другой сервис push.</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">При регистрации push-уведомлений произошла ошибка. %s</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Настройка UnifiedPush</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Службы Google Play обновляются или временно недоступны. Пожалуйста, попробуйте еще раз.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Уведомлять, когда…</string>
 </resources>

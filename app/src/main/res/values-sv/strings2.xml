@@ -23,9 +23,6 @@
     <string name="ConversationSettingsFragment__add_to_your_phones_contacts">Lägg till i kontaktlistan</string>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">Vi utvecklar och underhåller Molly med ert stöd! Överväg att donera på Open Collective.</string>
     <string name="BackupsPreferenceFragment__schedule">Schemaläggning</string>
-    <string name="preferences__autoupdate_molly">Uppdatera Molly automatiskt</string>
-    <string name="preferences__include_beta_updates">Inkludera betauppdateringar</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Betaversioner är till för testning och kan innehålla buggar</string>
     <string name="preferences__map_satellite">Satellit</string>
     <string name="preferences__map_normal">Normal</string>
     <string name="preferences__map_terrain">Terräng</string>
@@ -51,23 +48,16 @@
     <string name="BioTextPreference_no_linked_devices">Inga länkade enheter</string>
     <string name="DeviceAddFragment__link_without_scanning">Koppla utan QR-kod</string>
     <string name="BiometricDialogFragment__biometric_verification">Biometrisk verifiering</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Kolla regelbundet efter uppdateringar och fråga innan installation</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Om enheten inte kan skanna QR-koden kan du manuellt ange länken.</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot har startat</string>
     <string name="NetworkPreferenceFragment_molly_wont_connect_without_orbot_which_is_not_installed_on_this_device">Molly ansluter bara genom Orbot, som inte är installerat på den här enheten.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Den här versionen av Molly stödjer inte automatiska uppdateringar, kolla efter uppdateringar pp din app-platform.</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_link_device">Länka till befintlig enhet</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nya händelser medan enhet var låst</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Få notiser om meddelanden och missade samtal när appen är låst.</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Kontrollera uppdateringar</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Du meddelas när uppdateringar är tillgängliga</string>
     <string name="RegistrationActivity_device_name_description">Enhetsnamn</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Senast kontrollerat: %s</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Textmeddelanden är privata på alla länkade enheter.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">För Android-enheter: besök %s för att installera Molly.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Kan inte registrera mot Play tjänster</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Ett fel inträffade med registreringen för push-meddelanden. %s</string>
     <plurals name="BioTextPreference_n_linked_devices">
         <item quantity="one">%d länkad enhet</item>
         <item quantity="other">%d länkade enheter</item>
@@ -78,7 +68,6 @@
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Nya meddelanden synkroniseras mellan dina länkade enheter, tidigare historik överförs dock inte.</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Växla till en alternativ push-tjänst under Inställningar &gt; Meddelanden eller åtgärda problemet med Play tjänster.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Kontrollera uppdateringar automatiskt?</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Tyvärr kräver den här funktionen push-meddelanden som levereras via FCM eller UnifiedPush, som för närvarande inte är tillgängliga.</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Kolla regelbundet efter uppdateringar och fråga om du vill installera.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_air_gapped_pending">Väntar på bekräftelse från MollySocket-servern</string>
     <string name="UnifiedPushSettingsFragment__status_summary_bad_response">Felaktigt svar från servern</string>
@@ -89,13 +78,6 @@
     <string name="app_icon_label_music">Musik</string>
     <string name="preferences__follow_system">Samma som systemet</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s har inte registrerat något Signal-konto</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Kolla så att Google Play Services har installerats och aktiverats, eller byt till annan notistjänst.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Notistjänst</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Välj vilken notistjänst du vill använda. Om den inte fungerar, kommer appen automatiskt att använda WebSocket för att leverera notiser.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Notisleverantör</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfigurera UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">För att använda UnifiedPush måste du ha en MollySocket-server att koppla ditt Signalkonto till.\n\nBörja med att skanna den QR-kod din server visar.</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket-server</string>
     <string name="UnifiedPushSettingsFragment__none_available">Ingen är tillgänglig</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Distributörsapp</string>
     <string name="UnifiedPushSettingsFragment__status">Status</string>
@@ -112,8 +94,6 @@
     <string name="UnifiedPushSettingsFragment__status_summary_no_distributor">Ingen UnifiedPush-distributör har installerats på enheten</string>
     <string name="UnifiedPushSettingsFragment__status_summary_distributor_not_selected">Ingen distributörsapp har valts</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_device_limit_hit">Du har fler än de tillåtna %d länkade enheterna. För att länka till din MollySocket-server, måste du först ta bort en enhet.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play-tjänster uppdateras eller är tillfälligt otillgängliga. Försök igen.</string>
     <string name="please_wait">Vänta…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Meddela när…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Kopiera eller dela en användarnamnslänk</string>
 </resources>

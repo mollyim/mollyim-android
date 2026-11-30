@@ -5,8 +5,8 @@ import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.R as MaterialR
 import io.reactivex.rxjava3.kotlin.subscribeBy
+import org.signal.appsettings.routes.navigateBack
 import org.signal.core.ui.util.ThemeUtil
 import org.signal.core.util.concurrent.LifecycleDisposable
 import org.signal.core.util.dp
@@ -16,6 +16,7 @@ import org.thoughtcrime.securesms.components.menu.SignalContextMenu
 import org.thoughtcrime.securesms.components.settings.DSLConfiguration
 import org.thoughtcrime.securesms.components.settings.DSLSettingsFragment
 import org.thoughtcrime.securesms.components.settings.DSLSettingsText
+import org.thoughtcrime.securesms.components.settings.app.appSettingsRouter
 import org.thoughtcrime.securesms.components.settings.configure
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.stories.dialogs.StoryDialogs
@@ -29,6 +30,7 @@ import org.signal.core.ui.R as CoreUiR
 class GroupStorySettingsFragment : DSLSettingsFragment(menuId = R.menu.story_group_menu) {
 
   private val lifecycleDisposable = LifecycleDisposable()
+  private val appSettingsRouter by appSettingsRouter(onNavigateBack = { findNavController().popBackStack() })
 
   private val viewModel: GroupStorySettingsViewModel by viewModels(factoryProducer = {
     GroupStorySettingsViewModel.Factory(GroupStorySettingsFragmentArgs.fromBundle(requireArguments()).groupId)
@@ -67,7 +69,7 @@ class GroupStorySettingsFragment : DSLSettingsFragment(menuId = R.menu.story_gro
     lifecycleDisposable.bindTo(viewLifecycleOwner)
     viewModel.state.observe(viewLifecycleOwner) { state ->
       if (state.removed) {
-        findNavController().popBackStack()
+        (appSettingsRouter::onEvent).navigateBack()
         return@observe
       }
 
@@ -88,7 +90,7 @@ class GroupStorySettingsFragment : DSLSettingsFragment(menuId = R.menu.story_gro
         title = DSLSettingsText.from(
           getString(R.string.GroupStorySettingsFragment__members_of_the_group_s, state.name),
           DSLSettingsText.TextAppearanceModifier(CoreUiR.style.Signal_Text_BodyMedium),
-          DSLSettingsText.ColorModifier(ThemeUtil.getThemedColor(requireContext(), MaterialR.attr.colorOnSurfaceVariant))
+          DSLSettingsText.ColorModifier(ThemeUtil.getThemedColor(requireContext(), com.google.android.material.R.attr.colorOnSurfaceVariant))
         )
       )
 
@@ -97,7 +99,7 @@ class GroupStorySettingsFragment : DSLSettingsFragment(menuId = R.menu.story_gro
       clickPref(
         title = DSLSettingsText.from(
           R.string.GroupStorySettingsFragment__remove_group_story,
-          DSLSettingsText.ColorModifier(ThemeUtil.getThemedColor(requireContext(), MaterialR.attr.colorError))
+          DSLSettingsText.ColorModifier(ThemeUtil.getThemedColor(requireContext(), com.google.android.material.R.attr.colorError))
         ),
         onClick = {
           StoryDialogs.removeGroupStory(

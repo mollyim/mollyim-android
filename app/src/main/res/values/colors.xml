@@ -52,6 +52,7 @@
 
     <color name="media_preview_bar_background">@color/signal_dark_colorNeutral_87</color>
 
+    <!-- MOLLY: the fork's storage management colors. -->
     <color name="storage_color_empty">#FFA8A8A8</color>
     <color name="storage_color_photos">#FF9B8AF2</color>
     <color name="storage_color_videos">#FF68B0A8</color>
@@ -60,6 +61,8 @@
     <color name="storage_color_messages">#ffE8734A</color>
     <color name="storage_color_stickers">#ff3DAE6F</color>
     <color name="storage_color_other">#ff8C8F97</color>
+    <color name="conversation_list_archive_background_start">@color/signal_colorPrimary</color>
+    <color name="conversation_list_archive_background_end">@color/signal_colorPrimary</color>
 
     <color name="safety_number_card_grey">@color/molly_tertiary_fixed</color>
     <color name="safety_number_card_blue">@color/molly_core_ultramarine</color>

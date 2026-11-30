@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly قۇلۇپلاندى</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">سىناق نەشرى سىناش مەقسىتىدە ئىشلىتىلىدۇ، كەمتۈكلۈك بار بولۇشى مۇمكىن</string>
     <string name="arrays__on_inactivity_timeout">ئەگەر ئۈسكۈنە قۇلۇپىنى ئاچماي بەلگىلىك ۋاقىت ئۆتكەندە</string>
     <string name="arrays__none">يوق</string>
     <string name="preferences__passphrase_changed">ئىم ئىبارە ئۆزگەردى</string>
     <string name="preferences_network__connecting">باغلىنىۋاتىدۇ…</string>
     <string name="preferences_network__online">توردا</string>
     <string name="arrays__tor_via_orbot">Orbot ئارقىلىق Tor</string>
-    <string name="preferences__autoupdate_molly">Molly نى ئۆزلۈكىدىن يېڭىلايدۇ</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">يېڭى نەشرىنى قەرەللىك تەكشۈرۈپ يېڭىلاشنى سورايدۇ</string>
-    <string name="preferences__include_beta_updates">سىناق نەشرى يېڭىلىنىشىنى ئۆز ئىچىگە ئالىدۇ</string>
     <string name="preferences__map_normal">ئادەتتىكى</string>
     <string name="preferences__map_hybrid">ئارىلاش</string>
     <string name="preferences__map_satellite">سۈنئىي ھەمراھ</string>
@@ -36,7 +32,6 @@
     <string name="BackupsPreferenceFragment__change_schedule">كۈنتەرتىپ ئۆزگەرت</string>
     <string name="BackupsPreferenceFragment__number_of_backups_to_retain">ساقلاپ قالىدىغان زاپاس سانى</string>
     <string name="MessageRetrievalService_ready_to_receive_messages">ئۇچۇر قوبۇللاشقا تەييار</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">يېڭىلاش ئۈچۈن ئەپ دۇكىنىڭىزنى تەكشۈرۈڭ. بۇ نەشرىدە ئەپ ئىچىدە يېڭىلىغۇچ يوق.</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">ئەگەر ئۈسكۈنىڭىز QR كودىنى تارىيالمىسا، QR كودتىكى ئۇلانمىنى قولدا كىرگۈزەلەيسىز.</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">سازلاش خاتىرىسىنى ئۆچۈرۈپ چەكلەمدۇ؟</string>
     <string name="DeviceAddFragment__link_without_scanning">باغلانغان ئۈسكۈنە</string>
@@ -52,21 +47,12 @@
     <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">يەرلىكتە سانلىق مەلۇماتلىرىڭىزنى شىفىرلاشقا ئىشلىتىدىغان ئىم ئىبارە تاللاڭ.\n\nبۇ كۈچلۈك ئىم ئىبارە بولۇشى كېرەك.</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot باشلاندى</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">يېڭىلاشنى ئۆزلۈكىدىن تەكشۈرەمدۇ؟</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">يېڭىلاش تەكشۈر</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">يېڭىلانما بولسا سىزگە ئۇقتۇرۇلىدۇ</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s نى Signal غا خەتلەتمىگەن</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_device_name_description">ئۈسكۈنە ئاتى</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">قۇلۇپلانغان ۋاقىتتىكى يېڭى پائالىيەت</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">كەچۈرۈڭ، بۇ ئىقتىدار FCM ياكى UnifiedPush ئۇقتۇرۇش يەتكۈزۈش مۇلازىمىتى ئارقىلىق يوللىنىدۇ، نۆۋەتتە بۇلارنى ئىشلەتكىلى بولمايدۇ.</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Molly باشقا Molly ئىجرا قىلىنىدىغان Android ئۈسكۈنىسى ۋە Signal ئىجرا قىلىنىدىغان ئۈستەل كومپيۇتېر ۋە iPad بىلەن باغلىنىشنى قوللايدۇ.</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">باغلانغاندىن كېيىن، يېڭى ئۇچۇر ئۈسكۈنىلەر ئارىسىدا قەدەمداشلىنىدۇ ئەمما ئىلگىرىكى ئۇچۇر تارىخى يۆتكەلمەيدۇ.</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Google Play مۇلازىمىتىنىڭ ئورنىتىلغان ياكى قوزغىتىلغانلىقىنى تەكشۈرۈڭ ياكى كاندىدات ئۇقتۇرۇش يەتكۈزۈش مۇلازىمىتىگە يۆتكىلىڭ.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">ئۇقتۇرۇش يەتكۈزۈش</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">ئۇقتۇرۇش يەتكۈزۈش مايىللىقىڭىزنى تاللاڭ. ئەگەر ئىشلەتكىلى بولسا، ئەپ ئۆزلۈكىدىن WebSocket نى ئىشلىتىپ ئۇقتۇرۇشنىڭ يەتكۈزۈلۈشىگە كاپالەتلىك قىلىدۇ.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">يەتكۈزۈش مۇلازىمىتى</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">UnifiedPush سەپلەش</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UnifiedPush ئىشلىتىشتە، سىز MollySocket مۇلازىمېتىردىن بىرنى زىيارەت قىلىپ Signal ھېساباتىڭىز بىلەن باغلىشىڭىز كېرەك.\n\nباشلاشتا مۇلازىمېتىر تەمىنلىگەن QR كودىنى تاراڭ.</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">تارقاتقۇچى ئەپى</string>
     <string name="UnifiedPushSettingsFragment__status">ھالەت</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">چېكىلسە چاپلاش تاختىسىغا كۆچۈرىدۇ</string>
@@ -95,12 +81,9 @@
         <item quantity="one">%d باغلانغان ئۈسكۈنە</item>
         <item quantity="other">%d باغلانغان ئۈسكۈنە</item>
     </plurals>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">ئەپ قۇلۇپلانغاندا ئۇچۇر تاپشۇرۇۋېلىش ياكى ئالمىغان چاقىرىش ئۇقتۇرۇشى.</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Molly ئىشلەتكۈچىنىڭ سىز ئىكەنلىكىنى جەزملەڭ</string>
     <string name="RegistrationActivity_link_device">مەۋجۇت ئۈسكۈنىگە باغلاندى</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Android ئۈسكۈنىسى ئۈچۈن: Molly. نى ئورنىتىشتا %s نى زىيارەت قىلىڭ.</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">ئۇقتۇرۇش يەتكۈزۈشنى تىزىملىتىۋاتقاندا خاتالىق كۆرۈلدى: %s</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket مۇلازىمېتىر</string>
     <string name="UnifiedPushSettingsFragment__none_available">ھېچنېمە يوق</string>
     <string name="UnifiedPushSettingsFragment__status_summary_no_distributor">UnifiedPush تارقاتقۇچى ئورنىتىلمىغان</string>
     <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">UnifiedPush ئاخىرقى نۇقتىڭىز ئۆزگەردى. سىز چوقۇم MollySocket دىكى باغلىنىشىڭىزنى يېڭىلىشىڭىز كېرەك.</string>
@@ -118,16 +101,12 @@
     <string name="LinkDeviceFragment__molly_on_another_device">باشقا ئۈسكۈنىدىكى Molly</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">ئۈسكۈنىڭىز كۈتۈش ھالىتىدە تۇرغان تەقدىردىمۇ، Molly نىڭ ۋاقتىدا ئۇقتۇرۇش يەتكۈزۈشىگە يول قويىدۇ.</string>
     <string name="DozeReminder_disable_battery_restrictions">توكدان چەكلىمىسىنى چەكلە</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">ئاخىرقى قېتىم تەكشۈرۈلگەن ۋاقىت: %s</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Play مۇلازىمىتىنى تىزىملىتالمىدى</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">تەڭشەك › ئۇقتۇرۇشتا كاندىدات ئۇقتۇرۇش يەتكۈزۈش مۇلازىمىتىنى ئالماشتۇرىدۇ ياكى Play مۇلازىمىتى مەسىلىسىنى ھەل قىلىدۇ.</string>
     <string name="app_icon_label_zen">ئىستىقامەت</string>
     <string name="app_icon_label_music">نەغمە</string>
     <string name="app_icon_label_moon">ئاي</string>
     <string name="preferences__follow_system">سىستېمىغا ئەگەش</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">بۇ ئۈسكۈنىگە ئورنىتىلغان Google Play مۇلازىمىتىنىڭ ۋاقتى ئۆتكەن.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play مۇلازىمەتلىرى يېڭىلىنىۋاتىدۇ ياكى ئۇلارنى ۋاقىتلىق ئىشلەتكىلى بولمايدۇ. سەل تۇرۇپ قايتا سىناڭ.</string>
     <string name="please_wait">سەل كۈتۈڭ…</string>
-    <string name="NotificationsSettingsFragment__notify_when">ئۇقتۇرۇش ۋاقتى…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">ئىشلەتكۈچى نامى ئۇلانمىسىنى كۆچۈرۈش ياكى ئورتاقلىشىش</string>
 </resources>

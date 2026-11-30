@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">கைரேகை அல்லது முக அங்கீகாரத்துடன் மோலி அணுகலை பூட்டுங்கள்</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">இந்த சாதனத்தில் பயோமெட்ரிக் நற்பொருத்தங்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">உங்கள் பயோமெட்ரிக்சை முதலில் ஆண்ட்ராய்டு அமைப்புகளில் அமைக்கவும்</string>
+    <string name="preferences__include_beta_updates">பீட்டா புதுப்பிப்புகளைச் சேர்க்கவும்</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">பூட்டப்பட்டிருக்கும் போது புதிய செயல்பாடு</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">பயன்பாடு பூட்டப்படும்போது செய்திகள் அல்லது தவறவிட்ட அழைப்புகளுக்கான அறிவிப்புகளைப் பெறுங்கள்.</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">புதிய வெளியீடுகளை அவ்வப்போது சரிபார்த்து அவற்றை நிறுவச் சொல்லுங்கள்</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">ஒருங்கிணைந்த புசை உள்ளமைக்கவும்</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">மோலிச்கே சேவையகம்</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">மன்னிக்கவும், இந்த அம்சத்திற்கு FCM அல்லது UNIFIDEPUSH வழியாக வழங்கப்படும் புச் அறிவிப்புகள் தேவை, அவை தற்போது கிடைக்கவில்லை.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">கடைசியாக சரிபார்க்கப்பட்டது: %s</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">புச் அறிவிப்புகளுக்கு பதிவு செய்யும் போது பிழை ஏற்பட்டது. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">கூகிள் பிளே சேவைகள் நிறுவப்பட்டு இயக்கப்பட்டதா என்பதை சரிபார்க்கவும் அல்லது மாற்று புச் சேவைக்கு மாறவும்.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">அறிவிப்புகளை அழுத்தவும்</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">புச் அறிவிப்புகளுக்கு உங்களுக்கு விருப்பமான சேவையைத் தேர்ந்தெடுக்கவும். கிடைக்கவில்லை என்றால், அறிவிப்புகள் வழங்கப்படுவதை உறுதிசெய்ய பயன்பாடு தானாகவே வெப்சாக்கெட்டைப் பயன்படுத்தும்.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">விநியோக பணி</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UNIFICEPUSH ஐப் பயன்படுத்த, உங்கள் சமிக்ஞை கணக்கை இணைக்க மோல்சாக்கெட் சேவையகத்திற்கு அணுகல் தேவை.\n\n உங்கள் சேவையகத்தால் வழங்கப்பட்ட QR குறியீட்டை ச்கேன் செய்வதன் மூலம் தொடங்கவும்.</string>
+    <string name="preferences__autoupdate_molly">தானாக புதுப்பித்தல் மோலி</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">பீட்டா பதிப்புகள் சோதனை நோக்கங்களுக்காக வடிவமைக்கப்பட்டுள்ளன மற்றும் பிழைகள் இருக்கலாம்</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">புதுப்பிப்புகளுக்கு, உங்கள் ஆப் ச்டோரை சரிபார்க்கவும். இந்த பதிப்பில் பயன்பாட்டில் உள்ள புதுப்பிப்பாளர் இல்லை.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">இந்தச் சாதனத்தில் Google Play சேவைகளின் நிறுவப்பட்ட பதிப்பு காலாவதியானது.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play சேவைகள் புதுப்பித்தல் அல்லது தற்காலிகமாக கிடைக்கவில்லை. தயவு செய்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="NotificationsSettingsFragment__notify_when">எப்போது அறிவிக்கவும்…</string>
 </resources>

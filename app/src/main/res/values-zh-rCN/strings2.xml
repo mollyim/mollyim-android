@@ -29,8 +29,6 @@
     <string name="preferences__map_satellite">卫星</string>
     <string name="preferences__map_hybrid">混合型</string>
     <string name="preferences__map_normal">正常</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">定期检查新版本并请求安装它们</string>
-    <string name="preferences__autoupdate_molly">自动更新Molly</string>
     <string name="arrays__tor_via_orbot">Tor通过Orbot</string>
     <string name="arrays__none">无</string>
     <string name="preferences_network__online">在线</string>
@@ -48,8 +46,6 @@
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">如果你的设备无法扫描二维码，你可以手动输入编码存储在二维码中的链接。</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">删除并禁用调试日志？</string>
     <string name="DeviceAddFragment__link_without_scanning">未扫描的链接</string>
-    <string name="preferences__include_beta_updates">包括测试版更新</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta 版本用于测试目的，可能包含 bug</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">请确认确实是你本人要用 Molly</string>
     <string name="BiometricDialogFragment__biometric_verification">生物识别特征验证</string>
     <string name="BioTextPreference_no_linked_devices">无连接的设备</string>
@@ -58,17 +54,11 @@
     </plurals>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">自动检查更新吗？</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">当更新可用时，你会收到通知</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">检查更新</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly 可以定期检查新版本并请求安装。</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s 未注册 Signal</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">秒</string>
     <string name="RegistrationActivity_device_name_description">设备名</string>
     <string name="RegistrationActivity_link_device">链接到现有设备</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">抱歉，此功能需要通过 FCM 或 UnifiedPush 传送推送通知，而 FCM 和 UnifiedPush 目前均不可用。</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">锁定期间有新活动</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">在应用锁定时接收消息或未接来电的通知。</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">更新应用请查询你的应用商店。此版本不含应用内更新器。</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">上次检查：%s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly 已锁定</string>
     <string name="LinkDeviceFragment__molly_on_another_device">另一台设备上的 Molly</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">链接后，新消息会在所有设备间同步，但之前消息历史不会被传输。</string>
@@ -77,18 +67,10 @@
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">收发信息在所有链接的设备上都是私密的。</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Molly 支持链接到其他运行 Molly 的安卓设备，以及运行 Signal 的桌面设备和 iPad。</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">在“设置 &gt; 通知”中切换到替代推送服务或者修复 Play Services 的问题。</string>
-    <string name="NotificationsSettingsFragment__delivery_service">通知传递服务</string>
-    <string name="NotificationsSettingsFragment__push_notifications">推送通知</string>
     <string name="DozeReminder_disable_battery_restrictions">停用电池限制</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">允许 Molly 及时传递通知，即便在设备处于待机状态时。</string>
     <string name="IncomingMessageObserver_websocket_service">WebSocket 服务</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">无法注册 Play Services</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">选择首选的推送通知服务。如果不可用，应用将自动使用 WebSocket 确保通知被传递。</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">注册推送通知时出错。%s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">请检查是否已安装并启用 Google Play 服务，或者切换到替代推送服务。</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">配置 UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">要使用 UnifiedPush，你需要可以访问一台 MollySocket 服务器来链接你的 Signal 账户。\n\n要开始，请扫描由你的服务器提供的二维码。</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket 服务器</string>
     <string name="UnifiedPushSettingsFragment__none_available">没有可用的</string>
     <string name="UnifiedPushSettingsFragment__status">状态</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">轻按复制到剪贴板</string>
@@ -125,9 +107,6 @@
     <string name="app_icon_label_moon">月亮</string>
     <string name="app_icon_label_music">音乐</string>
     <string name="preferences__follow_system">跟随系统</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">此设备上安装的 Google Play 服务已过时。</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play 服务正在更新或者暂时不可用，请稍后再试。</string>
     <string name="please_wait">请稍候…</string>
-    <string name="NotificationsSettingsFragment__notify_when">发送通知，当…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">复制或分享用户名链接</string>
 </resources>

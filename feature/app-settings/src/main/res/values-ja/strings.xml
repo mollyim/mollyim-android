@@ -315,9 +315,9 @@
     <!-- Bullet point on the delete account screen, shown in place of the plain one when the account has a username. Placeholder is the username. -->
     <string name="DeleteAccountScreen__delete_your_account_info_and_profile_photo_including_your_username_s">あなたのアカウント情報とプロフィール画像、ユーザーネーム「%1$s」が消去されます</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, telling the user their account ID and recovery key will be deleted -->
-    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">Delete your account ID and recovery key.</string>
+    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">IDアカウントと回復キーが消去されます</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, warning the user that the account can\'t be registered again or restored afterwards -->
-    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">You won\'t be able to re-register or restore your account.</string>
+    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">再登録またはアカウントの復元ができなくなります</string>
     <!-- Bullet point on the delete account screen warning the user that the deletion is permanent -->
     <string name="DeleteAccountScreen__this_action_can_not_be_undone">消去すると復元することはできません。</string>
     <!-- Message of the deletion confirmation dialog, shown when the account has a username. Placeholder is the username. -->
@@ -438,8 +438,31 @@
     <string name="preferences_normal">普通</string>
     <!-- Preference summary for compact navigation bar size -->
     <string name="preferences_compact">小</string>
+
+    <!-- AppearanceSettingsScreen -->
     <!-- Dialog message body explaining that we have to restart the app in order to apply the user\'s new language setting.  -->
     <string name="preferences_language_change_confirmation_message">新しい言語設定を適用するために、アプリが再起動します。</string>
+    <!-- Dialog message body shown when selecting a language that hasn\'t been downloaded yet, notifying the user that a download will happen and then restart. -->
+    <string name="preferences_language_change_download_confirmation_message">Signalは、言語パックをダウンロードすると、新しい言語設定を適用するためにアプリを再起動します。</string>
+    <!-- Dialog message shown while a language pack is being downloaded after the user picks a language. -->
+    <string name="preferences_language_change_downloading_message">言語パックをダウンロード中…</string>
+    <!-- Dialog message shown when downloading a language pack fails for a reason that trying again may fix. %1$d is Google Play\'s numeric error code, for example -6, shown so the user can report it. -->
+    <string name="preferences_language_change_download_failed_message">言語パックをダウンロードできませんでした（エラー%1$d）。インターネット接続を確認して再度試してください。</string>
+    <!-- Dialog message shown when downloading a language pack fails because the device is out of storage. -->
+    <string name="preferences_language_change_download_failed_storage_message">言語パックをダウンロードできませんでした。端末の空き容量を増やして、もう一度お試しください。</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the Google Play Store or Google Play services app is missing, or Google Play didn\'t install this copy of Signal. Directs the user to download a universal build with full language support from signal.org. "Google Play" is a product name and "signal.org" is a web address; do not translate either. -->
+    <string name="preferences_language_change_download_failed_play_unavailable_message">この Signal アプリについては、Google Playからは言語パックをダウンロードできません。signal.orgからAPKをダウンロードすればすべての言語がサポートされています。</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play Store app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_disabled_message">言語パックはGoogle Playを介してダウンロードされますが、この端末上では無効になっています。設定で有効にすると言語をダウンロードできます。</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play services app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_services_disabled_message">言語パックはGoogle Playサービスを介してダウンロードされますが、この端末上では同サービスが無効になっています。設定で有効にすると言語をダウンロードできます。</string>
+    <!-- Positive button label on the language pack download failure dialog when the Google Play Store or Google Play services app is turned off. Opens that app\'s page in system settings, where it can be turned on. -->
+    <string name="preferences_language_unavailable_open_settings">設定を開く</string>
+    <!-- Positive button label on the language pack download failure dialog. Starts the download again. -->
+    <string name="preferences_language_change_download_retry">もう一度試す</string>
+    <!-- Positive button label on the language pack download failure dialog when Google Play cannot download the pack. Opens signal.org/android/apk in a browser. -->
+    <string name="preferences_language_unavailable_visit_website">Webサイトへアクセス</string>
+
     <!-- Phone number heading displayed as a screen title -->
     <string name="preferences_app_protection__phone_number">電話番号</string>
     <!-- Section title above two radio buttons for enabling and disabling phone number display -->
@@ -499,6 +522,10 @@
     <string name="DataAndStorageSettingsFragment__staying_connected_while_in_the_background_will_likely_result_in_increased_battery_usage">バックグラウンドで接続したままにすると、バッテリーの消費量が増える可能性があります。ほとんどの端末ではこの設定は必要ではありません。通知が届かないなどの問題がある時のみ有効にしてください。</string>
     <!-- Button label that enables the "Stay connected in background" setting from a confirmation dialog -->
     <string name="DataAndStorageSettingsFragment__enable">有効にする</string>
+    <!-- Body of a confirmation dialog shown when a user without Google Play Services tries to disable the "Stay connected in background" setting -->
+    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">Google Playサービスはこの端末ではご利用になれません。この設定が無効になっていると、アプリがバックグランドで動作している間メッセージを受け取れなくなります。</string>
+    <!-- Button label that disables the "Stay connected in background" setting from a confirmation dialog -->
+    <string name="DataAndStorageSettingsFragment__continue">続行</string>
   <!-- Setting option that can be selected to default media to be sent as high quality by default -->
   <string name="SentMediaQuality__high">高画質</string>
   <!-- Setting option that can be selected to default media to be sent as standard quality by default -->
@@ -659,6 +686,30 @@
     <string name="PrivacySettingsScreen__signal">Molly</string>
     <!-- Link after the incognito keyboard disclaimer that opens a support article -->
     <string name="PrivacySettingsScreen__learn_more">詳しく見る</string>
+    <!-- Section header in privacy settings above the rows for hidden and blocked contacts -->
+    <string name="PrivacySettingsScreen__hidden_and_blocked">非表示とブロック</string>
+    <!-- Row label in privacy settings shown when the user has no hidden contacts or no blocked contacts -->
+    <string name="PrivacySettingsScreen__none">なし</string>
+    <!-- Row title in privacy settings that opens the list of contacts the user has hidden -->
+    <string name="PrivacySettingsScreen__hidden">非表示</string>
+    <!-- Row label in privacy settings showing how many contacts the user has hidden. Placeholder is the count. -->
+    <plurals name="PrivacySettingsScreen__d_hidden_contacts">
+        <item quantity="other">%1$d人</item>
+    </plurals>
+
+    <!-- HiddenContactsScreen -->
+    <!-- Title of the screen listing the contacts the user has hidden -->
+    <string name="HiddenContactsScreen__hidden_contacts">非表示にした連絡先</string>
+    <!-- Explanation at the top of the hidden contacts screen -->
+    <string name="HiddenContactsScreen__hidden_contacts_description">非表示にした連絡先は検索しても表示されません。相手があなたにメッセージを送信すると、メッセージリクエストを受け取ることになります。連絡先をタップすると、非表示が解除されます。</string>
+    <!-- Shown on the hidden contacts screen when the user hasn\'t hidden anyone -->
+    <string name="HiddenContactsScreen__no_hidden_contacts">非表示にした連絡先はいません</string>
+    <!-- Dialog title asking whether to unhide a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__unhide_s">%1$sの非表示を解除しますか？</string>
+    <!-- Dialog body explaining what unhiding a contact does -->
+    <string name="HiddenContactsScreen__unhide_body">解除すると、相手は検索結果に表示されるようになり、また、あなたのプロフィールを閲覧できるようになります。</string>
+    <!-- Dialog button that unhides a contact -->
+    <string name="HiddenContactsScreen__unhide">再表示</string>
 
     <!-- AppSettingsScreen -->
     <!-- String alerting user that backup storage limit has been reached -->
@@ -682,9 +733,9 @@
     <!-- Warning row in app settings shown when the user\'s backups subscription was already redeemed -->
     <string name="AppSettingsScreen__couldnt_redeem_your_backups_subscription">バックアップのサブスクリプションを有効化することができませんでした</string>
     <!-- App settings row that opens donations -->
-    <string name="AppSettingsScreen__donate_to_signal">Signalへの寄付</string>
+    <string name="AppSettingsScreen__donate_to_signal">Mollyへの寄付</string>
     <!-- App settings row that opens internal-only preferences -->
-    <string name="AppSettingsScreen__internal_preferences">Internal Preferences</string>
+    <string name="AppSettingsScreen__internal_preferences">内部設定</string>
     <!-- App settings row that opens linked devices -->
     <string name="AppSettingsScreen__linked_devices">リンク済み端末</string>
     <!-- App settings row that opens notification settings -->
@@ -706,6 +757,21 @@
 
     <!-- Content description for the back button on the chats settings screen -->
     <string name="ChatsSettingsScreen__go_back">戻る</string>
+
+    <!-- StorageUsageOverview -->
+    <string name="preferences_storage__photos">写真</string>
+    <string name="preferences_storage__videos">動画</string>
+    <string name="preferences_storage__files">ファイル</string>
+    <string name="preferences_storage__audio">音声</string>
+    <!-- Storage usage legend label for the size of the main message database -->
+    <string name="preferences_storage__messages">メッセージ</string>
+    <!-- Storage usage legend label for the size of downloaded sticker packs -->
+    <string name="preferences_storage__stickers">ステッカー</string>
+    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
+    <string name="preferences_storage__other">その他</string>
+    <!-- Shown in place of the total storage size while usage is still being computed -->
+    <string name="preferences_storage__calculating">計算中…</string>
+    <string name="preferences_storage__review_storage">ストレージを確認</string>
 
     <!-- TwoFactorVerifyScreen -->
     <!-- Title of the screens where the user verifies one of their two-factor authentication methods -->
@@ -742,6 +808,35 @@
     <string name="EditProfileNameScreen__save">保存</string>
     <!-- Snackbar shown when your profile name couldn\'t be saved because of a network problem -->
     <string name="EditProfileNameScreen__failed_to_save_due_to_network_issues">ネットワークエラーのため保存に失敗しました。あとで再度試してください。</string>
+
+    <!-- KeepMessagesSettingsScreen -->
+    <string name="preferences__keep_messages">メッセージの保存期間</string>
+    <!-- Option for keeping messages forever when managing storage -->
+    <string name="preferences_storage__forever">無期限</string>
+    <string name="preferences_storage__one_year">1年</string>
+    <string name="preferences_storage__six_months">6ヶ月</string>
+    <string name="preferences_storage__thirty_days">30日</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
+    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">選択した期間を超えた古いメッセージは完全に消去されます。</string>
+    <string name="preferences_storage__delete_older_messages">より古いメッセージを消去しますか？</string>
+    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">%1$sより古いすべてのメッセージ履歴とメディアを、この端末から完全に消去します。</string>
+    <!-- Dialog action that confirms deleting older messages -->
+    <string name="preferences_storage__delete">消去</string>
+
+    <!-- ChatLengthLimitSettingsScreen -->
+    <string name="preferences__conversation_length_limit">チャットの最大メッセージ件数</string>
+    <plurals name="preferences_storage__s_messages_plural">
+        <item quantity="other">%1$s件のメッセージ</item>
+    </plurals>
+    <!-- Option for setting no limit of the length of chat messages -->
+    <string name="preferences_storage__none">なし</string>
+    <string name="preferences_storage__custom">カスタム</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
+    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">選択した最大件数を超えたメッセージは完全に消去されます。</string>
+    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
+    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
+        <item quantity="other">すべてのチャットで最新 %1$s 件のメッセージを残して完全に消去します。</item>
+    </plurals>
 
     <!-- EditAboutScreen -->
     <!-- Title of the screen for editing the about text on your profile -->
@@ -801,7 +896,7 @@
     <!-- Displayed when the chosen discriminator is not available for the given nickname -->
     <string name="UsernameEditFragment__this_username_is_not_available_try_another_number">このユーザーネームは使用できません。別の数字をお試し下さい。</string>
     <!-- Displayed when the chosen discriminator is too short -->
-    <string name="UsernameEditFragment__invalid_username_enter_a_minimum_of_d_digits">ユーザーネームが無効です。数字は%1$d以上入力してください。</string>
+    <string name="UsernameEditFragment__invalid_username_enter_a_minimum_of_d_digits">ユーザーネームが無効です。数字は%1$d桁以上で入力してください。</string>
     <!-- Displayed when the chosen discriminator is too long -->
     <string name="UsernameEditFragment__invalid_username_enter_a_maximum_of_d_digits">ユーザーネームが無効です。入力できる数字は、最大で%1$d桁までです。</string>
     <!-- Displayed when the chosen discriminator is 00 -->
@@ -942,7 +1037,7 @@
     <!-- Body of a dialog that is displayed when we successfully reset you username link. -->
     <string name="UsernameLinkSettings_reset_link_result_success">QRコードとリンクがリセットされ、新しいQRコードとリンクが作成されました。</string>
     <!-- Description text for QR code and links in the username link settings -->
-    <string name="UsernameLinkSettings_qr_description">QR コードとリンクは、信頼できる人とのみ共有してください。共有すると、相手はお客様のユーザーネームを見たりチャットしたりできるようになります。</string>
+    <string name="UsernameLinkSettings_qr_description">QR コードとリンクは、信頼できる人とのみ共有してください。共有すると、相手はあなたのユーザーネームを見たりチャットしたりできるようになります。</string>
     <!-- Button label for a button that will reset your username and give you a new link -->
     <string name="UsernameLinkSettings_reset_button_label">リセット</string>
     <!-- Button label for the link button in the username link settings -->
@@ -971,4 +1066,235 @@
     <string name="UsernameLinkSettingsScreen__allow_access">アクセスを許可</string>
     <!-- Shown when the camera permission was denied, or permanently denied, and a QR code can\'t be scanned -->
     <string name="UsernameLinkSettingsScreen__camera_needed">Mollyは、QRコードをスキャンするためにカメラへのアクセスが必要です</string>
+
+    <!-- ManageStorageSettingsScreen -->
+    <string name="preferences__storage">ストレージ</string>
+    <string name="preferences_storage__storage_usage">ストレージ使用量</string>
+    <!-- Setting section title header for storage optimization -->
+    <string name="ManageStorageSettingsFragment__on_device_storage">Mollyストレージ</string>
+    <!-- Setting row title for storage optimization -->
+    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Mollyのストレージの最適化</string>
+    <!-- Setting row explanation for storage optimization -->
+    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">未使用のメディアはオフロードされますが、バックアップからいつでもダウンロードできます。</string>
+    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
+    <string name="ManageStorageSettingsFragment_chat_limit">チャット内の最大メッセージ件数</string>
+    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_title">リンク済み端末に制限を適用する</string>
+    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_description">有効にすると、チャット内の最大メッセージ件数が制限を超えた際にリンク済み端末からも消去されます。</string>
+    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
+    <string name="ManageStorageSettingsFragment_delete_message_history">メッセージ履歴を消去する</string>
+    <!-- Dialog title shown when selecting delete message history from manage storage -->
+    <string name="preferences_storage__delete_message_history">メッセージ履歴を消去しますか？</string>
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">すべてのメッセージ履歴とメディアを、この端末から完全に消去します。</string>
+    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">この端末と、リンク済み端末からすべてのメッセージ履歴とメディアが完全に消去されます。</string>
+    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">本当にすべてのメッセージ履歴を消去しますか？</string>
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">すべてのメッセージ履歴を完全に削除します。取り消しはできません。</string>
+    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">すべてのメッセージ履歴を、すべての端末から完全に削除します。削除すると復元することはできません。</string>
+    <string name="preferences_storage__delete_all_now">すべて消去する</string>
+    <!-- Dialog message for paid tier pending dialog -->
+    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">ストレージの最適化は、Signalセキュアバックアップの有料版でのみご利用いただけます。バックアップサブスクリプションはまだ処理中で、アクティブになっていません。あとでもう一度お試しください。</string>
+    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">端末内バックアップからメディアが削除されます</string>
+    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">「Mollyのストレージを最適化」をオンにすると、端末上の以前のメディアはオフロードされます。オフロードされたメディアはいつでも再ダウンロードできますが、端末内バックアップからも削除されます。</string>
+    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <string name="ManageStorageSettingsFragment__turn_on">有効にする</string>
+
+    <!-- MutedNotificationsScreen -->
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body">このチャットをミュート中に通話が開始されたときに着信音を鳴らす、または通知します。</string>
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body_global">ミュート中のチャットで着信音を鳴らす、または通知します。</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body">このチャットをミュート中にあなたがメンションされた時に通知します。</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body_global">ミュート中のチャットでメンションされたとき通知します。</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body">このチャットをミュート中にあなたのメッセージに誰かが返信したときに通知します。</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body_global">ミュート中のチャットであなたのメッセージに誰かが返信したときに通知します。</string>
+    <!-- Header to describe screen that shows while muted settings -->
+    <string name="MutedNotificationsFragment__while">ミュート中</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsScreen__calls">通話</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsScreen__mentions">メンション</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsScreen__replies">返信</string>
+
+    <!-- NotificationsSettingsScreen -->
+    <!-- Displayed in a toast when we fail to open the ringtone picker -->
+    <string name="NotificationSettingsFragment__failed_to_open_picker">ファイルピッカーを開けませんでした</string>
+    <!-- Banner title when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__to_enable_notifications">通知を有効にするには、Mollyに通知を表示する権限を与える必要があります。</string>
+    <!-- Banner action when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__turn_on">有効にする</string>
+    <string name="NotificationsSettingsFragment__calls">通話</string>
+    <string name="NotificationsSettingsFragment__contact_joins_signal">連絡先のSignal参加時</string>
+    <!-- Notification preference summary text -->
+    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">プロファイルを作成すると、通知を受け取りたい相手やグループを限定できます。</string>
+    <!-- Notification body to get notified when someone joins Signal -->
+    <string name="NotificationsSettingsFragment__notify_contact">連絡先に登録している相手がSignalに参加したときに通知を表示します</string>
+    <!-- Option to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset">通知設定のリセット</string>
+    <!-- Dialog to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_body">すべてのチャットの通知設定をデフォルトに戻しますか？</string>
+    <!-- Confirmation button to reset dialog -->
+    <string name="NotificationsSettingsFragment__reset_confirm">リセットする</string>
+    <!-- Option body to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_notifications">各チャットのカスタム設定を含め、通知設定をデフォルトに戻します</string>
+    <!-- Notification header for sounds -->
+    <string name="NotificationsSettingsFragment__sounds">着信音</string>
+    <string name="NotificationsSettingsFragment__unknown_ringtone">不明な着信音</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="NotificationsSettingsScreen__calls">通話</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="NotificationsSettingsScreen__mentions">メンション</string>
+    <!-- Notification preference header -->
+    <string name="NotificationsSettingsScreen__notification_profiles">通知プロファイル</string>
+    <string name="NotificationsSettingsScreen__notifications">通知</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="NotificationsSettingsScreen__replies">返信</string>
+    <string name="NotificationsSettingsScreen__silent">無音</string>
+    <!-- Option in settings to turn on unread reminders -->
+    <string name="NotificationsSettingsScreen__unread_reminders">未読リマインダー</string>
+    <string name="arrays__default">既定</string>
+    <string name="arrays__high">高</string>
+    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
+    <string name="arrays__max">最大</string>
+    <string name="arrays__name_and_message">名前とメッセージ</string>
+    <string name="arrays__name_only">名前のみ</string>
+    <string name="arrays__no_name_or_message">名前もメッセージも非表示</string>
+    <string name="preferences__blue">青</string>
+    <!-- Preference header for call notifications -->
+    <string name="preferences__call_notifications">着信通知</string>
+    <string name="preferences__change_sound_and_vibration">サウンドとバイブの変更</string>
+    <string name="preferences__customize">カスタマイズ</string>
+    <string name="preferences__cyan">シアン</string>
+    <!-- Preference menu item to use the default sound for notifications -->
+    <string name="preferences__default">既定</string>
+    <!-- Preference item menu to enable notifications -->
+    <string name="preferences__enable_notifications">通知を有効にする</string>
+    <string name="preferences__fast">速い</string>
+    <string name="preferences__five_times">5回</string>
+    <string name="preferences__green">緑</string>
+    <string name="preferences__led_color">LED色</string>
+    <string name="preferences__magenta">マゼンタ</string>
+    <string name="preferences__never">なし</string>
+    <string name="preferences__normal">普通</string>
+    <string name="preferences__one_time">1回</string>
+    <string name="preferences__orange">オレンジ</string>
+    <string name="preferences__pref_led_blink_title">LED点滅パターン</string>
+    <string name="preferences__red">赤</string>
+    <string name="preferences__repeat_alerts">アラートの繰り返し</string>
+    <string name="preferences__slow">遅い</string>
+    <!-- Preference menu item to control the sound of notifications -->
+    <string name="preferences__sound">着信音</string>
+    <string name="preferences__ten_times">10回</string>
+    <string name="preferences__three_times">3回</string>
+    <string name="preferences__two_times">2回</string>
+    <string name="preferences__vibrate">バイブレーション</string>
+    <string name="preferences__white">白</string>
+    <string name="preferences_notifications__in_chat_sounds">チャット中の着信音</string>
+    <!-- Body option in settings to turn on reaction notifications    -->
+    <string name="preferences_notifications__notify_reaction">送信したメッセージへのリアクションの通知を表示します</string>
+    <!-- Body option to turn on unread reminders -->
+    <string name="preferences_notifications__notify_unread">ミュート中のチャットに未読メッセージがある場合、ときどき通知をおこないます</string>
+    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
+    <string name="preferences_notifications__priority">優先度</string>
+    <!-- Option in settings to turn on reaction notifications -->
+    <string name="preferences_notifications__reaction">リアクション通知</string>
+    <string name="preferences_notifications__ringtone">着信音</string>
+    <string name="preferences_notifications__show">表示</string>
+    <!-- Option in settings to trouble shoot delayed notifications -->
+    <string name="preferences_notifications__troubleshoot">さまざまな通知のトラブルシューティング</string>
+    <!-- Preference item to set notification settings when chats are muted -->
+    <string name="preferences_notifications__while_muted">ミュート中</string>
+
+    <!-- SelectRecipientsScreen -->
+    <!-- Call to action button on contact picker for adding to profile -->
+    <string name="SelectRecipientsFragment__add">追加する</string>
+    <!-- Title for add recipients to notification profile screen in create flow -->
+    <string name="SelectRecipientsScreen__allowed_notifications">通知許可</string>
+
+    <!-- AdvancedPrivacySettingsScreen -->
+    <string name="preferences__advanced">詳細設定</string>
+    <string name="preferences_advanced__always_relay_calls">通話を常に中継する</string>
+    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">すべての通話をSignalサーバで中継して、相手にIPアドレスを知られることを防ぎます。ただし通話の品質は下がります。</string>
+    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
+    <string name="preferences_communication__category_censorship_circumvention">検閲回避</string>
+    <!-- Title of the \'censorship circumvention\' toggle switch -->
+    <string name="preferences_communication__censorship_circumvention">検閲回避</string>
+    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">有効にすると、Mollyは検閲回避を試行します。Mollyが検閲される場所にいない場合は、有効にしないでください。</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">アカウントの電話番号に基づいた、検閲回避が有効になりました。</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">検閲回避を手動で無効にしました。</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
+    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">すでにSignalサービスに接続しているため、検問回避は不要です。</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
+    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">検閲回避は、インターネットに接続されている場合にのみ有効です。</string>
+    <string name="preferences_communication__category_sealed_sender">送信者の保護</string>
+    <string name="AdvancedPrivacySettingsFragment__show_status_icon">ステータスアイコンを表示する</string>
+    <string name="AdvancedPrivacySettingsFragment__show_an_icon">送信者の保護を使用して届けられたメッセージの詳細で、アイコンを表示します。</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone">全員を許可する</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">あなたのプロフィールを共有しておらず、連絡先にもないユーザーからのメッセージ受信において、送信者の保護を有効にします。</string>
+    <!-- Preference title for automatic key verification -->
+    <string name="preferences_automatic_key_verification">自動キー検証</string>
+    <!-- Preference summary for automatic key verification -->
+    <string name="preferences_automatic_key_verification_body">有効にすると、Mollyは1対1のチャットの暗号化を自動的に検証します。</string>
+
+    <!-- ExpireTimerSettingsScreen -->
+    <!-- Title of the screen for choosing a disappearing messages timer -->
+    <string name="ExpireTimerSettingsScreen__disappearing_messages">消えるメッセージ</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">有効にすると、あなたの新規チャットで新たに送受信されるメッセージは、閲覧後に消えます。</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">有効にすると、このチャットで新たに送受信されたメッセージは、閲覧後に消えます。</string>
+    <string name="ExpireTimerSettingsFragment__off">オフ</string>
+    <string name="ExpireTimerSettingsFragment__4_weeks">4週間</string>
+    <string name="ExpireTimerSettingsFragment__1_week">1週間</string>
+    <string name="ExpireTimerSettingsFragment__1_day">1日</string>
+    <string name="ExpireTimerSettingsFragment__8_hours">8時間</string>
+    <string name="ExpireTimerSettingsFragment__1_hour">1時間</string>
+    <string name="ExpireTimerSettingsFragment__5_minutes">5分</string>
+    <string name="ExpireTimerSettingsFragment__30_seconds">30秒</string>
+    <string name="ExpireTimerSettingsFragment__custom_time">カスタム時間</string>
+    <string name="ExpireTimerSettingsFragment__save">保存</string>
+
+    <!-- AccountSettingsScreen -->
+    <!-- Snackbar shown after the user creates a PIN -->
+    <string name="AccountSettingsScreen__pin_created">PINを作成しました。</string>
+    <!-- Snackbar shown when wiping all of the app\'s data on this device fails -->
+    <string name="AccountSettingsScreen__delete_all_data_failed">データの消去に失敗しました</string>
+    <string name="preferences_app_protection__failed_to_enable_registration_lock">登録ロックを有効にすることに失敗しました。</string>
+    <string name="preferences_app_protection__failed_to_disable_registration_lock">登録ロックを無効にすることに失敗しました</string>
+
+    <!-- AdvancedPinSettingsScreen -->
+    <!-- Title of toolbar for the advanced pin settings screen -->
+    <string name="preferences__advanced_pin_settings_title">PINの詳細設定</string>
+    <string name="preferences__enable_pin">PINを有効化</string>
+    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">Signal内に保存された情報は、PINにより暗号化を保持されるため、あなたのみアクセスできます。PINを使うことで、Signalの再インストール時にあなたのプロフィール、設定および連絡先が復元されます。アプリを開く際にはPINは必要はありません。</string>
+    <string name="preferences__disable_pin">PINを無効化</string>
+    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">PINを無効にすると、自身でバックアップと復元を行わない限り、Signalに再登録する際すべてのデータが失われます。PINを無効にしている間は登録ロックは使用できません。</string>
+    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">登録ロックを使うにはPINが必要です。PINを無効にするには、まず登録ロックを無効にしてください。</string>
+    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">決済機能リカバリーフレーズの保管</string>
+    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">PINを無効にする前に、決済口座を回復するためのリカバリーフレーズを保管しなければなりません。</string>
+    <string name="ApplicationPreferencesActivity_record_phrase">フレーズを記録</string>
+    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">新しい回復キーを作成する</string>
+    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">PINを無効にする前に、新しい回復キーを作成・記録する必要があります。</string>
+    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">キーを作成</string>
+    <string name="ApplicationPreferencesActivity_pin_created">PINを作成しました。</string>
+    <string name="ApplicationPreferencesActivity_pin_disabled">PINを無効にしました。</string>
+
+    <!-- Title of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard_changes">変更を破棄しますか？</string>
+    <!-- Body of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__you_will_lose_changes">おこなった変更が破棄されます。</string>
+    <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard">破棄する</string>
 </resources>

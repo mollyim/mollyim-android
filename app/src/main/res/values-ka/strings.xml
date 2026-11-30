@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">სერვერთან დაკავშირებისას დაფიქსირდა შეცდომა!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">პინ-კოდი საჭიროა რეგისტრაციის ბლოკირებისთვის. პინ-კოდის გასათიშად, ჯერ უნდა გათიშო რეგისტრაციის ბლოკირება.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">პინ-კოდი შექმნილია.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">პინ-კოდი გათიშულია.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">ჩაიწერე ტრანზაქციების აღდგენის ფრაზა</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">ჩაიწერე ფრაზა</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">სანამ პინ-კოდის გამორთვას შეძლებ, უნდა ჩაიწერო შენი ტრანზაქციების აღდგენის ფრაზა, რათა უზრუნველყო შენი გადახდების მონაცემების აღდგენა.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">შექმენი ახალი აღდგენის გასაღები</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">შენი პინ კოდის გამორთვამდე ახალი აღდგენის გასაღები უნდა შექმნა და ჩაიწერო.</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">გასაღების შექმნა</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -370,8 +358,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s-მ(ა) ეს წერილი წაშალა</string>
     <string name="ConversationItem_you_deleted_this_message">შენ წაშალე ეს წერილი</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">ყველასთან წაიშალოს?</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">ადმინისტრატორმა %1$s წაშალა ეს წერილი</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -526,6 +512,8 @@
     <string name="ConversationFragment_deleting_messages">ვშლით შეტყობინებებს…</string>
     <string name="ConversationFragment_delete_for_me">ჩემთვის წაშლა</string>
     <string name="ConversationFragment_delete_for_everyone">ყველასთვის წაშლა</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">ჩემთვის წაშლა</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="one">წაშალოთ არჩეული შეტყობინება?</item>
@@ -1228,6 +1216,14 @@
         <item quantity="one">ვერ ვამატებთ წევრს.</item>
         <item quantity="other">ვერ ვამატებთ წევრებს.</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"უკვე შეგიძლია აპში %1$s ენა გამოიყენო. მასზე გადასასვლელად Signal-ი დაარესტარტე."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">გადატვირთვა</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">ახლა არა</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">გინდა დატოვო ჯგუფი?</string>
@@ -2934,28 +2930,15 @@
     <string name="KeyCachingService_lock">Molly-ის დახურვა</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">შენ</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">შეუთავსებელი მედია-ფაილის ტიპი</string>
-    <string name="MediaPreviewActivity_draft">მონახაზი</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">წავშალოთ შეტყობინება?</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">ეს ამ შეტყობინებას სამუდამოდ წაშლის.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s %2$s-ს</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">შენ %1$s-ს</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s შენ</string>
     <string name="MediaPreviewActivity_media_no_longer_available">მედია-ფაილი აღარაა ხელმისაწვდომი.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">მედია ფაილის ჩართვა ვერ მოხერხდა</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">წერილის მოძებნა ვერ მოხერხდა.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">ვერ მოიძებნა აპი, რომელსაც შეუძლია ამ მედია-ფაილის გაზიარება.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Close</string>
     <string name="MediaPreviewFragment_edit_media_error">მედია ფაილის ხარვეზი</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">წერილის წაშლა ვერ მოხერხდა, ის შესაძლოა ისევ არსებობდეს</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">წაიკითე მეტი</string>
     <string name="MediaPreviewFragment_share">გაზიარება</string>
 
     <!-- MessageNotifier -->
@@ -3691,16 +3674,9 @@
     <string name="arrays__enabled">ჩართულია</string>
     <string name="arrays__disabled">გამორთულია</string>
 
-    <string name="arrays__name_and_message">სახელი და შეტყობინება</string>
-    <string name="arrays__name_only">მხოლოდ სახელი</string>
-    <string name="arrays__no_name_or_message">არც სახელი და არც შეტყობინება</string>
 
 
 
-    <string name="arrays__default">ძირითადი</string>
-    <string name="arrays__high">მაღალი</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">მაქსიმალური</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3709,7 +3685,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">AI ასისტენტ აპლიკაციებს, როგორიცაა Gemini, შენი Signal-ის კონტენტის სკანირება შეუძლიათ. ამის თავიდან ასაცილებლად, ეკრანის უსაფრთხოება გააქტიურებულია. ეს ასევე სქრინშოტებსაც გამორთავს.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">ეკრანის უსაფრთხოება ჩართულია</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3717,139 +3693,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">გსურს ეკრანის უსაფრთხოების გამართვა?</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">თუ ეს ფუნქცია გამოირთვება, AI ასისტენტებს, მაგალითად Google Gemini-ის, შესაძლოა Signal-ის კონტენტის სკანირებისა და მისი ისეთი ფუნქციებისთვის გამოყენების საშუალება მიეცეს, რომლებიც, შესაძლოა, კონფიდენციალური არ იყოს.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">გამორთვა</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">ეკრანის უსაფრთხოება გამორთულია</string>
     <string name="preferences__notifications">შეტყობინებები</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">შეტყობინებების ჩართვა</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">ზარის შეტყობინებები</string>
-    <string name="preferences__led_color">LED ფერი</string>
     <string name="preferences__led_color_unknown">უცნობი</string>
-    <string name="preferences__pref_led_blink_title">LED ციმციმის სიხშირე</string>
-    <string name="preferences__customize">პერსონალიზირება</string>
-    <string name="preferences__change_sound_and_vibration">ხმისა და ვიბრაციის შეცვლა</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">ხმა</string>
     <string name="preferences__silent">ჩუმი</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">ძირითადი</string>
-    <string name="preferences__repeat_alerts">გაფრთხილებების გამეორება</string>
-    <string name="preferences__never">არასდროს</string>
-    <string name="preferences__one_time">ერთჯერადად</string>
-    <string name="preferences__two_times">ორჯერ</string>
-    <string name="preferences__three_times">სამჯერ</string>
-    <string name="preferences__five_times">ხუთჯერ</string>
-    <string name="preferences__ten_times">ათჯერ</string>
-    <string name="preferences__vibrate">ვიბრაცია</string>
-    <string name="preferences__green">მწვანე</string>
-    <string name="preferences__red">წითელი</string>
-    <string name="preferences__blue">ლურჯი</string>
-    <string name="preferences__orange">ნარინჯისფერი</string>
-    <string name="preferences__cyan">შაბიამნისფერი</string>
-    <string name="preferences__magenta">იისფერი</string>
-    <string name="preferences__white">თეთრი</string>
-    <string name="preferences__fast">სწრაფი</string>
-    <string name="preferences__normal">ნორმალური</string>
-    <string name="preferences__slow">ნელი</string>
-    <string name="preferences__advanced">დეტალური</string>
     <string name="preferences__donate_to_signal">Molly-ისთვის დონაციის გაკეთება</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Stories-ები</string>
-    <string name="preferences__storage">მეხსიერება</string>
     <string name="preferences__payments">ტრანზაქციები</string>
-    <string name="preferences__conversation_length_limit">ჩატის სიგრძის ლიმიტი</string>
-    <string name="preferences__keep_messages">შეტყობინებების შენახვა</string>
     <string name="preferences__linked_devices">დაკავშირებული მოწყობილობები</string>
-    <string name="preferences__disable_pin">პინ-კოდის გამორთვა</string>
-    <string name="preferences__enable_pin">პინ-კოდის ჩართვა</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">თუ პინ-კოდს გამორთავ, Signal-ზე ხელახლა დარეგისტრირებისას ყველა მონაცემს დაკარგავ, თუ ხელით არ შექმნი სარეზერვო კოპიას და არ აღადგენ. რეგისტრაციის დაბლოკვას ვერ ჩართავ, სანამ პინ-კოდი გამორთულია.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">პინ-კოდები ინარჩუნებს Signal-ით შენახული ინფორმაციის დაშიფრულად, რათა მხოლოდ შენ შეძლო მასზე წვდომა. შენი პროფილი, პარამეტრები და კონტაქტები აღდგება ხელახალი ინსტალაციისას. შენი პინ-კოდი აპის გასახსნელად არ დაგჭირდება.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">პინ-კოდის გაფართოებული პარამეტრები</string>
     <string name="preferences__submit_debug_log">გაუმართაობის რეესტრის გაგზავნა</string>
-    <string name="preferences_storage__storage_usage">მეხსიერების ათვისება</string>
-    <string name="preferences_storage__photos">ფოტოები</string>
-    <string name="preferences_storage__videos">ვიდეოები</string>
-    <string name="preferences_storage__files">ფაილები</string>
-    <string name="preferences_storage__audio">აუდიო</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">შეტყობინებები</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">სტიკერები</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">სხვა</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">მიმდინარეობს გამოთვლა…</string>
-    <string name="preferences_storage__review_storage">მეხსიერების გადახედვა</string>
-    <string name="preferences_storage__delete_older_messages">წავშალოთ ძველი შეტყობინებები?</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">გსურს, მიმოწერის ისტორია წაშალო?</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">ეს შენი მოწყობილობიდან სამუდამოდ წაშლის შეტყობინებების მთელ ისტორიას, რომელიც %1$s-ზე ძველია.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="one">ეს სამუდამოდ დაამოკლებს ყველა ჩატს უახლეს შეტყობინებამდე.</item>
-        <item quantity="other">ეს სამუდამოდ დაამოკლებს ყველა ჩატს %1$s უახლეს შეტყობინებებამდე.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">ეს სამუდამოდ წაშლის შეტყობინებების მთელ ისტორიას და მედია-ფაილებს შენი მოწყობილობიდან.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">ეს სამუდამოდ წაშლის წერილების მთელ ისტორიას და მედია ფაილებს ამ და ნებისმიერი დაკავშირებული მოწყობილობიდან.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">დარწმუნებული ხარ, რომ შეტყობინებების მთელი ისტორიის წაშლა გსურს?</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">შეტყობინებების მთელი ისტორია სამუდამოდ წაიშლება. ამ მოქმედების გაუქმება შეუძლებელია.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">წერილების მთელი ისტორია სამუდამოდ წაიშლება ყველა მოწყობილობიდან. ეს მოქმედება ვეღარ გაუქმდება.</string>
-    <string name="preferences_storage__delete_all_now">ყველას წაშლა ახლავე</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">სამუდამოდ</string>
-    <string name="preferences_storage__one_year">1 წლით</string>
-    <string name="preferences_storage__six_months">6 თვით</string>
-    <string name="preferences_storage__thirty_days">30 დღით</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">არცერთი</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="one">%1$s შეტყობინება</item>
-        <item quantity="other">%1$s შეტყობინება</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">პერსონალიზირებული</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">გადაამისამართე ყველა ზარი Signal-ის სერვერზე, რათა აირიდო შენი IP მისამართის გამოჩენა შენს კონტაქტთან. ამის ჩართვა შეამცირებს ზარის ხარისხს.</string>
-    <string name="preferences_advanced__always_relay_calls">ყოველთვის გადაიტანე ზარები</string>
-    <string name="preferences_notifications__in_chat_sounds">ჩატს-შიდა ხმები</string>
-    <string name="preferences_notifications__show">ჩვენება</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">სანამ დადუმებულია</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">რეაქციის შეტყობინებები</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">შენს გაგზავნილ წერილებზე რეაქციების შეტყობინებებს გაჩვენებთ</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">წაუკითხავი შეხსენებები</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">ხანდახან შემატყობინეთ, როცა დადუმებულ ჩატებში ახალი წაუკითხავი წერილები მექნება</string>
-    <string name="preferences_notifications__ringtone">მელოდია</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">პრიორიტეტი</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">შეტყობინებების ხარვეზის გამოსწორება</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">ცენზურისთვის გვერდის ავლა</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">ცენზურისთვის გვერდის ავლა</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">თუ ამას ჩართავ, Molly-ი შეეცდება გვერდი აარიდოს ცენზურას. არ ჩართო ეს ფუნქცია, თუ არ იმყოფები ისეთ ადგილას, სადაც Molly-ი ცენზურადადებულია.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">ცენზურისთვის გვერდის ავლა გააქტიურებულია შენს მონაცემებში არსებული ტელეფონის ნომრის საფუძველზე.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">შენ ხელით გამორთე ცენზურისთვის გვერდის ავლა.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">ცენზურისთვის გვერდის ავლა საჭირო არ არის; შენ უკვე დაკავშირებული ხარ Signal-ის სერვისთან.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">ცენზურისთვის გვერდის ავლა შეიძლება გააქტიურდეს მხოლოდ ინტერნეტთან დაკავშირებისას.</string>
-    <string name="preferences_communication__category_sealed_sender">დალუქული გამგზავნი</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">ყველასთვის დაშვება</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">ჩართე დალუქული გამგზავნი შემომავალი შეტყობინებებისთვის იმ ადამიანებისგან, ვინც არ გყავს კონტაქტებში და ვისთანაც არ გაგიზიარებია შენი პროფილი.</string>
     <string name="preferences_proxy_address">Პროქსის მისამართი</string>
     <string name="preferences_only_use_a_proxy_if">პროქსი მხოლოდ იმ შემთხვევაში გამოიყენე, თუ ვერ ახერხებ Signal-თან დაკავშირებას მობილური ინტერნეტით ან Wi-Fi-ით.</string>
     <string name="preferences_share">გაზიარება</string>
@@ -3863,10 +3723,6 @@
     <string name="preferences_success">წარმატება</string>
     <string name="preferences_failed_to_connect">დაკავშირება ვერ მოხერხდა</string>
     <string name="preferences_enter_proxy_address">შეიყვანე პროქსის მისამართი</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">ავტომატური ვერიფიკაცია გასაღებით</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">თუ ეს ჩართული იქნება, Molly-ი ერთი ერთზე ჩატების დაშიფვრის ავტომატურ ვერიფიკაციას ცდის.</string>
 
 
     <!-- Internal only preferences -->
@@ -4247,11 +4103,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">გაიგე მეტი</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">შენახვა</string>
-    <string name="media_preview__edit_title">რედაქტირება</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">მედია-ფაილის წინასწარი ნახვა</string>
@@ -4380,6 +4231,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Molly-ის მიმდინარე ჯგუფის ზარი</string>
 
     <string name="CallNotificationBuilder_connecting">ვუკავშირდებით…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Signal-ის გახსნა</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">ამ ზარზე პასუხისთვის მიეცი Signal-ს წვდომა შენს მიკროფონზე.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">სანამ Signal-ს არ გახსნი, მეორე პირი შენს ხმას ვერ გაიგებს.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">სარეზერვო კოპიების პაროლ-ფრაზა</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">სარეზერვო კოპიები შეინახება გარე მეხსიერებაში და დაშიფრული იქნება ქვემოთ მოცემული პაროლ-ფრაზით. ეს პაროლ-ფრაზა სარეზერვო კოპიების აღსადგენად უნდა იქონიო.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">სარეზერვო კოპიების აღსადგენად პაროლ-ფრაზა აუცილებელია.</string>
@@ -4425,8 +4282,6 @@
     <string name="BackupUtil_never">არასდროს</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">უცნობი</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">რეგისტრაციის დაბლოკვა ვერ გააქტიურდა.</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">რეგისტრაციის დაბლოკვა ვერ გაითიშა.</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">უნდა შეიყვანო შენი რეგისტრციის დაბლოკვის პინ-კოდი</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">შენი პინ-კოდი შედგება არანაკლებ %1$d ციფრის ან სიმბოლოსგან</string>
     <string name="RegistrationActivity_too_many_attempts">ძალიან ბევრი მცდელობა</string>
@@ -5102,45 +4957,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">შესრულებულია</string>
 
-    <string name="NotificationsSettingsFragment__calls">ზარები</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">ხმები</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">კონტაქტი უერთდება Signal-ს</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">შეტყობინებას გაჩვენებთ, როცა მობილურის კონტაქტი Signal-ს შემოუერთდება</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">შეტყობინებების პარამეტრების ახლიდან დაყენება</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">შეტყობინებების პარამეტრების დიფოლტზე დაყენება, შენს ჩატებზე მორგებული შეტყობინებების ჩათვლით</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">გსურს შეტყობინებების ყველა პარამეტრი ყველა ჩატისთვის დიფოლტზე დააყენო?</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">ახლიდან დაყენება</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">შეტყობინების მახასიათებლები</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">დააყენე შეტყობინებების მახასიათებლები, რომ შეტყობინებები მხოლოდ შენს მიერ არჩეული ადამიანებისა და ჯგუფებისგან მიიღო.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">სანამ დადუმებულია</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">ზარები</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">დავრეკავთ ან შეგატყობინებთ, როცა დადუმებულ ჩატებში ზარს წამოიწყებენ.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">მონიშვნები</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">შეგატყობინებთ, როცა დადუმებულ ჩატებში მოგნიშნავენ.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">პასუხები</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">შეგატყობინებთ, როცა დადუმებულ ჩატებში შენს წერილს ვინმე უპასუხებს.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">დავრეკავთ ან შეგატყობინებთ, როცა ზარი დაიწყება, სანამ ეს ჩატი დადუმებულია.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">შეგატყობინებთ, როცა მოგნიშნავენ, სანამ ეს ჩატი დადუმებულია.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">შეგატყობინებთ, როცა ვინმე შენს წერილს უპასუხებს, სანამ ეს ჩატი დადუმებულია.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">ამ ჩატის დადუმებისას პერიოდულად შეგატყობინებთ, თუ წაუკითხავი შეტყობინებები დაგიგროვდება.</string>
 
@@ -5157,22 +4982,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">სტატუსის ხატულას ჩვენება</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">ხატულას შეტყობინების დეტალებში მაშინ ჩვენება, როცა მათ დაფარული გამომგზავნის გამოყენებით გზავნიან.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">როცა ეს ჩართულია, შენს მიერ დაწყებულ ახალ ჩატებში გაგზავნილი და მიღებული ახალი შეტყობინებები გაქრება მათი ნახვის შემდეგ.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">ამის ჩართვის შემთხვევაში, ამ ჩატში გაგზავნილი და მიღებული ახალი შეტყობინებები გაქრება მათი ნახვის შემდეგ.</string>
-    <string name="ExpireTimerSettingsFragment__off">გამორთული</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 კვირით</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 week</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 day</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 საათით</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 hour</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5 წუთით</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30 seconds</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">არასტანდარტული დროით</string>
-    <string name="ExpireTimerSettingsFragment__save">შენახვა</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5224,12 +5034,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">გახდი მხარდამჭერი</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">emoji-ის მოძებნა</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">emoji-ზე დაბრუნება</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">საძიებო ჩანაწერის გასუფთავება</string>
     <string name="KeyboardPagerFragment_search_giphy">GIPHY-ის მოძებნა</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">ზარის უცნობი მელოდია</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5338,6 +5144,8 @@
     <string name="NewConversationActivity__video_call">ვიდეო ზარი</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">წაშლა</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">დამალვა</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">დაბლოკვა</string>
     <!-- Dialog title when removing a contact -->
@@ -5346,6 +5154,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">ძებნისას ამ ადამიანს ვერ ნახავ. თუ მომავალში მოგწერს, შეტყობინების მოთხოვნას მიიღებ.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s წაიშალა</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">გსურს %1$s დამალო?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">ეს ადამიანი შენს კონტაქტებსა და ძიებაში არ გამოჩნდება. თუ მომავალში მოგწერს, მიმოწერის მოთხოვნას მიიღებ. დამალული ხალხის მართვა პარამეტრებიდან შეგიძლია.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s დამალულია</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s დაბლოკილია</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5398,6 +5212,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">ფერის არჩევა</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">%2$d-დან %1$d ფერი</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">გაზიარება</string>
@@ -5776,8 +5594,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">ყველა მონიშვნაზე მამცნობეთ</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">დამატება</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">შექმენი პროფილი, რომ მიიღო შეტყობინებები და ზარები მხოლოდ იმ ადამიანებისა და ჯგუფებისგან, ვისგანაც გსურს.</string>
@@ -5853,12 +5669,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">ჩართული %1$s-მდე</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">ამომრჩევის გახსნა ვერ მოხერხდა.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">შეტყობინებების ჩასართავად, Molly-ს მათი ჩვენების ნებართვა სჭირდება.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">ჩართვა</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">ეს Signal-ის ოფიციალური და ერთადერთი ჩატია</string>
@@ -7143,28 +6953,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">ერთ კვირაში ისევ შეგახსენებთ.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">დაადასტურე შენი ორეტაპიანი მეთოდი</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">პერიოდულად გთხოვთ, ორეტაპიანი ავტორიზაციის მეთოდი დაადასტურო, რათა დავრწმუნდეთ, რომ ის კვლავ გამართულად მუშაობს.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">დადასტურება</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">ახლა არა</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">მადლობას გიხდით შენი ავტორიზაციის აპის დადასტურებისთვის.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">მადლობას გიხდით შენი წვდომის გასაღების დადასტურებისთვის.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">დაადასტურე შენი Signal Login</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">პერიოდულად შენი შესვლის ინფორმაციის დადასტურებას მოგთხოვთ, რათა დავრწმუნდეთ, რომ ის ისევ გახსოვს.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">დადასტურება</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">ახლა არა</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">მადლობას გიხდით შენი Signal Login-ის დადასტურებისთვის.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">გსურს შეტყობინებები სრულ ეკრანზე ჩართო?</string>
@@ -7485,34 +7295,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">გაიგე მეტი</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Signal-ის უსაფრთხო სათადარიგო ასლების გამოწერას ვერ შეძლებ, რადგან შენს მობილურს Google Play-ის სერვისების მხარდაჭერა არ აქვს. დახმარებისთვის მიმართე მობილურის მწარმოებელს.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">მიმოწერის სიგრძის ლიმიტები</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">მიმოწერის ისტორიის წაშლა</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">შეტყობინებები, რომლებიც მონიშნულ დროს სცდებიან, სამუდამოდ წაიშლება.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">შეტყობინებები, რომლებიც მონიშნულ სიგრძეს აღემატება, სამუდამოდ წაიშლება.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">გამოიყენე ლიმიტები დაკავშირებულ მოწყობილობებზე</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">ჩართვის შემთხვევაში, ჩატის ლიმიტები ასევე წაშლის წერილებს შენი დაკავშირებული მოწყობილობებიდან.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Molly-ის მეხსიერება</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Molly-ის მეხსიერების ოპტიმიზაცია</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">გამოუყენებელი მედია ფაილები გაქრება, მაგრამ მათი სარეზერვო კოპიების გადმოწერა ნებისმიერ დროს შეგიძლია.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">მეხსიერების ოპტიმიზაციის გამოყენება მხოლოდ Signal-ის სათადარიგო ასლების ფასიან ვერსიაზე შეიძლება. შენი სათადარიგო ასლების გამოწერა ჯერ კიდევ მუშავდება და აქტიური არაა. გთხოვთ, მოგვიანებით სცადე.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">შენი მოწყობილობის სათადარიგო ასლებიდან მედია ფაილები წაიშლება</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Molly-ის მეხსიერების ოპტიმიზაციის\" ჩართვა შენი მოწყობილობიდან ძველ მედია ფაილებს გადაიტანს. მათ თავიდან გადმოწერას ნებისმიერ დროს შეძლებ. ეს ასევე წაშლის ძველ მედია ფაილებს შენი მოწყობილობის სათადარიგო ასლებიდან.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">ჩართვა</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -8159,6 +7941,8 @@
     <string name="MainToolbar__notification_profile_content_description">შეტყობინების პროფილი</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">პროქსი</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">გააკეთე დონაცია</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

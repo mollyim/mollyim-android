@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">Sunucuya bağlanırken hata!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">Kayıt kilidi için PIN gereklidir. PIN\'i devre dışı bırakmak için, lütfen ilk önce kayıt kilidini devre dışı bırakın.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PIN oluşturuldu.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">PIN devre dışı.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Ödemeleri kurtarma parolasını kaydet</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">Parolayı kaydet</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">PIN\'inizi devre dışı bırakmadan önce, ödemeler hesabınızın kurtarılmasını güvence altına almak için ödemeler kurtarma parolanızı kaydetmeniz gerekiyor.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Yeni bir kurtarma anahtarı oluştur</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">PIN\'ini devre dışı bırakmadan önce, yeni bir kurtarma anahtarı oluşturup kaydetmen gerekir.</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Anahtar oluştur</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -370,8 +358,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s bu mesajı sildi</string>
     <string name="ConversationItem_you_deleted_this_message">Bu mesajı sildin</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">Herkesten silinsin mi?</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">Yönetici %1$s bu mesajı sildi</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -526,6 +512,8 @@
     <string name="ConversationFragment_deleting_messages">İletiler siliniyor…</string>
     <string name="ConversationFragment_delete_for_me">Benden sil</string>
     <string name="ConversationFragment_delete_for_everyone">Herkesten sil</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">Benden silindi</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="one">Seçilen iletileri sil?</item>
@@ -1228,6 +1216,14 @@
         <item quantity="one">Üye eklenemedi.</item>
         <item quantity="other">Üyeler eklenemedi.</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"The app language %1$s is ready to use. Restart Signal to switch to it."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">Yeniden başlat</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">Şimdi değil</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">Gruptan ayrıl?</string>
@@ -2934,28 +2930,15 @@
     <string name="KeyCachingService_lock">Molly\'i Kilitle</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">Siz</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">Desteklenmeyen içerik türü</string>
-    <string name="MediaPreviewActivity_draft">Taslak</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">İletiyi sil?</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">Bu eylem bu iletiyi kalıcı olarak silecektir.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s --&gt; %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">Senden %1$s\'ye</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s\'den sana</string>
     <string name="MediaPreviewActivity_media_no_longer_available">İçerik artık mevcut değil.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">Medya oynatılamıyor.</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">Mesaj bulma hatası.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">Bu içeriği paylaşabilen bir uygulama bulunamadı.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Kapat</string>
     <string name="MediaPreviewFragment_edit_media_error">Medya Hatası</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">Mesaj Silinirken Hata Oluştu, Mesaj Hâlâ Silinmemiş Olabilir</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">Devamını Oku</string>
     <string name="MediaPreviewFragment_share">Paylaş</string>
 
     <!-- MessageNotifier -->
@@ -3691,16 +3674,9 @@
     <string name="arrays__enabled">Etkin</string>
     <string name="arrays__disabled">Devre dışı</string>
 
-    <string name="arrays__name_and_message">İsim ve ileti</string>
-    <string name="arrays__name_only">Yalnızca ad</string>
-    <string name="arrays__no_name_or_message">İsim veya ileti yok</string>
 
 
 
-    <string name="arrays__default">Varsayılan</string>
-    <string name="arrays__high">Yüksek</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">En Yüksek</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3709,7 +3685,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini gibi AI asistan uygulamaları Signal içeriğini tarayabilir. Bunu önlemek için ekran güvenliği etkinleştirilmiştir. Güvenlik, ekran resimlerini de devre dışı bırakacaktır.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">Ekran güvenliği etkinleştirildi</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3717,139 +3693,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">Ekran güvenliği kapatılsın mı?</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Kapatılırsa, Google Gemini gibi AI asistanlarının Signal içeriğini taramasına ve bunu gizli olmayabilecek özellikler için kullanmasına imkân tanıyabilir.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">Kapat</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">Ekran güvenliği kapalı</string>
     <string name="preferences__notifications">Bildirimler</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">Bildirimleri etkinleştir</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">Arama bildirimleri</string>
-    <string name="preferences__led_color">LED rengi</string>
     <string name="preferences__led_color_unknown">Bilinmeyen</string>
-    <string name="preferences__pref_led_blink_title">LED yanıp sönme şekli</string>
-    <string name="preferences__customize">Özelleştir</string>
-    <string name="preferences__change_sound_and_vibration">Ses ve titreşimi değiştir</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">Zil Sesi</string>
     <string name="preferences__silent">Sessiz</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">Varsayılan</string>
-    <string name="preferences__repeat_alerts">Uyarıları tekrarla</string>
-    <string name="preferences__never">Asla</string>
-    <string name="preferences__one_time">Bir kez</string>
-    <string name="preferences__two_times">İki kez</string>
-    <string name="preferences__three_times">Üç kez</string>
-    <string name="preferences__five_times">Beş kez</string>
-    <string name="preferences__ten_times">On kez</string>
-    <string name="preferences__vibrate">Titreşim</string>
-    <string name="preferences__green">Yeşil</string>
-    <string name="preferences__red">Kırmızı</string>
-    <string name="preferences__blue">Mavi</string>
-    <string name="preferences__orange">Turuncu</string>
-    <string name="preferences__cyan">Cam Göbeği</string>
-    <string name="preferences__magenta">Magenta</string>
-    <string name="preferences__white">Beyaz</string>
-    <string name="preferences__fast">Hızlı</string>
-    <string name="preferences__normal">Normal</string>
-    <string name="preferences__slow">Yavaş</string>
-    <string name="preferences__advanced">Gelişmiş</string>
     <string name="preferences__donate_to_signal">Molly\'e Bağış Yap</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Hikayeler</string>
-    <string name="preferences__storage">Depolama</string>
     <string name="preferences__payments">Ödemeler</string>
-    <string name="preferences__conversation_length_limit">Sohbetteki maksimum mesaj sayısı</string>
-    <string name="preferences__keep_messages">İletileri sakla</string>
     <string name="preferences__linked_devices">Bağlı cihazlar</string>
-    <string name="preferences__disable_pin">PIN\'i devre dışı bırak</string>
-    <string name="preferences__enable_pin">PIN\'i etkinleştir</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">PIN\'i devre dışı bırakırsanız, elle yedekleyip geri yüklemediğiniz sürece Signal\'i yeniden kaydettiğinizde tüm verilerinizi kaybedersiniz. PIN devre dışı iken Kayıt Kilidini açamazsınız.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN\'ler Signal\'de depolanan verileri şifreli olarak tutar böylelikle yalnızca siz erişebilirsiniz. Profiliniz, ayarlarınız ve kişileriniz Signal\'i yeniden yüklediğinizde geri yüklenecektir. Uygulamayı açmak için PIN\'inize ihtiyacınız yoktur.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">Gelişmiş PIN ayarları</string>
     <string name="preferences__submit_debug_log">Hata ayıklama günlüğünü gönder</string>
-    <string name="preferences_storage__storage_usage">Depolama kullanımı</string>
-    <string name="preferences_storage__photos">Fotoğraflar</string>
-    <string name="preferences_storage__videos">Videolar</string>
-    <string name="preferences_storage__files">Dosyalar</string>
-    <string name="preferences_storage__audio">Ses</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">Mesajlar</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">Çıkartmalar</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">Diğer</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">Hesaplanıyor…</string>
-    <string name="preferences_storage__review_storage">Depolamayı incele</string>
-    <string name="preferences_storage__delete_older_messages">Daha eski iletiler silinsin mi?</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">Mesaj geçmişi silinsin mi?</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Bu işlem %1$s tarihinden daha eski tüm geçmişi ve ortamı cihazından kalıcı olarak silecektir.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="one">Bu işlem tüm sohbetleri en yeni mesaja kadar kırpacaktır.</item>
-        <item quantity="other">Bu işlem tüm sohbetleri en yeni %1$s mesaja kadar kırpacaktır.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Bu işlem tüm ileti geçmişini ve ortamı cihazından kalıcı olarak silecektir.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Bu işlem tüm mesaj geçmişini ve medyayı bu cihazdan ve bağlı cihazlardan kalıcı olarak silecektir.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Tüm ileti geçmişini silmek istediğinden emin misin?</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Tüm ileti geçmişi kalıcı olarak kaldırılacaktır. Bu işlem geri alınamaz.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Tüm mesaj geçmişi cihazların hepsinden kalıcı olarak kaldırılacaktır. Bu eylem geri alınamaz.</string>
-    <string name="preferences_storage__delete_all_now">Tümünü hemen sil</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">Daima</string>
-    <string name="preferences_storage__one_year">1 yıl</string>
-    <string name="preferences_storage__six_months">6 ay</string>
-    <string name="preferences_storage__thirty_days">30 gün</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">Hiçbiri</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="one">%1$s mesaj</item>
-        <item quantity="other">%1$s mesaj</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">Özel</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">IP adresinizi kişinize göstermekten kaçınmak için tüm aramaları Signal sunucusundan aktarın. Etkinleştirildiğinde arama kalitesi düşecektir.</string>
-    <string name="preferences_advanced__always_relay_calls">Aramaları her zaman aktar</string>
-    <string name="preferences_notifications__in_chat_sounds">Sohbet içi sesler</string>
-    <string name="preferences_notifications__show">Göster</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">Sessizdeyken</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">Tepki bildirimleri</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">Gönderdiğin mesajlara verilen tepkiler için bildirimleri göster</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">Okunmamış hatırlatmalar</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">Sessize alınmış sohbetlerde okunmamış mesajlar olduğunda arada bildirim yap</string>
-    <string name="preferences_notifications__ringtone">Zil sesi</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">Öncelik</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">Bildirim sorunlarını giderme</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">Sansür atlatma</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">Sansür atlatma</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Etkinleştirildiğinde, Molly sansürü atlatmaya çalışacaktır. Molly\'in sansürlendiği bir konumda olmadığınız sürece bu özelliği etkinleştirmeyin.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Sansür atlatma hesabınızın telefon numarasına bağlı olarak etkinleştirildi.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Sansür atlatma özelliğini devre dışı bıraktınız.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Sansür atlatma gerekli değil; zaten Signal hizmetine bağlandınız.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Sansür atlatma sadece internete bağlıyken etkinleştirilebilir.</string>
-    <string name="preferences_communication__category_sealed_sender">Gizli Gönderici</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">Herkesten al</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Kişileriniz arasında bulunmayan ve profilinizi paylaşmadığınız kişilerden göndereninin gizli olduğu iletilerin alınmasını etkinleştir.</string>
     <string name="preferences_proxy_address">Vekil adres</string>
     <string name="preferences_only_use_a_proxy_if">Vekil sunucuyu yalnızca mobil veri veya kablosuz üzerinden Signal\'e bağlanamıyorsanız kullanın.</string>
     <string name="preferences_share">Paylaş</string>
@@ -3863,10 +3723,6 @@
     <string name="preferences_success">Başarılı</string>
     <string name="preferences_failed_to_connect">Bağlanılamadı</string>
     <string name="preferences_enter_proxy_address">Vekil sunucu adresi girin</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">Otomatik anahtar doğrulama</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">Etkinleştirildiğinde, Molly bire bir sohbetlerin şifrelemesini otomatik olarak doğrulamaya çalışacaktır.</string>
 
 
     <!-- Internal only preferences -->
@@ -4247,11 +4103,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">Daha fazlasını öğren</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">Kaydet</string>
-    <string name="media_preview__edit_title">Düzenle</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">İçerik önizlemesi</string>
@@ -4380,6 +4231,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Devam eden Molly grup araması</string>
 
     <string name="CallNotificationBuilder_connecting">Bağlanıyor…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Signal\'ı aç</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">To answer this call, allow Signal access to your microphone.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">The other person can\'t hear you until you open Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">Yedek parolası</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">Yedekler harici depolama alanına kaydedilecek ve aşağıdaki parola ile şifrelenecektir. Yedeği geri yüklemek için bu parolaya sahip olmanız gereklidir.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">Bir yedeği geri yüklemek için bu parolaya ihtiyacınız var.</string>
@@ -4425,8 +4282,6 @@
     <string name="BackupUtil_never">Asla</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">Bilinmiyor</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">Kayıt kilidi etkinleştirme başarısız oldu</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">Kayıt kilidi devredışı bırakma başarısız oldu</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">Kaydolma Kilidi PIN\'inizi girmek zorundasınız</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">PIN\'iniz en az %1$d haneli veya karakterli</string>
     <string name="RegistrationActivity_too_many_attempts">Çok fazla deneme yapıldı</string>
@@ -5102,45 +4957,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">Tamam</string>
 
-    <string name="NotificationsSettingsFragment__calls">Aramalar</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">Sesler</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">Kişi Signal\'a katılınca</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">Telefonda kayıtlı bir kişi Signal\'a katıldığında bildirim göster</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">Bildirim ayarlarını sıfırla</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">Sohbetlerin için özel ayarlar da dahil olmak üzere bildirim ayarlarını varsayılana sıfırla</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">Bildirim ayarlarının tamamı tüm sohbetler için varsayılana sıfırlansın mı?</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">Sıfırla</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">Bildirim Profilleri</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Sadece seçtiğiniz kişi ve gruplardan bildirim almak için bir profil yaratın.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">Sessizdeyken</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">Aramalar</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">Sessize alınmış sohbetlerde, bir arama başlatıldığında çaldır veya bildirim gönder.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">Bahsedilmeler</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">Sessize alınmış sohbetlerde, senden bahsedildiğinde bildirim gönder.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">Yanıtlar</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">Sessize alınmış sohbetlerde, birisi mesajını yanıtladığında bildirim gönder.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">Bu sohbet sessizdeyken bir arama başlatıldığında, çaldır veya bildirim gönder.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">Bu sohbet sessizdeyken senden bahsedildiğinde bildirim gönder.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">Bu sohbet sessizdeyken birisi mesajını yanıtladığında bildirim gönder.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">Bu sohbet sessizdeyken okunmamış mesajlar olduğunda arada bildirim yap.</string>
 
@@ -5157,22 +4982,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Durum simgesi göster</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">İletiler gizli gönderici kullanılarak gönderildiğinde ileti detaylarında simge göster.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Etkinleştirildiğinde, senin tarafından başlatılan yeni sohbetlerde gönderilen ve alınan yeni mesajlar görüldükten sonra kaybolur.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Etkinleştirildiğinde, bu sohbette gönderilen ve alınan yeni mesajlar görüldükten sonra kaybolur.</string>
-    <string name="ExpireTimerSettingsFragment__off">Kapalı</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 hafta</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 hafta</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 gün</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 saat</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 saat</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5 dakika</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30 saniye</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">Özel zaman</string>
-    <string name="ExpireTimerSettingsFragment__save">Kaydet</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5224,12 +5034,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">Destekçi Ol</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">Emoji ara</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">Emojiye dön</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">Arama girdisini temizle</string>
     <string name="KeyboardPagerFragment_search_giphy">GIPHY\'de ara</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">Bilinmeyen zil sesi</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5338,6 +5144,8 @@
     <string name="NewConversationActivity__video_call">Görüntülü arama</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">Çıkar</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">Gizle</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">Engelle</string>
     <!-- Dialog title when removing a contact -->
@@ -5346,6 +5154,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">Arama yaparken bu kişiyi görmezsin. Gelecekte sana mesaj atarlarsa bir mesaj isteği alacaksın.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s kaldırıldı</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Hide %1$s?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">This person won\'t appear in your contact list and search. If they message you in the future, you\'ll receive a message request. You can manage people you\'ve hidden in settings.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s has been hidden</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s engellendi</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5398,6 +5212,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">Renk seçin</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">Renk %1$d / %2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">Paylaş</string>
@@ -5776,8 +5594,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">Tüm bahsetmeleri bildir</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">Ekle</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">Yalnızca haber almak istediğiniz kişilerden ve gruplardan bildirimler ve aramalar almak için bir profil oluşturun.</string>
@@ -5853,12 +5669,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">%1$s tarihine kadar açık</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">Seçicinin açılmasında hata oldu.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">Molly\'ın bildirimleri açması için görüntüleme izni gerekiyor.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">Aç</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">Bu, Signal\'in resmi ve tek sohbetidir</string>
@@ -7143,28 +6953,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">Bir hafta sonra sana tekrar soracağız.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">İki faktörlü yöntemini doğrula</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">İki faktörlü kimlik doğrulama yönteminin hâlâ doğru şekilde kurulu olduğundan emin olmak için, zaman zaman bunu doğrulamanı isteyeceğiz.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">Doğrula</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">Şimdi değil</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Kimlik doğrulayıcı uygulamanı onayladığın için teşekkürler.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Geçiş anahtarını onayladığın için teşekkürler.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Signal Login\'ini doğrula</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">Hâlâ hatırladığından emin olmak için zaman zaman giriş bilgilerini doğrulamanı isteyeceğiz.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">Doğrula</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">Şimdi değil</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Signal Login\'ini onayladığın için teşekkürler.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">Tam ekran bildirimleri açılsın mı?</string>
@@ -7485,34 +7295,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">Daha fazlasını öğren</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Telefonun Google Play hizmetlerini desteklemediği için Signal Güvenli Yedeklemeler\'e abone olamazsın. Destek için telefon üreticisiyle iletişim kurabilirsin.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">Konuşma uzunluğu limitleri</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">Mesaj geçmişini sil</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Seçilen zamandan daha eski mesajlar kalıcı olarak silinecektir.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Seçilen uzunluğu aşan mesajlar kalıcı olarak silinecektir.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">Bağlı cihazlara limitler uygula</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">Etkinleştirildiğinde, sohbet limitleri bağlı cihazlarındaki mesajları da siler.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Molly depolama alanı</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Molly depolama alanını optimize et</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Kullanılmayan medya boşaltılır ancak istediğin zaman yedeklemenden indirilebilir.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Depolama optimizasyonu, yalnızca Signal Güvenli Yedeklemelerin ücretli katmanı ile kullanılabilir. Yedekleme aboneliğin hala işleniyor ve henüz etkin değil. Lütfen daha sonra tekrar dene.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Medya cihazda yedeklemenden kaldırılacak</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Molly depolama alanını optimize et\" özelliğinin açılması, cihazındaki eski medyayı kaldırır. İstediğin zaman tekrar indirebilirsin. Eski medyayı aynı zamanda cihazda yedeklemenden de kaldırır.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">Aç</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -8159,6 +7941,8 @@
     <string name="MainToolbar__notification_profile_content_description">Bildirim Profili</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">Vekil sunucu</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">Bağış yap</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

@@ -12,12 +12,16 @@ import io.mockk.slot
 import io.mockk.verify
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.models.database.AttachmentId
+import org.thoughtcrime.securesms.BuildConfig
 import org.signal.core.util.Base64
+import org.signal.core.util.PartAuthorityUris
 import org.signal.core.util.getParcelableExtraCompat
 import org.thoughtcrime.securesms.database.FakeMessageRecords
 import org.thoughtcrime.securesms.database.model.StoryType
@@ -26,13 +30,24 @@ import org.thoughtcrime.securesms.linkpreview.LinkPreview
 import org.thoughtcrime.securesms.mms.ImageSlide
 import org.thoughtcrime.securesms.mms.PartAuthority
 import org.thoughtcrime.securesms.mms.SlideDeck
+import org.thoughtcrime.securesms.testutil.MockAppDependenciesRule
 import org.thoughtcrime.securesms.util.MediaUtil
 import java.util.Optional
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
 class StoryContextMenuTest {
+  @get:Rule
+  val mockAppDependencies = MockAppDependenciesRule()
+
   private val context: Context = ApplicationProvider.getApplicationContext()
+
+  @Before
+  fun setUp() {
+    // MOLLY: PartAuthorityUris must be initialized with the application id before any uri is
+    // built; upstream leans on another test in the same Robolectric sandbox having done it.
+    PartAuthorityUris.init(BuildConfig.APPLICATION_ID)
+  }
   private val intentSlot = slot<Intent>()
   private val fragment = mockk<Fragment>(relaxUnitFun = true) {
     every { requireContext() } returns this@StoryContextMenuTest.context

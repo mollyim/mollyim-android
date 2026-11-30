@@ -2,8 +2,6 @@
 <resources>
     <string name="arrays__none">Žádné</string>
     <string name="arrays__tor_via_orbot">Tor přes Orbot</string>
-    <string name="preferences__include_beta_updates">Zahrnout beta aktualizace</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta verze jsou zamýšleny pro testovací účely a mouhou obsahovat bugy</string>
     <string name="WipeMemoryService_clearing_unencrypted_data_from_ram">Čištění nešifrovaných dat z operační paměti</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Vyžadovat heslo pro odemčení Molly\?</string>
     <string name="PassphraseCreateActivity_turn_on_database_encryption">Zapnout šifrování databáze</string>
@@ -15,8 +13,6 @@
     <string name="DonateMegaphone_molly_is_free_software">Molly je svobodný software</string>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">Spravujeme Molly s vaší pomocí! Zvažte darování na Open Collectivu.</string>
     <string name="BackupsPreferenceFragment__change_schedule">Změnit rozvrh</string>
-    <string name="preferences__autoupdate_molly">Automaticky aktualizovat Molly</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Pravidelně hledat nové aktualizace a požádat vás o jejich instalaci</string>
     <string name="preferences_network__host">Hostitel</string>
     <string name="arrays__on_inactivity_timeout">Pokud chvíli neodemknete vaše zařízení</string>
     <string name="preferences__passphrase_changed">Heslo změněno</string>
@@ -50,7 +46,6 @@
     <string name="BackupsPreferenceFragment__number_of_backups_to_retain">Počet záloh které se mají udržet</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Prosíme, potvrďte že jste to opravdu vy kdo používá Molly</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Hledat aktualizace automaticky\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Hledat aktualizace</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly může pravidelné hledat nové aktualizace a požádat vás o jejich instalaci.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Budete upozorněni když bude dostupná aktualizace</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
@@ -64,19 +59,14 @@
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s není registrováno na Signálu</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Smazat a vypnout zaznamenáváni debugu\?</string>
     <string name="RegistrationActivity_device_name_description">Název zařízení</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nová aktivita během uzamknutí</string>
     <string name="RegistrationActivity_link_device">Propojit s existujícím zařízením</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Dostávat oznámení o nových zprávách a zmeškaných hovorech když je aplikace zamknutá.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Omlouváme se, tato funkce vyžaduje doručení oznámení skrz FCM nebo UnifiedPush, které nejsou aktuálně dostupné.</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly je zamčen</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Aktualizace naleznete v obchodě s aplikacemi. Tato verze neumožňuje aktualizaci skrz aplikaci.</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Používejte Molly na dalším zařízení. Vaše zprávy se synchronizují do vašich připojených zařízení.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Molly na dalším zařízení</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Zprávy jsou na všech připojených zařízeních soukromé.</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Až jej připojíte, nové zprávy se budou automaticky synchronizovat napříč zařízeními, ale předchozí historie zpráv nebude převedena.</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Molly podporuje připojení k dalším Android zařízením s Molly, stejně tak k počítačům a iPadům se Signalem.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Pro zařízení Android: Navštivte %s pro instalaci Molly.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Naposledy zkontrolováno: %s</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Povolit Molly doručovat včasná oznámení, i když je vaše zařízení v pohotovostním režimu.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_distributor_not_selected">Není vybrána žádná doručovací aplikace</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Změňte doručovací službu v Nastavení &gt; Oznámení nebo opravte problém se Službami Play.</string>
@@ -85,7 +75,6 @@
     <string name="UnifiedPushSettingsFragment__status_summary_bad_response">Neplatná odpověď serveru</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_device_limit_hit">Dosáhli jste limitu %d propojených zařízení. Pro propojení vašeho serveru MollySocket nejprve prosím odstraňte zařízení.</string>
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Došlo k chybě sítě. Zkuste to prosím znovu.</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Pro použití služby UnifiedPush potřebujete přístup k serveru MollySocket pro propojení vašeho účtu Signal.\n\nZačněte naskenováním QR kódu poskytnutého vaším serverem.</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">Klepněte pro zkopírování do schránky</string>
     <string name="UnifiedPushSettingsFragment__server_parameters">Parametry serveru</string>
     <string name="UnifiedPushSettingsFragment__account_id">ID účtu</string>
@@ -97,7 +86,6 @@
     <string name="UnifiedPushSettingsFragment__mollysocket_server">Server MollySocket</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server_air_gapped">Izolovaný</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Nepodařilo se zaregistrovat u Služeb Play</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Doručovací služba</string>
     <string name="UnifiedPushSettingsFragment__status">Stav</string>
     <string name="UnifiedPushSettingsFragment__test_configuration">Vyzkoušet nastavení</string>
     <string name="UnifiedPushSettingsFragment__tap_to_request_a_test_notification_from_mollysocket">Klepněte o vyžádání testovacího oznámení z MollySocket</string>
@@ -109,26 +97,17 @@
     <string name="app_icon_label_zen">Zen</string>
     <string name="app_icon_label_moon">Měsíc</string>
     <string name="app_icon_label_music">Hudba</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Při registraci doručování oznámení došlo k chybě. %s</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Server MollySocket</string>
     <string name="UnifiedPushSettingsFragment__none_available">Není dostupné</string>
     <string name="UnifiedPushSettingsFragment__status_summary_no_distributor">Není nainstalována žádná doručovací služba UnifiedPush</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_password">Vaše registrace ve službě MollySocket již není platná. Odstraňte prosím propojené zařízení a zkuste se znovu zaregistrovat.</string>
     <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">Váš endpoint UnifiedPush se změnil. Musíte aktualizovat vaše spojení k MollySocket.</string>
     <string name="MollySocketLink_scan_the_qr_code">Naskenujte QR kód zobrazení na domovské stránce vašeho serveru MollySocket nebo v konzoli.</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Zkontrolujte, zda máte nainstalované a aktivované Služby Google Play, nebo změňte doručovací službu.</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Zvolte preferovanou službu pro doručování oznámení. Pokud není dostupná, aplikace automaticky použije WebSocket, aby byla oznámení spolehlivě doručena.</string>
     <string name="preferences__follow_system">Podle systému</string>
     <string name="DozeReminder_disable_battery_restrictions">Zakázat omezení baterie</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Oznámení</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Nastavit UnifiedPush</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_uuid">Váš účet byl odmítnut serverem MollySocket. Zkontrolujte prosím povolená UUID v nastavení serveru.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_endpoint">Váš doručovací server byl odmítnut serverem MollySocket. Zkontrolujte prosím povolené endpointy v nastavení serveru.</string>
     <string name="UnifiedPushNotificationBuilder__registration_failed">Registrace s vaší doručovací službou UnitedPush selhala. Mohlo se tak stát z důvodu chyby sítě nebo chybějícího požadavku od doručovací služby.</string>
     <string name="MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code">Zkuste naskenovat jiný obrázek obsahující QR kód MollySocket.</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Nainstalovaná verze Služeb Google Play na tomto zařízení je zastaralá.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Služba Google Play se aktualizuje nebo je dočasně nedostupná. Zkuste to prosím znovu.</string>
     <string name="please_wait">Prosím čekejte…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Upozornit, když…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Kopírovat nebo sdílet odkaz na uživatelské jméno</string>
 </resources>

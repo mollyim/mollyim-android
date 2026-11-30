@@ -59,6 +59,7 @@ import org.signal.core.util.eventbus.RestartableSubscription
 import org.signal.core.util.eventbus.ThreadMode
 import org.signal.core.util.isInMultiWindowModeCompat
 import org.signal.core.util.logging.Log
+import org.signal.remoteconfig.RemoteConfig
 import org.signal.ringrtc.CallManager
 import org.thoughtcrime.securesms.PassphraseRequiredActivity
 import org.thoughtcrime.securesms.R
@@ -89,7 +90,6 @@ import org.thoughtcrime.securesms.sms.MessageSender
 import org.thoughtcrime.securesms.util.DynamicNoActionBarTheme
 import org.thoughtcrime.securesms.util.DynamicTheme
 import org.thoughtcrime.securesms.util.FullscreenHelper
-import org.thoughtcrime.securesms.util.RemoteConfig
 import org.thoughtcrime.securesms.util.VibrateUtil
 import org.thoughtcrime.securesms.webrtc.CallParticipantsViewState
 import org.thoughtcrime.securesms.webrtc.audio.SignalAudioManager
@@ -151,6 +151,7 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
   private var lastProcessedIntentTimestamp = 0L
   private var previousEvent: WebRtcViewModel? = null
   private var answeredFromNotification: Boolean = false
+  private var acceptCallOnAudioGranted: Boolean = false
   private var ephemeralStateDisposable = Disposable.empty()
   private val callPermissionsDialogController = CallPermissionsDialogController()
   private val eventSubscriptions = listOf(
@@ -221,7 +222,7 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
 
       if (callIntent.action == CallIntent.Action.ANSWER_VIDEO) {
         enableVideoIfAvailable = true
-      } else if (callIntent.action == CallIntent.Action.ANSWER_AUDIO || callIntent.isStartedFromFullScreen) {
+      } else if (callIntent.action == CallIntent.Action.ANSWER_AUDIO || callIntent.action == CallIntent.Action.SHOW_ANSWERING || callIntent.isStartedFromFullScreen) {
         enableVideoIfAvailable = false
       } else {
         enableVideoIfAvailable = callIntent.shouldEnableVideoIfAvailable
@@ -336,6 +337,14 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
     val callIntent = getCallIntent()
     Log.i(TAG, "onNewIntent(${callIntent.isStartedFromFullScreen})")
     logIntent(callIntent)
+
+    val isAnswer = callIntent.action == CallIntent.Action.ANSWER_AUDIO || callIntent.action == CallIntent.Action.ANSWER_VIDEO || callIntent.action == CallIntent.Action.SHOW_ANSWERING
+    val callState = previousEvent?.state
+    if (isAnswer && callState != null && callState != WebRtcViewModel.State.CALL_INCOMING) {
+      Log.w(TAG, "Ignoring ${callIntent.action} intent, call state is $callState")
+      return
+    }
+
     processIntent(callIntent)
   }
 
@@ -826,6 +835,10 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
       }
       CallIntent.Action.DENY -> handleDenyCall()
       CallIntent.Action.END_CALL -> handleEndCall()
+      CallIntent.Action.SHOW_ANSWERING -> {
+        answeredFromNotification = true
+        callScreen.setStatus(getString(R.string.RedPhone_answering))
+      }
       else -> Unit
     }
 
@@ -890,11 +903,22 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
   }
 
   private fun askCameraAudioPermissions(onGranted: () -> Unit) {
+    val alreadyGranted = hasCameraPermission() && hasAudioPermission()
     callPermissionsDialogController.requestCameraAndAudioPermission(
       activity = this,
-      onAllGranted = onGranted,
+      onAllGranted = {
+        if (!alreadyGranted) {
+          ActiveCallManager.onCallPermissionsGranted(this)
+        }
+        acceptCallIfPending()
+        onGranted()
+      },
       onCameraGranted = { callScreen.hideMissingPermissionsNotice() },
-      onAudioDenied = this::handleDenyCall
+      onAudioGranted = {
+        ActiveCallManager.onCallPermissionsGranted(this)
+        acceptCallIfPending()
+      },
+      onAudioDenied = this::handlePermissionsDenied
     )
   }
 
@@ -906,10 +930,17 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
   }
 
   private fun askAudioPermissions(onGranted: () -> Unit) {
+    val alreadyGranted = hasAudioPermission()
     callPermissionsDialogController.requestAudioPermission(
       activity = this,
-      onGranted = onGranted,
-      onDenied = this::handleDenyCall
+      onGranted = {
+        if (!alreadyGranted) {
+          ActiveCallManager.onCallPermissionsGranted(this)
+        }
+        acceptCallIfPending()
+        onGranted()
+      },
+      onDenied = this::handlePermissionsDenied
     )
   }
 
@@ -948,7 +979,13 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
   }
 
   private fun handleAnswerWithAudio() {
-    askAudioPermissions {
+    acceptCallOnAudioGranted = true
+    askAudioPermissions {}
+  }
+
+  private fun acceptCallIfPending() {
+    if (acceptCallOnAudioGranted) {
+      acceptCallOnAudioGranted = false
       callScreen.setStatus(getString(R.string.RedPhone_answering))
       AppDependencies.signalCallManager.acceptCall(false)
     }
@@ -974,6 +1011,25 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
     val recipient = viewModel.recipient.get()
     if (recipient != Recipient.UNKNOWN) {
       AppDependencies.signalCallManager.denyCall()
+
+      callScreen.setRecipient(recipient)
+      callScreen.setStatus(getString(R.string.RedPhone_ending_call))
+      delayedFinish()
+    }
+  }
+
+  private fun handlePermissionsDenied() {
+    acceptCallOnAudioGranted = false
+    val recipient = viewModel.recipient.get()
+    if (recipient != Recipient.UNKNOWN) {
+      val callState = viewModel.callParticipantsStateSnapshot.callState
+      if (callState == WebRtcViewModel.State.CALL_INCOMING && recipient.isGroup) {
+        Log.i(TAG, "Permissions denied on an incoming group ring, denying")
+        AppDependencies.signalCallManager.denyCall()
+      } else {
+        Log.i(TAG, "Permissions denied, hanging up")
+        AppDependencies.signalCallManager.localHangup()
+      }
 
       callScreen.setRecipient(recipient)
       callScreen.setStatus(getString(R.string.RedPhone_ending_call))
@@ -1422,6 +1478,7 @@ class WebRtcCallActivity : PassphraseRequiredActivity(), SafetyNumberChangeDialo
     }
 
     override fun onMicChanged(isMicEnabled: Boolean) {
+      Log.i(TAG, "onMicChanged(): user set mic enabled=$isMicEnabled")
       askAudioPermissions {
         callScreen.onCallStateUpdate(if (isMicEnabled) CallControlsChange.MIC_ON else CallControlsChange.MIC_OFF)
         handleSetMuteAudio(!isMicEnabled)

@@ -1,12 +1,16 @@
 package org.thoughtcrime.securesms.keyvalue
 
 import org.signal.core.util.logging.Log
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.SignalStoreValues
 import org.thoughtcrime.securesms.payments.Entropy
 
+// MOLLY: MobileCoin payments are disabled; only the compatibility key set and the entitlement state
+// are retained so existing installs and backups keep a stable schema.
 class PaymentsValues internal constructor(store: KeyValueStore) : SignalStoreValues(store) {
 
   companion object {
-    private val TAG = Log.tag(PaymentsValues::class.java)
+    private val TAG = Log.tag(PaymentsValues::class)
 
     private const val MOB_PAYMENTS_ENABLED = "mob_payments_enabled"
     private const val PAYMENTS_ENTROPY = "payments_entropy"
@@ -28,8 +32,8 @@ class PaymentsValues internal constructor(store: KeyValueStore) : SignalStoreVal
 
   public override fun onFirstEverAppLaunch() {}
 
-  public override fun getKeysToIncludeInBackup(): List<String> {
-    return listOf(
+  override val keysToIncludeInBackup: List<String>
+    get() = listOf(
       PAYMENTS_ENTROPY,
       MOB_PAYMENTS_ENABLED,
       MOB_LEDGER,
@@ -47,7 +51,6 @@ class PaymentsValues internal constructor(store: KeyValueStore) : SignalStoreVal
       PAYMENT_LOCK_SKIP_COUNT,
       SHOW_SAVE_RECOVERY_PHRASE
     )
-  }
 
   /**
    * Consider using [.getPaymentsAvailability] which includes feature flag and region status.

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="preferences__include_beta_updates">Iekļaut beta atjauninājumus</string>
     <string name="arrays__tor_via_orbot">Tor ar Orbot</string>
-    <string name="preferences__autoupdate_molly">Automātiski atjaunināt Molly</string>
     <string name="preferences_network__connection">Savienojums</string>
     <string name="preferences_network__host">Saimniekdators</string>
     <string name="preferences_network__port">Ports</string>
@@ -10,9 +8,7 @@
     <string name="preferences_network__connecting">Savienojas…</string>
     <string name="preferences_network__online">Tiešsaistē</string>
     <string name="preferences__passphrase_changed">Paroles vārdkopa nomainīta</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Laiku pa laikam pārbaudīt jaunu laidienu pieejamību un vaicāt uzstādīt tos</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly ir aizslēgta</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta versijas ir paredzētas pārbaudīšanai, un tajās var būt kļūdas</string>
     <string name="preferences__map_normal">Parasta</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Pieprasīt paroles vārdkopu, lai atslēgtu Molly?</string>
     <string name="arrays__on_inactivity_timeout">Ja paiet noteikts laiks bez ierīces atslēgšanas</string>
@@ -48,9 +44,6 @@
     <string name="arrays__weekly">Iknedēļas</string>
     <string name="BioTextPreference_no_linked_devices">Nav sasaistīto ierīču</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s nav reģistrējies Signal</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Diemžēl šai iespējai ir nepieciešami pašpiegādes paziņojumi, kas tiek piegādāti ar FCM vai UnifiedPush, kas pašlaik nav pieejami.</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Jauna darbība, kamēr aizslēgta</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Saņemt paziņojumus par ziņojumiem vai neatbildētiem zvaniem, kad lietotne ir aizslēgta.</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">Notiek drošā tīrīšana</string>
     <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">Lūgums izvēlēties paroles vārdkopu, kas tiks izmantota datu vietējai šifrēšanai.\n\nParoles vārdkopai ir jābūt spēcīgai.</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot palaists</string>
@@ -69,31 +62,20 @@
     <string name="BiometricDialogFragment__biometric_verification">Apliecināšana ar biometriju</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Lūgums apstiprināt sevi, lai izmantotu Molly</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Automātiski pārbaudīt atjauninājumus?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Pārbaudīt, vai ir atjauninājumi</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly var ik pēc noteikta laika pārbaudīt, vai ir pieejami jauni laidieni, un lūgt tos uzstādīt.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Tiks saņemts paziņojums, kad būs pieejami atjauninājumi</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Izmantot Molly citā ierīcē. Ziņojumi tiks sinhronizēti ar sasaistītajām ierīcēm.</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Izdzēst un atspējot atkļūdošanas žurnālu?</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Lai saņemtu atjauninājumus, lūgums pārbaudīt lietotņu veikalu. Šajā versijā nav iekļauts lietotnes atjauninātājs.</string>
     <string name="RegistrationActivity_link_device">Sasaistīt ar esošu ierīci</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Pēdējoreiz pārbaudīts: %s</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Nevar reģistrēties ar Play pakalpojumuiem</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Uz citu pašpiegādes pakalpojumu var pārslēgties Iestatījumi &gt; Paziņojumi vai jānovērš nepilnības ar Play pakalpojumiem.</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Ļauj Molly piegādāt laicīgus paziņojums, pat tad, kad ierīce ir gaidstāvē.</string>
     <string name="DozeReminder_disable_battery_restrictions">Atspējot akumulatora ierobežojumus</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Pašpiegādes paziņojumi</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Jāatlasa vēlamais pašpiegādes paziņojumu pakalpojums. Ja nav pieejams, lietotne automātiski izmantos Websocket, lai nodrošinātu, ka paziņojumi tiek piegādāti.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Piegādes pakalpojums</string>
     <string name="IncomingMessageObserver_websocket_service">WebSocket pakalpojums</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Atgadījās kļūda, kamēr notika reģistrēšanās pašpiegādes paziņojumiem. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Lūgums pārbaudīt, vai Google Play pakalpojumi ir uzstādīti un iespējoti, vai pārslēgties uz citu pašpiegādes pakalpojumu.</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfigurēt UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Lai izmantotu UnifiedPush, nepieciešama piekļuve MollySocket serverim, lai sasaistītu Signal kontu.\n\nJāuzsāk ar kvadrātkoda, kuru sniedz serveris, nolasīšanu.</string>
     <string name="UnifiedPushSettingsFragment__none_available">Neviens nav pieejams</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Izplatītāja lietotne</string>
     <string name="UnifiedPushSettingsFragment__status">Stāvoklis</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">Piesist, lai ievietotu starpliktuvē</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket serveris</string>
     <string name="UnifiedPushSettingsFragment__server_parameters">Servera parametri</string>
     <string name="UnifiedPushSettingsFragment__account_id">Konta Id</string>
     <string name="UnifiedPushSettingsFragment__test_configuration">Pārbaudīt konfigurāciju</string>
@@ -126,9 +108,6 @@
     <string name="app_icon_label_moon">Mēness</string>
     <string name="app_icon_label_music">Mūzika</string>
     <string name="preferences__follow_system">Ievērot sistēmas</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Šajā ierīcē uzstādīto Google Play pakalpojumu versija ir novecojusi.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play pakalpojumi tiek aktualizēti vai īslaicīgi nav pieejami. Lūdzu, mēģiniet vēlreiz.</string>
     <string name="please_wait">Lūdzu uzgaidiet…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Paziņot, kad…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Kopēt vai kopīgot lietotājvārda saiti</string>
 </resources>

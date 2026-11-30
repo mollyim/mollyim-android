@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">Ralat ketika menyambung ke pelayan!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">PIN diperlukan untuk kunci pendaftaran. Untuk nyahdayakan PIN, sila nyahdayakan kunci pendaftaran terlebih dahulu.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PIN dicipta.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">PIN dinyahaktif.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Rekodkan frasa pemulihan pembayaran</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">Rekodkan frasa</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">Sebelum anda boleh menyahdayakan PIN anda, anda perlu merekodkan frasa pemulihan pembayaran anda untuk memastikan anda memulihkan akaun pembayaran anda.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Cipta kunci pemulihan baharu</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">Anda perlu mencipta dan merekodkan kunci pemulihan baharu sebelum anda boleh menyahdayakan PIN..</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Cipta kunci</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -368,8 +356,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s memadam mesej ini</string>
     <string name="ConversationItem_you_deleted_this_message">Anda memadam mesej ini</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">Padam untuk semua orang?</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">Pentadbir %1$s memadam mesej ini</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -519,6 +505,8 @@
     <string name="ConversationFragment_deleting_messages">Memadam mesej…</string>
     <string name="ConversationFragment_delete_for_me">Padam untuk saya</string>
     <string name="ConversationFragment_delete_for_everyone">Padam untuk semua orang</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">Dipadamkan untuk saya</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="other">Padam mesej yang dipilih?</item>
@@ -1190,6 +1178,14 @@
     <plurals name="GroupsV1MigrationSuggestionsDialog_cannot_add_members">
         <item quantity="other">Tidak boleh menambah ahli.</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"The app language %1$s is ready to use. Restart Signal to switch to it."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">Mulakan semula</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">Bukan sekarang</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">Keluar kumpulan?</string>
@@ -2837,28 +2833,15 @@
     <string name="KeyCachingService_lock">Kunci Molly</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">Anda</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">Jenis media yang tidak disokong</string>
-    <string name="MediaPreviewActivity_draft">Draf</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">Padam mesej?</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">Ini akan memadam mesej ini secara kekal.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s kepada %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">Anda kepada %1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s kepada anda</string>
     <string name="MediaPreviewActivity_media_no_longer_available">Media tidak lagi tersedia.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">Tidak dapat memainkan media.</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">Ralat mencari mesej.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">Tidak menemui aplikasi yang dapat kongsikan media ini.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Tutup</string>
     <string name="MediaPreviewFragment_edit_media_error">Ralat Media</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">Ralat Memadam Mesej, Mesej Mungkin Masih Wujud</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">Baca Lagi</string>
     <string name="MediaPreviewFragment_share">Kongsi</string>
 
     <!-- MessageNotifier -->
@@ -3579,16 +3562,9 @@
     <string name="arrays__enabled">Didayakan</string>
     <string name="arrays__disabled">Diyahdayakan</string>
 
-    <string name="arrays__name_and_message">Nama dan mesej</string>
-    <string name="arrays__name_only">Nama sahaja</string>
-    <string name="arrays__no_name_or_message">Tiada nama atau mesej</string>
 
 
 
-    <string name="arrays__default">Lalai</string>
-    <string name="arrays__high">Tinggi</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">Maks</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3596,7 +3572,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">Aplikasi pembantu AI seperti Gemini boleh mengimbas kandungan Signal anda. Untuk mengelakkan perkara ini, keselamatan skrin telah didayakan. Ini juga akan menyahdayakan tangkapan skrin.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">Keselamatan skrin didayakan</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3604,137 +3580,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">Matikan keselamatan skrin?</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Jika dimatikan, ciri ini mungkin membolehkan pembantu AI seperti Google Gemini mengimbas kandungan Signal dan menggunakannya untuk ciri yang mungkin tidak menjaga privasi anda.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">Matikan</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">Keselamatan skrin dimatikan</string>
     <string name="preferences__notifications">Pemberitahuan</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">Benarkan Pemberitahuan</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">Pemberitahuan panggilan</string>
-    <string name="preferences__led_color">Warna LED</string>
     <string name="preferences__led_color_unknown">Tidak diketahui</string>
-    <string name="preferences__pref_led_blink_title">Corak kelip LED</string>
-    <string name="preferences__customize">Sesuaikan</string>
-    <string name="preferences__change_sound_and_vibration">Tukar bunyi dan getaran</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">Bunyi</string>
     <string name="preferences__silent">Senyap</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">Lalai</string>
-    <string name="preferences__repeat_alerts">Ulangi makluman</string>
-    <string name="preferences__never">Tidak pernah</string>
-    <string name="preferences__one_time">Sekali</string>
-    <string name="preferences__two_times">Dua kali</string>
-    <string name="preferences__three_times">Tiga kali</string>
-    <string name="preferences__five_times">Empat kali</string>
-    <string name="preferences__ten_times">Sepuluh kali</string>
-    <string name="preferences__vibrate">Bergetar</string>
-    <string name="preferences__green">Hijau</string>
-    <string name="preferences__red">Merah</string>
-    <string name="preferences__blue">Biru</string>
-    <string name="preferences__orange">Oren</string>
-    <string name="preferences__cyan">Cyan</string>
-    <string name="preferences__magenta">Magenta</string>
-    <string name="preferences__white">Putih</string>
-    <string name="preferences__fast">Laju</string>
-    <string name="preferences__normal">Biasa</string>
-    <string name="preferences__slow">Lambat</string>
-    <string name="preferences__advanced">Lanjutan</string>
     <string name="preferences__donate_to_signal">Derma kepada Molly</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Cerita</string>
-    <string name="preferences__storage">Penyimpanan</string>
     <string name="preferences__payments">Pembayaran</string>
-    <string name="preferences__conversation_length_limit">Had panjang sembang</string>
-    <string name="preferences__keep_messages">Simpan mesej</string>
     <string name="preferences__linked_devices">Peranti dipaut</string>
-    <string name="preferences__disable_pin">Nyahdayakan PIN</string>
-    <string name="preferences__enable_pin">Dayakan PIN</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">Sekiranya anda menyahdayakan PIN, anda akan kehilangan semua data apabila anda mendaftar semula Signal melainkan anda membuat sandaran dan pemulihan secara manual. Anda tidak dapat menghidupkan Kunci Pendaftaran semasa PIN dinyahdayakan.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN memastikan maklumat yang disimpan dengan Signal disulitkan supaya hanya anda yang dapat mengaksesnya. Profil, tetapan dan kenalan anda akan dipulihkan apabila anda memasang semula. Anda tidak memerlukan PIN anda untuk membuka aplikasi.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">Tetapan PIN lanjutan</string>
     <string name="preferences__submit_debug_log">Menghantar log debug</string>
-    <string name="preferences_storage__storage_usage">Penggunaan simpanan</string>
-    <string name="preferences_storage__photos">Foto</string>
-    <string name="preferences_storage__videos">Video</string>
-    <string name="preferences_storage__files">Fail-fail</string>
-    <string name="preferences_storage__audio">Audio</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">Mesej</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">Pelekat</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">Lain-lain</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">Mengira…</string>
-    <string name="preferences_storage__review_storage">Semak simpanan</string>
-    <string name="preferences_storage__delete_older_messages">Padam mesej lama?</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">Padam sejarah mesej?</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Ini akan memadam semua sejarah mesej dan media daripada peranti anda yang lebih daripada %1$s.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="other">Tindakan ini akan memotong secara kekal semua sembang sehingga %1$s mesej terkini.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Ini akan memadam semua sejarah mesej dan media daripada peranti anda secara kekal.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Ini akan memadamkan semua sejarah mesej dan media secara kekal daripada peranti ini dan mana-mana peranti yang dipautkan.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Adakah anda pasti mahu memadam semua sejarah mesej?</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Semua sejarah mesej akan dialih keluar secara kekal. Tindakan ini tidak boleh diulang.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Semua sejarah mesej akan dialih keluar secara kekal daripada semua peranti. Tindakan ini tidak boleh dibatalkan.</string>
-    <string name="preferences_storage__delete_all_now">Padam semua sekarang</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">Selama-lamanya</string>
-    <string name="preferences_storage__one_year">1 tahun</string>
-    <string name="preferences_storage__six_months">6 bulan</string>
-    <string name="preferences_storage__thirty_days">30 hari</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">Tiada</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="other">%1$s mesej</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">Tersuai</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">Menyampaikan semua panggilan melalui pelayan Signal untuk elak mendedahkan alamat IP anda ke kenalan anda. Mendayakan akan mengurangkan kualiti panggilan.</string>
-    <string name="preferences_advanced__always_relay_calls">Sentiasa menyampaikan panggilan</string>
-    <string name="preferences_notifications__in_chat_sounds">Bunyi di dalam sembang</string>
-    <string name="preferences_notifications__show">Papar</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">Semasa diredam</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">Pemberitahuan reaksi</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">Tunjukkan pemberitahuan untuk reaksi terhadap mesej yang anda hantar</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">Peringatan yang belum dibaca</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">Berikan pemberitahuan sekali-sekala apabila terdapat mesej yang belum dibaca dalam sembang yang diredamkan</string>
-    <string name="preferences_notifications__ringtone">Nada dering</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">Keutamaan</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">Pemberitahuan Menyelesaikan Masalah</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">Penapisan pemintasan</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">Penapisan pemintasan</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Jika didayakan, Molly akan cuba memintas penapisan. Jangan mendayakan ciri ini melainkan jika anda berada di lokasi di mana Molly ditapis.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Pemintasan penapisan telah diaktifkan berdasarkan nombor telefon akaun anda.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Anda telah menyahdayakan pemintasan penapisan secara manual.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Pemintasan penapisan tidak perlu; anda sudah disambungkan ke perkhidmatan Signal.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Pemintasan penapisan hanya boleh diaktifkan semasa menyambung ke internet.</string>
-    <string name="preferences_communication__category_sealed_sender">Penghantar dimeretai</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">Benarkan daripada sesiapa</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Mendayakan penghantar yang dimeterai untuk mesej masuk daripada bukan kenalan dan orang yang anda tidak berkongsi profil anda.</string>
     <string name="preferences_proxy_address">Alamat proksi</string>
     <string name="preferences_only_use_a_proxy_if">Hanya gunakan proksi jika anda tidak dapat menyambung ke Signal pada data mudah alih atau Wi-Fi.</string>
     <string name="preferences_share">Kongsi</string>
@@ -3748,10 +3610,6 @@
     <string name="preferences_success">Berjaya</string>
     <string name="preferences_failed_to_connect">Gagal untuk menyambung</string>
     <string name="preferences_enter_proxy_address">Masukkan alamat proksi</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">Pengesahan Kunci Automatik</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">Apabila didayakan, Molly akan cuba mengesahkan penyulitan sembang 1:1 secara automatik.</string>
 
 
     <!-- Internal only preferences -->
@@ -4130,11 +3988,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">Ketahui lebih lanjut</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">Simpan</string>
-    <string name="media_preview__edit_title">Edit</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">Pratonton media</string>
@@ -4256,6 +4109,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Panggilan kumpulan Molly sedang berjalan</string>
 
     <string name="CallNotificationBuilder_connecting">Menyambung…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Buka Signal</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">To answer this call, allow Signal access to your microphone.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">The other person can\'t hear you until you open Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">Frasa laluan sandaran</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">Sandaran akan disimpan ke storan luaran dan disulitkan dengan frasa laluan di bawah. Anda mesti mempunyai frasa laluan tersebut untuk memulihkan sandaran.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">Anda mesti mempunyai frasa laluan ini untuk memulihkan sandaran.</string>
@@ -4301,8 +4160,6 @@
     <string name="BackupUtil_never">Tidak pernah</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">Tidak diketahui</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">Gagal mendayakan kunci pendaftaran.</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">Gagal untuk menyahdayakan kunci pendaftaran.</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">Anda mesti masukkan PIN Kunci Pendaftaran anda</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">PIN anda mempunyai sekurang-kurangnya %1$d digit atau aksara</string>
     <string name="RegistrationActivity_too_many_attempts">Terlalu banyak percubaan</string>
@@ -4963,45 +4820,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">Selesai</string>
 
-    <string name="NotificationsSettingsFragment__calls">Panggilan</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">Bunyi</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">Kenalan menyertai Signal</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">Tunjukkan pemberitahuan apabila kenalan telefon menyertai Signal</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">Tetapkan semula tetapan pemberitahuan</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">Tetapkan semula tetapan pemberitahuan kepada lalai, termasuk tetapan tersuai untuk sembang anda</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">Tetapkan semula semua tetapan pemberitahuan kepada lalai untuk semua sembang?</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">Tetapkan semula</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">Profil pemberitahuan</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Cipta profil untuk menerima pemberitahuan hanya dairpada orang dan kumpulan yang anda pilih.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">Semasa diredamkan</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">Panggilan</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">Bunyikan deringan atau berikan pemberitahuan apabila panggilan dimulakan dalam sembang yang diredamkan.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">Sebutan</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">Berikan pemberitahuan apabila anda disebut dalam sembang yang diredamkan.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">Balasan</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">Berikan pemberitahuan apabila seseorang membalas mesej anda dalam sembang yang diredamkan.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">Bunyikan deringan atau berikan pemberitahuan apabila panggilan dimulakan semasa sembang ini diredamkan.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">Berikan pemberitahuan apabila anda disebut semasa sembang ini diredamkan.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">Berikan pemberitahuan apabila seseorang membalas mesej anda semasa sembang ini diredamkan.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">Kadangkala maklumkan apabila terdapat mesej yang belum dibaca semasa sembang ini dibisukan.</string>
 
@@ -5018,22 +4845,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Tunjukkan ikon status</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">Tunjukkan ikon dalam butiran mesej apabila mesej dihantar menggunakan pengirim terlindung.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Apabila didayakan, mesej baharu yang dihantar dan diterima dalam sembang baharu yang dimulakan oleh anda akan hilang setelah dilihat.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Apabila didayakan, mesej baharu yang dihantar dan diterima dalam sembang ini akan hilang setelah dilihat.</string>
-    <string name="ExpireTimerSettingsFragment__off">Mati</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 minggu</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 minggu</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 hari</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 jam</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 jam</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5 minit</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30 saat</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">Masa tersuai</string>
-    <string name="ExpireTimerSettingsFragment__save">Simpan</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5083,12 +4895,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">Jadilah seorang Sustainer</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">Cari emoji</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">Kembali ke emoji</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">Kosongkan entri carian</string>
     <string name="KeyboardPagerFragment_search_giphy">Cari GIPHY</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">Nada dering tidak diketahui</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5196,6 +5004,8 @@
     <string name="NewConversationActivity__video_call">Panggilan video</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">Alih keluar</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">Sembunyikan</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">Sekat</string>
     <!-- Dialog title when removing a contact -->
@@ -5204,6 +5014,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">Anda tidak akan melihat orang ini semasa membuat pencarian. Anda akan menerima permintaan mesej jika mereka menghantar mesej kepada anda pada masa depan.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s telah dialih keluar</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Hide %1$s?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">This person won\'t appear in your contact list and search. If they message you in the future, you\'ll receive a message request. You can manage people you\'ve hidden in settings.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s has been hidden</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s telah disekat</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5255,6 +5071,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">Pilih warna</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">Warna %1$d daripada %2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">Kongsi</string>
@@ -5629,8 +5449,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">Pemberitahuan untuk semua sebutan</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">Tambah</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">Cipta profil untuk menerima pemberitahuan dan panggilan daripada orang dan kumpulan yang anda mahukan.</string>
@@ -5706,12 +5524,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">Hidupkan sehingga %1$s</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">Gagal untuk membuka pemilih.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">Untuk mendayakan pemberitahuan, Molly memerlukan kebenaran untuk memaparkannya.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">Hidupkan</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">Ini adalah satu-satunya sembang rasmi Signal</string>
@@ -6968,28 +6780,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">Kami akan bertanya anda semula dalam seminggu.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Sahkan kaedah dua faktor anda</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">Kami akan meminta anda mengesahkan kaedah pengesahan dua faktor anda dari semasa ke semasa untuk memastikan kaedah tersebut masih disediakan dengan betul.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">Sahkan</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">Bukan sekarang</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Terima kasih kerana mengesahkan aplikasi pengesah anda.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Terima kasih kerana mengesahkan kunci laluan anda.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Sahkan Signal Login anda</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">Kami akan meminta anda mengesahkan maklumat log masuk anda dari semasa ke semasa untuk memastikan anda masih mengingatinya.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">Sahkan</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">Bukan sekarang</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Terima kasih kerana mengesahkan Signal Login anda.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">Hidupkan pemberitahuan skrin penuh?</string>
@@ -7307,34 +7119,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">Ketahui lebih lanjut</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Anda tidak boleh melanggan Sandaran Selamat Signal kerana telefon anda tidak menyokong perkhidmatan Google Play. Hubungi pengeluar telefon untuk bantuan.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">Had sembang</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">Padam sejarah mesej</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Mesej terdahulu di luar tempoh masa yang dipilih akan dipadamkan secara kekal.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Mesej melebihi panjang yang dipilih akan dipadamkan secara kekal.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">Letakkan had pada peranti yang dipautkan</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">Apabila didayakan, had sembang juga akan memadamkan mesej daripada peranti terpaut anda.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Storan Molly</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimumkan storan Molly</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Media yang tidak digunakan akan dialih keluar, tetapi boleh dimuat turun semula daripada sandaran anda pada bila-bila masa.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Pengoptimuman storan hanya boleh digunakan dengan Sandaran Selamat Signal berbayar. Langganan sandaran anda masih diproses dan belum lagi aktif. Sila cuba lagi nanti.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Media akan dikeluarkan daripada sandaran pada peranti anda</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Menghidupkan \"Optimumkan storan Molly\" akan memindahkan media lama daripada peranti anda. Anda boleh memuat turun semula pada bila-bila masa. Ini juga akan mengeluarkan media lama anda daripada sandaran pada peranti anda.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">Hidupkan</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -7972,6 +7756,8 @@
     <string name="MainToolbar__notification_profile_content_description">Profil pemberitahuan</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">Proksi</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">Derma</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

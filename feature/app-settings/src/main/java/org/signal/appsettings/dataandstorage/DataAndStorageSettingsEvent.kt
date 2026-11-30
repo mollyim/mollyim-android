@@ -34,3 +34,6 @@ sealed interface DataAndStorageSettingsEvent {
   /** The user tapped the use proxy row. */
   data object UseProxyClicked : DataAndStorageSettingsEvent
 }
+
+// MOLLY: The upstream stay-connected-in-background toggle is removed. Background delivery is
+// controlled by Molly's notification delivery method (FCM, WebSocket, or UnifiedPush) instead.

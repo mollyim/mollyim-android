@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lukusta Molly ligipääs sõrmejälje või näotuvastusega</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Sellel seadmel pole biomeetrilisi funktsioone saadaval</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Palun seadista esmalt oma biomeetria Androidi seadetes</string>
+    <string name="preferences__autoupdate_molly">Molly automaatuuendus</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Kontrollige perioodiliselt uusi versioone ja paluge need installida</string>
+    <string name="preferences__include_beta_updates">Kaasa beetaversioonid</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beetaversioonid on mõeldud testimiseks ja võivad sisaldada vigu</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Värskenduste saamiseks kasutage oma rakenduste poodi. See versioon ei sisalda rakendusesisest värskendajat.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Kontrolli rakenduse uuendusi</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Uus tegevus lukustatud olekus</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Saa rakenduse lukustamisel teateid sõnumite või vastamata kõnede kohta.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Vabandust, see funktsioon nõuab tõukemärguandeid, mis edastatakse FCM-i või UnifiedPushi kaudu, mis pole praegu saadaval.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Viimati kontrollitud: %s</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Push-teavituste registreerimisel ilmnes viga. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Palun kontrolli, kas Google Play teenused on installitud ja lubatud või lülituge alternatiivsele push-teenusele.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Tõuketeated</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Vali oma eelistatud teenus push-teavituste jaoks. Kui see pole saadaval, kasutab rakendus automaatselt WebSocketit, et tagada teavituste edastamine.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Kohaletoimetamise teenus</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Häälesta UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UnifiedPushi kasutamiseks vajate juurdepääsu MollySocketi serverile, et linkida oma Signali konto.\n\nAlustage serveri pakutava QR-koodi skaneerimisest.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket-i server</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Sellesse seadmesse installitud Google Play teenuste versioon on aegunud.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play teenused uuenevad või pole hetkel saadaval. Palun proovi uuesti.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Teavita kui…</string>
 </resources>

@@ -61,6 +61,9 @@ object DataAndStorageSettingsRepository {
     AppDependencies.signalCallManager.dataModeUpdate()
   }
 
+  // MOLLY: Proxy state is owned by NetworkManager, not the upstream SignalStore proxy values.
+  // The upstream stay-connected-in-background toggle is likewise omitted; background delivery is
+  // controlled by Molly's notification delivery method.
   fun isProxyEnabled(): Boolean = AppDependencies.networkManager.isProxyEnabled
 
   /** The discrete MIME type (the part before the "/") stored in [SignalStore.settings] for each media type. */

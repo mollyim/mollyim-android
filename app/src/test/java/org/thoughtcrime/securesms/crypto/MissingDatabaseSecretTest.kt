@@ -15,8 +15,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.storage.database.DatabaseSecretProvider
+import org.thoughtcrime.securesms.crypto.AppAttachmentSecretStore
 import org.thoughtcrime.securesms.database.SignalDatabase
-import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -29,7 +31,9 @@ class MissingDatabaseSecretTest {
     prefsFile.parentFile?.mkdirs()
     prefsFile.createNewFile()
 
-    PlainTextKeyValueStore.init(context)
+    // MOLLY: both preference views must be installed, as in ApplicationContext.attachBaseContext,
+    // so the providers read the same encrypted file the guards protect.
+    PreferenceStores.init(context)
 
     val databaseError = assertThrows(IllegalStateException::class.java) {
       DatabaseSecretProvider.getOrCreateDatabaseSecret(context)

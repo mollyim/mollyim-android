@@ -19,8 +19,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
 import org.thoughtcrime.securesms.testutil.DirectExecutor
 import org.thoughtcrime.securesms.testutil.MasterSecretRule
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 import org.thoughtcrime.securesms.util.DynamicTheme
 import org.thoughtcrime.securesms.util.SecurePreferenceManager
 
@@ -36,7 +40,7 @@ class SettingsValuesAppearanceTest {
 
   @Before
   fun setUp() {
-    PlainTextKeyValueStore.init(context)
+    PreferenceStores.init(context)
     clearLegacyBootstrapValues()
   }
 

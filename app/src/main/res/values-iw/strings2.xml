@@ -29,8 +29,6 @@
     <string name="preferences__map_satellite">לווין</string>
     <string name="preferences__map_hybrid">היברידי</string>
     <string name="preferences__map_normal">נורמלי</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">בדיקה שגרתית לאיתור מהדורות חדשות והצגת בקשה להתקין אותן</string>
-    <string name="preferences__autoupdate_molly">עדכון אוטומטי Molly</string>
     <string name="arrays__tor_via_orbot">Tor דרך Orbot</string>
     <string name="arrays__none">אין</string>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">אנו מתחזקים את Molly עם התמיכה שלך! מוטב לשקול לתרום לנו דרך Open Collective.</string>
@@ -48,8 +46,6 @@
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">אם למכשיר שלך אין אפשרות לסרוק קודים מסוג QR, ניתן למלא ידנית את הקישורים שמוצפנים בקוד ה־QR.</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">למחוק ולהשבית את יומן ניפוי השגיאות\?</string>
     <string name="DeviceAddFragment__link_without_scanning">קישור ללא סריקה</string>
-    <string name="preferences__include_beta_updates">כולל גרסאות לבדיקה</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">גרסאות לבדיקה מיועדות לניסוי ועשויות להציג תקלות</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">נא לאמת את זהותך כדי להשתמש ב־Molly</string>
     <string name="BiometricDialogFragment__biometric_verification">אימות ביומטרי</string>
     <string name="BioTextPreference_no_linked_devices">אין התקנים מקושרים</string>
@@ -59,7 +55,6 @@
         <item quantity="many">%d התקנים מקושרים</item>
         <item quantity="other">%d התקנים מקושרים</item>
     </plurals>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">איתור עדכונים</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">ל־Molly יש אפשרות לאתר מהדורות חדשות אוטומטית ולבקש ממך להתקין אותן.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">תישלח אליך התראה כשיש עדכונים</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">לאתר עדכונים אוטומטית\?</string>
@@ -67,18 +62,13 @@
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">שנ׳</string>
     <string name="RegistrationActivity_device_name_description">שם מכשיר</string>
     <string name="RegistrationActivity_link_device">קישור למכשיר קיים</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">פעילות חדשה בזמן נעילה</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">קבלת התראות להודעות או לשיחות שלא נענו כאשר היישומון נעול.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">היכולת הזאת צריכה להעביר הודעות בדחיפה דרך FCM או דרך UnifiedPush שאינן זמינות כרגע, עמך סליחה.</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly נעול</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">לעדכונים נא לפנות לחנות היישומונים שלך. הגרסה הזאת לא מתעדכנת עצמאית.</string>
     <string name="app_icon_label_zen">זן</string>
     <string name="app_icon_label_moon">ירח</string>
     <string name="app_icon_label_music">מוזיקה</string>
     <string name="preferences__follow_system">עקוב אחר המערכת</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">אפשר למולי לשלוח התראות בזמן, גם אם המכשיר במצב המתנה.</string>
     <string name="DozeReminder_disable_battery_restrictions">בטל מגבלות בטריה</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">נבדק לאחרונה: %s</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">השתמש במולי במכשיר אחר. הודעותיך יסתנכרנו למכשירים המקושרים.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">מולי במכשיר אחר</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">ההתכתבות פרטית בכל המכשירים המקושרים.</string>
@@ -86,14 +76,6 @@
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">מולי תומכת בקישור מכשירי אנדרואיד אחרים המריצים את מולי, כמו גם במחשבים ואייפדים שמריצים סיגנל.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">עבור מכשירי אנדרואיד: בקרו ב%s כדי להתקין את מולי.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">לא ניתן להירשם עם שירותי פליי</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">שגיאה קרתה בזמן ההירשמות להתראות. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">בדוק האם שירותי גוגל פליי מותקנים ומאופשרים, או שתחליף לשירותי התראות שונים.</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">הגרסה המותקנת של שירותי גוגל פליי על מכשיר זה מיושנת.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">התראות</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">בחר בשירות המועדף להתראות. אם לא זמין, האפליקציה תשתמש בוובסוקט כדי לוודא שהתראות נשלחות.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">שירות שליחה</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">שירותי Google Play מתעדכנים או שהם בלתי זמינים באופן זמני. אנא נסה שוב.</string>
     <string name="please_wait">אנא המתן…</string>
-    <string name="NotificationsSettingsFragment__notify_when">יידע כאשר…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">העתקה או שיתוף של לינק שם משתמש</string>
 </resources>

@@ -78,7 +78,6 @@ import org.thoughtcrime.securesms.conversation.mutiselect.forward.MultiselectFor
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
-import org.thoughtcrime.securesms.mediapreview.MediaPreviewPageFragment
 import org.thoughtcrime.securesms.mediapreview.VideoControlsDelegate
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.ui.about.AboutSheet
@@ -564,12 +563,6 @@ class StoryViewerPageFragment :
 
   override fun onDestroyView() {
     super.onDestroyView()
-    childFragmentManager.fragments.forEach {
-      if (it is MediaPreviewPageFragment) {
-        it.cleanUp()
-      }
-    }
-
     volumeDebouncer.clear()
   }
 
@@ -1187,10 +1180,10 @@ class StoryViewerPageFragment :
     } else if (post.replyCount > 0) {
       presentViewsAndRepliesWithChevron(replies)
     } else if (post.group != null) {
-      setViewsAndRepliesIcon(R.drawable.symbol_reply_24, 20.dp, MaterialButton.ICON_GRAVITY_TEXT_START)
+      setViewsAndRepliesIcon(CoreUiR.drawable.symbol_reply_24, 20.dp, MaterialButton.ICON_GRAVITY_TEXT_START)
       viewsAndReplies.setText(R.string.StoryViewerPageFragment__reply_to_group)
     } else {
-      setViewsAndRepliesIcon(R.drawable.symbol_reply_24, 20.dp, MaterialButton.ICON_GRAVITY_TEXT_START)
+      setViewsAndRepliesIcon(CoreUiR.drawable.symbol_reply_24, 20.dp, MaterialButton.ICON_GRAVITY_TEXT_START)
       viewsAndReplies.setText(R.string.StoryViewerPageFragment__reply)
     }
   }

@@ -101,6 +101,37 @@ class ProxyConfigTest {
   }
 
   @Test
+  fun `resolve maps a user loopback proxy even when the configuration is censored`() {
+    // Orbot/Tor on the device, in a censored region: the user's proxy must win over the censored Direct fallback.
+    val user = Proxy(Proxy.Type.SOCKS, InetSocketAddress.createUnresolved("127.0.0.1", 9050))
+    val config = ProxyConfig.resolve(
+      userProxy = user,
+      configuration = configuration(censored = true),
+      targetUrl = TARGET_URL,
+      proxySelector = StubProxySelector(Proxy.NO_PROXY)
+    )
+    assertThat(config).isEqualTo(
+      ProxyConfig.ProxyAddress(ProxyConfig.ProxyScheme.SOCKS_REMOTE_DNS, "127.0.0.1", 9050, ProxyConfig.ProxySource.USER)
+    )
+  }
+
+  @Test
+  fun `resolve never turns a user proxy into a direct connection`() {
+    // Networking.DUMMY_PROXY: the black hole used while a configured proxy is not usable yet. It must survive
+    // resolution, because falling through to Direct here would leak traffic outside the proxy.
+    val user = Proxy(Proxy.Type.SOCKS, InetSocketAddress.createUnresolved("localhost", 9))
+    val config = ProxyConfig.resolve(
+      userProxy = user,
+      configuration = configuration(censored = false),
+      targetUrl = TARGET_URL,
+      proxySelector = StubProxySelector(Proxy.NO_PROXY)
+    )
+    assertThat(config).isEqualTo(
+      ProxyConfig.ProxyAddress(ProxyConfig.ProxyScheme.SOCKS_REMOTE_DNS, "localhost", 9, ProxyConfig.ProxySource.USER)
+    )
+  }
+
+  @Test
   fun `resolve ignores the system proxy when the configuration is censored`() {
     val system = Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved("proxy.example.com", 8080))
     val config = ProxyConfig.resolve(Proxy.NO_PROXY, configuration(censored = true), TARGET_URL, StubProxySelector(system))

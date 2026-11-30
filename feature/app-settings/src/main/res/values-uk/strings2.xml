@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Заблокувати доступ до Моллі за допомогою відбитка пальця або розпізнавання обличчя</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Біометричні функції недоступні на цьому пристрої</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Будь ласка, спершу налаштуйте біометричні дані в налаштуваннях Android</string>
+    <string name="preferences__autoupdate_molly">Автоматично оновлювати Molly</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Час від часу перевіряти наявність нових версій, і питати чи встановлювати</string>
+    <string name="preferences__include_beta_updates">Включати оновлення до бета-версій</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">бета-версії призначені для тестування, і можуть містити вади</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Для оновлення, будь ласка, перевірте ваш магазин застосунків. Ця версія застосунку не містить вбудованого оновлювача.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Перевіряти наявність оновлень</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Нова активність під час блокування</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Отримуйте сповіщення про повідомлення або пропущені дзвінки, коли додаток заблоковано.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Вибачте, ця функція вимагає push-сповіщень через FCM або UnifiedPush, які наразі недоступні.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Остання перевірка: %s</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Під час реєстрації для push-повідомлень сталася помилка. %s</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Служба доставки</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Будь ласка, перевірте, чи Google Play Services встановлено та ввімкнено, або перейдіть на альтернативний push-сервіс.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Push-повідомлення</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Виберіть бажану послугу для push-повідомлень. Якщо він недоступний, програма автоматично використовуватиме WebSocket для забезпечення доставки сповіщень.</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Налаштувати UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Щоб використовувати UnifiedPush, вам потрібен доступ до сервера MollySocket, щоб зв’язати обліковий запис Signal.\n\nПочніть зі сканування QR-коду, наданого вашим сервером.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Сервер MollySocket</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Встановлена на цьому пристрої версія сервісів Google Play застаріла.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Триває оновлення сервісів Google Play або вони тимчасово недоступні. Спробуйте пізніше.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Сповіщати, коли…</string>
 </resources>

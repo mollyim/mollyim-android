@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">Hitilafu kuunganisha kwa mtambo!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">Nambari za Siri zinahitajika kwenye kufuli ya usajili. Ili kulemaza Nambari za Siri, tafadhali kwanza lemaza kufuli ya usajili.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PIN imeundwa.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">PIN imezimwa.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Rekodi maneno ya kurejesha malipo</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">Rekodi maneno</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">Kabla ya kuzima PIN yako, lazima urekodi kifungu chako cha kurejesha malipo ili uhakikishe kuwa unaweza kurejesha akaunti yako ya malipo.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Unda ufunguo mpya wa kurejesha akaunti</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">Ni lazima uunde na urekodi ufunguo mpya wa kurejesha akaunti kabla hujaondoa PIN.</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Unda ufunguo</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -370,8 +358,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s amefuta ujumbe huu</string>
     <string name="ConversationItem_you_deleted_this_message">Umefuta ujumbe huu.</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">Futa kwa kila mtu?</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">Admin %1$s amefuta ujumbe huu</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -526,6 +512,8 @@
     <string name="ConversationFragment_deleting_messages">Inafuta jumbe</string>
     <string name="ConversationFragment_delete_for_me">Futa kwangu</string>
     <string name="ConversationFragment_delete_for_everyone">Futa kwa kila mtu</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">Futa kwangu</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="one">Futa ujumbe uliochaguliwa?</item>
@@ -1228,6 +1216,14 @@
         <item quantity="one">Huwezi kuongeza mwanachama</item>
         <item quantity="other">Huwezi kuongeza mwanachama</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"The app language %1$s is ready to use. Restart Signal to switch to it."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">Anzisha tena</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">Sio sasa</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">Ondoka kwenye kundi</string>
@@ -2934,28 +2930,15 @@
     <string name="KeyCachingService_lock">Funga Molly</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">Wewe</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">Aina ya media isiyowezeshwa</string>
-    <string name="MediaPreviewActivity_draft">Rasimu</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">Futa ujumbe?</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">Hii itafuta ujumbe kabisa.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$shadi %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">Kutoka kwako kwenda %1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s kwako</string>
     <string name="MediaPreviewActivity_media_no_longer_available">Media haipatikani tena.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">Imeshindikana kuchezesha video.</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">Hitilafu katika kutafuta Ujumbe.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">Hatujapata programu inayoweza kushiriki media hii.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Funga</string>
     <string name="MediaPreviewFragment_edit_media_error">Hitilafu ya media</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">Hitilafu Katika Kutafuta Ujumbe, Ujumbe Unaweza Ukawa Bado upo</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">Soma Zaidi</string>
     <string name="MediaPreviewFragment_share">Shiriki</string>
 
     <!-- MessageNotifier -->
@@ -3691,16 +3674,9 @@
     <string name="arrays__enabled">Imewezeshwa</string>
     <string name="arrays__disabled">Imelemazwa</string>
 
-    <string name="arrays__name_and_message">Jina na ujumbe</string>
-    <string name="arrays__name_only">Jina tu</string>
-    <string name="arrays__no_name_or_message">Hakuna jina wala ujumbe</string>
 
 
 
-    <string name="arrays__default">Chaguo msingi</string>
-    <string name="arrays__high">Juu</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">Upeo</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3709,7 +3685,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">Programu za viratibu vya AI kama vile Gemini vinaweza kuchanganua maudhui yako ya Signal. Ili kuzuia hii, kipengele cha ulinzi wa skrini kimewashwa. Hatua hii pia itazima picha za skrini.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">Ulinzi wa skrini umewashwa</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3717,139 +3693,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">Ungependa kuzima ulinzi wa skrini?</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Ikizimwa, huenda hatua hii ikaruhusu viratibu vya AI kama vile Google Gemini kuchanganua maudhui ya Signal na kuyatumia kwa vipengele ambavyo vinaweza visiwe vya faragha.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">Zima</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">Ulinzi wa skrini umezimwa</string>
     <string name="preferences__notifications">Arifa</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">Wezesha arifa</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">Arifa za simu</string>
-    <string name="preferences__led_color">Rangi za LED</string>
     <string name="preferences__led_color_unknown">Isiyojulikana</string>
-    <string name="preferences__pref_led_blink_title">Mfano wa LED blink</string>
-    <string name="preferences__customize">Maalum</string>
-    <string name="preferences__change_sound_and_vibration">Badili sauti na mtetemo</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">Sauti</string>
     <string name="preferences__silent">Kimya</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">Chaguo msingi</string>
-    <string name="preferences__repeat_alerts">Rudia arifu</string>
-    <string name="preferences__never">Kamwe</string>
-    <string name="preferences__one_time">Mara moja</string>
-    <string name="preferences__two_times">Mara mbili</string>
-    <string name="preferences__three_times">Mara tatu</string>
-    <string name="preferences__five_times">Mara tano</string>
-    <string name="preferences__ten_times">Mara kumi</string>
-    <string name="preferences__vibrate">Tetemeka</string>
-    <string name="preferences__green">Kijani</string>
-    <string name="preferences__red">Nyekundu</string>
-    <string name="preferences__blue">Buluu</string>
-    <string name="preferences__orange">Njano</string>
-    <string name="preferences__cyan">Cyan</string>
-    <string name="preferences__magenta">Magenta</string>
-    <string name="preferences__white">Nyeupe</string>
-    <string name="preferences__fast">Haraka</string>
-    <string name="preferences__normal">Kawaida</string>
-    <string name="preferences__slow">Polepole</string>
-    <string name="preferences__advanced">ya juu</string>
     <string name="preferences__donate_to_signal">Changia Molly</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Stori</string>
-    <string name="preferences__storage">Hifadhi</string>
     <string name="preferences__payments">Malipo</string>
-    <string name="preferences__conversation_length_limit">Kikomo cha urefu wa gumzo</string>
-    <string name="preferences__keep_messages">Hifadhi ujumbe</string>
     <string name="preferences__linked_devices">Vifaa vilivyounganishwa</string>
-    <string name="preferences__disable_pin">Zima PIN</string>
-    <string name="preferences__enable_pin">Washa PIN</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">Ukizima PIN, utapoteza data yote utakaposajili upya Signal isipokuwa ukihifadhi nakala yake na kuirejesha mwenyewe. Huwezi kuwasha Kufuli ya Usajili wakati PIN imezimwa.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN hutumiwa kuhakikisha maelezo yaliyohifadhiwa katika Signal yamesimbwa kwa njia fiche hivi kwamba ni wewe tu unayeweza kuyafikia. Wasifu wako, mipangilio, na waasilian wako wa watarejeshwa utakapoisakinisha upya. Hutahitaji PIN yako kufungua programu.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">Mipangilio ya PIN ya Hali ya Juu</string>
     <string name="preferences__submit_debug_log">Wasilisha tunzakumbukumbu ya ueuaji</string>
-    <string name="preferences_storage__storage_usage">Matumizi ya hifadhi</string>
-    <string name="preferences_storage__photos">Picha</string>
-    <string name="preferences_storage__videos">Video</string>
-    <string name="preferences_storage__files">Faili</string>
-    <string name="preferences_storage__audio">Sauti</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">Jumbe</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">Kibandiko</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">ingine</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">Inahesabu…</string>
-    <string name="preferences_storage__review_storage">Pitia tena hifadhi</string>
-    <string name="preferences_storage__delete_older_messages">Ungependa kufuta jumbe za awali?</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">Futa historia ya jumbe?</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Hii itafuta kabisa historia yote ya jumbe na media za zaidi ya %1$s kwenye kifaa chako.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="one">Hii itapunguza kabisa magumzo yote na kubakisha jumbe za hivi karibuni.</item>
-        <item quantity="other">Hii itapunguza kabisa magumzo yote na kubakisha jumbe %1$s za hivi karibuni.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Hii itafuta daima historia yote ya jumbe na media kwenye kifaa chako.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Hii itafuta kabisa historia ya jumbe na video kutoka kwenye kifaa hiki na vifaa vyovyote vilivyounganishwa.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Una uhakika ungetaka kufuta historia yote ya jumbe?</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Historia yote ya jumbe itaondolewa kabisa. Kitendo hiki hakiwezi kutenguliwa.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Historia ya jumbe zote itaondolewa kwenye vifaa vyote. Kitendo hiki hakitenguliwi.</string>
-    <string name="preferences_storage__delete_all_now">Futa zote sasa</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">Daima</string>
-    <string name="preferences_storage__one_year">Mwaka 1</string>
-    <string name="preferences_storage__six_months">Miezi 6</string>
-    <string name="preferences_storage__thirty_days">Siku 30</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">Hakuna</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="one">Ujumbe %1$s</item>
-        <item quantity="other">Jumbe %1$s</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">Maalum</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">Wasilisha simu zote kupitia Signal seva kuzuia kutambulisha anwani yako ya IP kwa mwasiliani wako. Kuwezesha kutapunguza ubora wa simu</string>
-    <string name="preferences_advanced__always_relay_calls">Wasilisha simu kila mara</string>
-    <string name="preferences_notifications__in_chat_sounds">Sauti za gumzo</string>
-    <string name="preferences_notifications__show">Onyesha</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">Ikiwa imezimwa sauti</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">Arifa za majibu</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">Onyesha arifa za majibu ya jumbe unazotuma</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">Vikumbusho ambavyo havijasomwa</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">Mara moja moja toa arifa panapokuwa na jumbe ambazo hazijasomwa katika magumzo yaliyozimwa sauti</string>
-    <string name="preferences_notifications__ringtone">Mlio wa simu</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">Kipaumbele</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">Arifa za utatuzi</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">Kukwepa udhibiti</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">Kukwepa udhibiti</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Ikiwezeshwa, Molly itajaribu kukwepa udhibiti. Usiruhusu kipengele hiki ila ukiwa katika eneo ambalo Molly imedhibiitiwa.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Kukwepa udhibiti kumeamlishwa kulingana na nambari ya simu ya akaunti yako.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Umelemaza mwenyewe ukwepaji udhibiti.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Kukwepa udhibiti sio lazima; tayari umeunganishwa kwenye huduma ya Signal.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Kukwepa udhibiti kunaweza tu kuamlishwa ikiwa umeunganishwa kwenye mtandao.</string>
-    <string name="preferences_communication__category_sealed_sender">Mtumaji mwenye muhuri</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">Ruhusu kutoka kwa kila mtu</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Wezesha mtumaji mwenye muhuri kwa jumbe zinazoingia kutoka kwa wasio wasiliani na watu ambao hukushiriki wasifu wako</string>
     <string name="preferences_proxy_address">Anwani mbadala</string>
     <string name="preferences_only_use_a_proxy_if">Tumia tu kipengele mbadala ikiwa huwezi kuunganisha kwenye Signal kwenye mtandao wa simu au Wi-Fi.</string>
     <string name="preferences_share">Shiriki</string>
@@ -3863,10 +3723,6 @@
     <string name="preferences_success">Umefanikiwa</string>
     <string name="preferences_failed_to_connect">Hujaunganisha</string>
     <string name="preferences_enter_proxy_address">Weka anwani mbadala</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">Uthibitishaji wa Kiotomatiki wa Ufunguo</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">Ikiwezeshwa, Molly itajaribu kuthibitisha kiotomatiki usimbaji fiche wa magumzo ya 1:1.</string>
 
 
     <!-- Internal only preferences -->
@@ -4247,11 +4103,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">Jifunze zaidi</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">Hifadhi</string>
-    <string name="media_preview__edit_title">Hariri</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">Uhakiki wa Media</string>
@@ -4380,6 +4231,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Simu ya Kikundi ya Molly Inayoendelea</string>
 
     <string name="CallNotificationBuilder_connecting">Inaunganisha</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Fungua Signal</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">To answer this call, allow Signal access to your microphone.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">The other person can\'t hear you until you open Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">Hifadhi Nenosiri</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">Nakili zitahifadhiwa kwenye hifadhi ya nje na kusimbwa na nenosiri lililopo hapo chini. Lazima uwe na Nenosiri hili ili kurejesha nakalahifadhi.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">Sharti uwe na nenosiri hili ili urejeshe nakala hifadhi.</string>
@@ -4425,8 +4282,6 @@
     <string name="BackupUtil_never">Kamwe</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">Isiyojulikana</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">Imeshindwa kuwezesha kufuli ya usajili.</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">Imeshindwa kulemaza kufuli ya usajili.</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">Ni lazima uingize Lock PIN yako ya usajili</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">Nenosiri lako lina angalau nambari au vibambo %1$d</string>
     <string name="RegistrationActivity_too_many_attempts">Majaribio mengi mno</string>
@@ -5102,45 +4957,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">Imekamilika</string>
 
-    <string name="NotificationsSettingsFragment__calls">Simu</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">Sauti</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">Mwasiliano amejiunga na Signal</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">Onyesha arifa mwasiliani kwa simu yako akijiunga na Signal</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">Weka upya mipangilio ya arifa</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">Weka upya mipangilio ya arifa iwe chaguomsingi, ikiwa ni pamoja na mipangilio maalum ya magumzo yako</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">Ungependa kuweka upya mipangilio yote aria iwe chaguo kwa magumzo yote?</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">Weka upya mipangilio</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">Arifa za Wasifu</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Tengeneza wasifu ili kupata arifa kutoka kwa watu na vikundi unavyovichagua.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">Ikiwa imezimwa sauti</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">Simu</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">Piga simu au toa arifa simu inapopigwa katika gumzo lililozimwa sauti.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">Kutajwa</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">Toa taarifa unapotajwa kwenye gumzo lililozimwa.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">Majibu</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">Toa taarifa mtu anapojibu jumbe zako katika gumzo lililozimwa.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">Piga simu au toa arifa pale simu inapopigwa wakati gumzo hili limezimwa sauti.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">Toa taarifa unapotajwa wakati gumzo hili limezimwa.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">Toa taarifa mtu anapojibu jumbe zako wakati gumzo hili limezimwa.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">Mara moja moja toa arifa panapokuwa na jumbe ambazo hazijasomwa wakati gumzo hili limezimwa sauti.</string>
 
@@ -5157,22 +4982,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Onyesha aikoni ya hali</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">Onyesha aikoni katika maelezo ya ujumbe wakati uliwasilishwa kwa kutumia huduma ya kuficha ujumbe.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Ukiwasha mipangilio hii, ujumbe mpya uliotumwa na kupokewa katika gumzo mapya ulizoanzisha utatoweka baada ya kuonekana.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Ukiwasha mipangilio hii, ujumbe mpya uliotumwa na kupokelewa katika gumzo hii utatoweka baada ya kuonekana.</string>
-    <string name="ExpireTimerSettingsFragment__off">Zima</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">Wiki 4</string>
-    <string name="ExpireTimerSettingsFragment__1_week">Wiki moja</string>
-    <string name="ExpireTimerSettingsFragment__1_day">Siku moja</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">Saa 8</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">Saa moja</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">Dakika tano</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">Sekunde thelathini</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">Wakati maalum</string>
-    <string name="ExpireTimerSettingsFragment__save">Hifadhi</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5224,12 +5034,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">Kuwa Mfadhili</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">Tafuta emoji</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">Rudi kwenye emoji</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">Futa maudhui uliyotafuta</string>
     <string name="KeyboardPagerFragment_search_giphy">Tafuta GIPHY</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">Mlio wa simu haujulikani</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5338,6 +5144,8 @@
     <string name="NewConversationActivity__video_call">Simu ya video</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">Ondoa</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">Ficha</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">Zuia</string>
     <!-- Dialog title when removing a contact -->
@@ -5346,6 +5154,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">Hutomuona huyu mtu ukiwa unatafuta. Utapata ombi la ujumbe kama watakutumia ujumbe mbeleni.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s ameondolewa</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Hide %1$s?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">This person won\'t appear in your contact list and search. If they message you in the future, you\'ll receive a message request. You can manage people you\'ve hidden in settings.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s has been hidden</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s amezuiliwa</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5398,6 +5212,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">Chagua rangi</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">Rangi ya %1$d kati ya %2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">Shiriki</string>
@@ -5776,8 +5594,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">Toa arifa zote za kutajwa</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">Ongeza</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">Tengeneza wasifu ili kupata arifa na simu kutoka kwa watu na vikundi unavyotaka kuwasiliana navyo.</string>
@@ -5853,12 +5669,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">Itwashwa mpaka %1$s</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">Haiwezekani kufungua picker.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">Ili kuruhusu arifa, Molly inahitaji ruhusa ili kuzionyesha.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">Washa</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">Hili ndilo gumzo rasmi na pekee kutoka Signal</string>
@@ -7143,28 +6953,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">Tutakuuliza tena baada ya wiki.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Thibitisha njia yako ya uthibitishaji wa hatua mbili</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">Mara kwa mara tutakutaka uthibitishe njia yako ya uthibitishaji wa hatua mbili ili kuhakikisha kuwa bado unaijua.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">Thibitisha</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">Sio sasa</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Asante kwa kuthibitisha programu yako ya uthibitishaji.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Asante kwa kuthibitisha ufunguo wako wa siri.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Thibitisha maelezo yako ya Signal Login</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">Mara moja moja tutakutaka uthibitishe maelezo yako ya kuingia katika akaunti ili kuhakikisha kuwa bado unayajua.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">Thibitisha</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">Sio sasa</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Asante kwa kuthibitisha maelezo yako ya Signal Login.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">Washa arifa za skrini nzima?</string>
@@ -7485,34 +7295,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">Jifunze zaidi</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Huwezi kujisajili kwenye Hifadhi Nakala Salama ya Signal kwa sababu simu yako haitumii huduma za Google Play. Wasiliana na mtengeneza simu kwa usaidizi.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">Kiwango cha gumzo</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">Futa historia ya ujumbe</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Jumbe za zamani kuliko muda uliochaguliwa zitafutwa kabisa.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Jumbe zinazozidi urefu uliochaguliwa zitafutwa kabisa.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">Weka ukomo wa vifaa vilivyounganishwa</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">Itakapowashwa, ukomo wa gumzo pia utafuta jumbe kutoka kwenye vifaa vyako vilivyounganishwa.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Hifadhi ya Molly</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Boresha hifadhi ya Molly</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Picha na video ambazo hazijatumika zitahamishwa, lakini zinaweza kupakuliwa kutoka kwenye hifadhi nakala yako wakati wowote.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Uboreshaji wa hifadhi unaweza tu kutumika kwa kiwango cha kulipia cha Hifadhi Nakala ya Signal iliyo Salama. Usajili wako wa nakala ya hifadhi bado unachakata na haujaanza kutumika. Tafadhali jaribu tena baadae.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Picha na video zitaondolewa kwenye hifadhi ya nakala ya kwenye kifaa chako</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Ukiwasha kipengele cha \"Boresha hifadhi ya Molly\" utahamisha picha na video za zamani kutoka kwenye kifaa chako. Unaweza kupakua tena wakati wowote. Pia itatoa picha na video za zamani kutoka kwenye hifadhi ya nakala ya kwenye kifaa chako.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">Washa</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -8159,6 +7941,8 @@
     <string name="MainToolbar__notification_profile_content_description">Arifa ya wasifu</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">Kipengele mbadala</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">Changia</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

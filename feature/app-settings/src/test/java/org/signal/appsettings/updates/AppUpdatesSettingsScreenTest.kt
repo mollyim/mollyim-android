@@ -7,6 +7,7 @@ package org.signal.appsettings.updates
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -32,18 +33,23 @@ class AppUpdatesSettingsScreenTest {
   private val events = mutableListOf<AppUpdatesSettingsEvent>()
 
   @Test
-  fun `auto update row is shown when the device supports it`() {
+  fun `updater controls are shown when the build contains Molly's updater`() {
     setContent(createState(isAutoUpdateSupported = true))
 
     composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_AUTO_UPDATE).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_INCLUDE_BETA).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_CHECK_FOR_UPDATES).assertIsDisplayed()
   }
 
   @Test
-  fun `auto update row is hidden when the device does not support it`() {
+  fun `store builds show the app-store message and version without updater controls`() {
     setContent(createState(isAutoUpdateSupported = false))
 
+    composeTestRule.onNodeWithText("For updates, please check your app store. This version does not include an in-app updater.").assertIsDisplayed()
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_VERSION).assertIsDisplayed()
     composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_AUTO_UPDATE).assertDoesNotExist()
-    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_CHECK_FOR_UPDATES).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_INCLUDE_BETA).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_CHECK_FOR_UPDATES).assertDoesNotExist()
   }
 
   @Test
@@ -65,8 +71,17 @@ class AppUpdatesSettingsScreenTest {
   }
 
   @Test
+  fun `clicking beta updates emits IncludeBetaToggled`() {
+    setContent(createState(includeBetaEnabled = false))
+
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_INCLUDE_BETA).performClick()
+
+    assertThat(events).contains(AppUpdatesSettingsEvent.IncludeBetaToggled(true))
+  }
+
+  @Test
   fun `clicking check for updates emits CheckForUpdatesClicked`() {
-    setContent(createState())
+    setContent(createState(autoUpdateEnabled = true))
 
     composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_CHECK_FOR_UPDATES).performClick()
 
@@ -74,18 +89,25 @@ class AppUpdatesSettingsScreenTest {
   }
 
   @Test
+  fun `manual checks are disabled when automatic checks are off`() {
+    setContent(createState(autoUpdateEnabled = false))
+
+    composeTestRule.onNodeWithTag(AppUpdatesSettingsTestTags.ROW_CHECK_FOR_UPDATES).assertIsNotEnabled()
+  }
+
+  @Test
   fun `check for updates says never when no check has succeeded`() {
     setContent(createState(lastCheckedTime = Duration.ZERO))
 
-    composeTestRule.onNodeWithText("Last checked on: Never").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Last checked: Never").assertIsDisplayed()
   }
 
   @Test
   fun `check for updates shows when the last check succeeded`() {
     setContent(createState(lastCheckedTime = 1_700_000_000_000L.milliseconds))
 
-    composeTestRule.onNodeWithText("Last checked on: Never").assertDoesNotExist()
-    composeTestRule.onNodeWithText("Last checked on: November", substring = true).assertIsDisplayed()
+    composeTestRule.onNodeWithText("Last checked: Never").assertDoesNotExist()
+    composeTestRule.onNodeWithText("Last checked:", substring = true).assertIsDisplayed()
   }
 
   @Test
@@ -107,12 +129,15 @@ class AppUpdatesSettingsScreenTest {
   private fun createState(
     lastCheckedTime: Duration = 1_700_000_000_000L.milliseconds,
     autoUpdateEnabled: Boolean = false,
-    isAutoUpdateSupported: Boolean = true
+    isAutoUpdateSupported: Boolean = true,
+    includeBetaEnabled: Boolean = false
   ): AppUpdatesSettingsState {
     return AppUpdatesSettingsState(
       lastCheckedTime = lastCheckedTime,
       autoUpdateEnabled = autoUpdateEnabled,
-      isAutoUpdateSupported = isAutoUpdateSupported
+      isAutoUpdateSupported = isAutoUpdateSupported,
+      includeBetaEnabled = includeBetaEnabled,
+      versionName = "test-version"
     )
   }
 }

@@ -74,6 +74,12 @@ sealed interface ProxyConfig {
       }
     }
 
+    /**
+     * MOLLY: No loopback filtering. Upstream's guard targeted the legacy proxy API, which reported a PAC network
+     * as a bridge on 127.0.0.1; [ProxySelector] evaluates PAC, so loopback means a real local proxy (Orbot/Tor, or
+     * the localhost:9 dummy while a configured proxy is unusable). Dropping it would fall through to [Direct] and
+     * leak traffic.
+     */
     private fun fromProxy(proxy: Proxy, source: ProxySource): ProxyConfig? {
       val scheme = when (proxy.type()) {
         Proxy.Type.HTTP -> ProxyScheme.HTTP
@@ -86,8 +92,6 @@ sealed interface ProxyConfig {
       }
 
       val socketAddress = proxy.address() as? InetSocketAddress ?: return null
-
-      // MOLLY: Loopback addresses are allowed: a user's proxy often runs locally.
 
       return ProxyAddress(scheme, socketAddress.hostString, socketAddress.port, source)
     }

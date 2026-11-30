@@ -390,6 +390,11 @@
         android:id="@+id/linkDeviceFragment"
         android:name="org.thoughtcrime.securesms.linkdevice.LinkDeviceFragment"
         android:label="link_device_fragment">
+        <!-- MOLLY: the add-device screen is reached from the education sheet, which asks whether to
+             scan a QR code or link without one. -->
+        <action
+            android:id="@+id/action_linkDeviceFragment_to_addLinkDeviceFragment"
+            app:destination="@id/addLinkDeviceFragment" />
         <action
             android:id="@+id/action_linkDeviceFragment_to_linkDeviceIntroBottomSheet"
             app:destination="@id/linkDeviceIntroBottomSheet" />
@@ -400,25 +405,7 @@
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
-        <action
-            android:id="@+id/action_linkDeviceFragment_to_linkDeviceFinishedSheet"
-            app:destination="@id/linkDeviceFinishedSheet" />
-        <action
-            android:id="@+id/action_linkDeviceFragment_to_linkDeviceLearnMoreBottomSheet"
-            app:destination="@id/linkDeviceLearnMoreBottomSheet" />
-        <action
-            android:id="@+id/action_linkDeviceFragment_to_linkDeviceEducationSheet"
-            app:destination="@id/linkDeviceEducationSheet" />
     </fragment>
-    <dialog
-        android:id="@+id/linkDeviceFinishedSheet"
-        android:name="org.thoughtcrime.securesms.linkdevice.LinkDeviceFinishedSheet" />
-    <dialog
-        android:id="@+id/linkDeviceLearnMoreBottomSheet"
-        android:name="org.thoughtcrime.securesms.linkdevice.LinkDeviceLearnMoreBottomSheetFragment" />
-    <dialog
-        android:id="@+id/linkDeviceEducationSheet"
-        android:name="org.thoughtcrime.securesms.linkdevice.LinkDeviceAuthEducationSheet" />
 
     <fragment
         android:id="@+id/editDeviceNameFragment"
@@ -504,13 +491,6 @@
         android:label="chats_settings_fragment"
         tools:layout="@layout/dsl_settings_fragment">
         <action
-            android:id="@+id/action_chatsSettingsFragment_to_editReactionsFragment"
-            app:destination="@id/editReactionsFragment"
-            app:enterAnim="@anim/fragment_open_enter"
-            app:exitAnim="@anim/fragment_open_exit"
-            app:popEnterAnim="@anim/fragment_close_enter"
-            app:popExitAnim="@anim/fragment_close_exit" />
-        <action
             android:id="@+id/action_chatsSettingsFragment_to_chatFoldersFragment"
             app:destination="@id/chatFoldersFragment"
             app:enterAnim="@anim/fragment_open_enter"
@@ -569,12 +549,6 @@
     </fragment>
 
     <fragment
-        android:id="@+id/editReactionsFragment"
-        android:name="org.thoughtcrime.securesms.reactions.edit.EditReactionsFragment"
-        android:label="edit_reactions_fragment"
-        tools:layout="@layout/edit_reactions_fragment" />
-
-    <fragment
         android:id="@+id/chatFoldersFragment"
         android:name="org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFoldersFragment"
         android:label="chat_folders_fragment">
@@ -585,14 +559,7 @@
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
-        <action
-            android:id="@+id/action_chatFoldersFragment_to_chatFoldersEducationSheet"
-            app:destination="@id/chatFoldersEducationSheet" />
     </fragment>
-
-    <dialog
-        android:id="@+id/chatFoldersEducationSheet"
-        android:name="org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFoldersEducationSheet" />
 
     <fragment
         android:id="@+id/createFoldersFragment"
@@ -619,10 +586,6 @@
                 android:name="include_chats"
                 app:argType="boolean" />
         </action>
-
-        <action
-            android:id="@+id/action_createFoldersFragment_to_chatFoldersEducationSheet"
-            app:destination="@id/chatFoldersEducationSheet" />
     </fragment>
 
     <fragment
@@ -707,7 +670,32 @@
     <fragment
         android:id="@+id/storagePreferenceFragment"
         android:name="org.thoughtcrime.securesms.components.settings.app.storage.ManageStorageSettingsFragment"
-        android:label="storage_preference_fragment" />
+        android:label="storage_preference_fragment">
+        <action
+            android:id="@+id/action_storagePreferenceFragment_to_keepMessagesSettingsFragment"
+            app:destination="@id/keepMessagesSettingsFragment"
+            app:enterAnim="@anim/fragment_open_enter"
+            app:exitAnim="@anim/fragment_open_exit"
+            app:popEnterAnim="@anim/fragment_close_enter"
+            app:popExitAnim="@anim/fragment_close_exit" />
+        <action
+            android:id="@+id/action_storagePreferenceFragment_to_chatLengthLimitSettingsFragment"
+            app:destination="@id/chatLengthLimitSettingsFragment"
+            app:enterAnim="@anim/fragment_open_enter"
+            app:exitAnim="@anim/fragment_open_exit"
+            app:popEnterAnim="@anim/fragment_close_enter"
+            app:popExitAnim="@anim/fragment_close_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/keepMessagesSettingsFragment"
+        android:name="org.thoughtcrime.securesms.components.settings.app.storage.KeepMessagesSettingsFragment"
+        android:label="keep_messages_settings_fragment" />
+
+    <fragment
+        android:id="@+id/chatLengthLimitSettingsFragment"
+        android:name="org.thoughtcrime.securesms.components.settings.app.storage.ChatLengthLimitSettingsFragment"
+        android:label="chat_length_limit_settings_fragment" />
 
     <!-- endregion -->
 
@@ -771,7 +759,7 @@
 
     <fragment
         android:id="@+id/inviteFragment"
-        android:name="org.signal.appsettings.invite.InviteFragment"
+        android:name="org.thoughtcrime.securesms.components.settings.app.invite.InviteFragment"
         android:label="invite_fragment" />
 
     <!-- region Direct-To-Page actions -->
@@ -1182,9 +1170,6 @@
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
-        <action
-            android:id="@+id/action_manageDonationsFragment_to_subscribeLearnMoreBottomSheetDialog"
-            app:destination="@id/subscribeLearnMoreBottomSheetDialog" />
         <argument
             android:name="direct_to_checkout_type"
             android:defaultValue="UNKNOWN"
@@ -1224,7 +1209,7 @@
 
     <fragment
         android:id="@+id/mutedNotificationsFragment"
-        android:name="org.thoughtcrime.securesms.components.settings.app.notifications.GlobalMutedNotificationsFragment" />
+        android:name="org.thoughtcrime.securesms.components.settings.app.notifications.muted.GlobalMutedNotificationsFragment" />
 
     <!-- Notification Profiles -->
     <fragment
@@ -1459,11 +1444,6 @@
             app:exitAnim="@anim/fragment_open_exit"
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
-
-        <argument
-            android:name="backup_later_selected"
-            app:argType="boolean"
-            android:defaultValue="false" />
 
         <argument
             android:name="forQuickRestore"

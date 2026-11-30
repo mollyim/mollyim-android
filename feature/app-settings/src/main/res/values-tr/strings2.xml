@@ -16,4 +16,24 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Molly erişimini parmak izi veya yüz tanıma ile kilitleyin</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Bu aygıtta biyometrik özellik yok</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Lütfen önce Android ayarlarında biyometrik özelliklerinizi ayarlayın</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Düzenli aralıklarla yeni sürümleri denetle ve kurmayı iste</string>
+    <string name="preferences__autoupdate_molly">Molly\'i otomatik güncelle</string>
+    <string name="preferences__include_beta_updates">Beta güncellemelerini dahil et</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta sürümleri test amaçlıdır ve hatalar içerebilir</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Güncellemeleri denetle</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Üzgünüz, bu özellik FCM veya UnifiedPush aracılığıyla gönderilen anlık bildirimler gerektirir ve şu anda kullanılamıyor.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Kilitliyken yeni etkinlik</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Uygulama kilitliyken mesajlar veya cevapsız aramalar için bildirimler alın.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Güncellemeler için lütfen uygulama mağazanıza bakın. Bu sürüm uygulama içi güncelleyici içermez.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Son denetleme: %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Lütfen Google Play Services\'ın yüklü ve etkin olduğundan emin olun ya da alternatif bir bildirim servisine geçin.</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Bu cihazda yüklü olan Google Play servisleri güncel değil.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Anlık bildirimler</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Anlık bildirimler için tercih ettiğiniz servisi seçin. Seçilen servis mevcut değilse uygulama, bildirimlerin gönderildiğinden emin olmak için otomatik olarak WebSocket servisine geçecektir.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Anlık bildirim servisi</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">UnifiedPush\'u yapılandır</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UnifiedPush servisini kullanmak için, Signal hesabınızı bağlamak adına bir MollySocket sunucusuna erişmeniz gerekmektedir.\n\nBaşlamak için sunucunuzdan verilen QR kodu tarayın.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket sunucusu</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Hizmetleri güncelleniyor veya geçiçi olarak kullanılamaz durumda. Lütfen tekrar deneyiniz.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Şu durumlarda bildir…</string>
 </resources>

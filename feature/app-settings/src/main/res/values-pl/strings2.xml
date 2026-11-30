@@ -15,4 +15,24 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Blokada dostępu do Molly za pomocą odcisku palca lub rozpoznawania twarzy</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Brak funkcji biometrycznych dostępnych na tym urządzeniu</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Najpierw skonfiguruj dane biometryczne w ustawieniach Androida</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Sprawdzaj regularnie nowe wydania i pytaj o ich instalację</string>
+    <string name="preferences__autoupdate_molly">Automatycznie aktualizuj Molly</string>
+    <string name="preferences__include_beta_updates">Uwzględnij aktualizacje beta</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Wersje beta zostały stworzone do testowania i migą zawierać błędy</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Niestety, ta funkcja wymaga powiadomień push dostarczanych za pośrednictwem FCM lub UnifiedPush, które są obecnie niedostępne.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nowa aktywność podczas blokady</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Sprawdź aktualizacje</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Otrzymuj powiadomienia o wiadomościach i nieodebranych połączeniach, nawet gdy aplikacja jest zablokowana.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Aktualizacje możesz znaleźć w aktualnie zainstalowanym sklepie z aplikacjami. Ta wersja nie zawiera wewnętrznego aktualizatora w aplikacji.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Ostatnio sprawdzano: %s</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Aby korzystać z UnifiedPush, potrzebujesz dostępu do serwera MollySocket, aby połączyć swoje konto Signal.\n\nZacznij od zeskanowania kodu QR dostarczonego przez serwer.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Powiadomienia push</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfiguracja UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Serwer MollySocket</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Wystąpił błąd podczas rejestracji powiadomień push. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Sprawdź, czy Usługi Google Play są zainstalowane i włączone lub przełącz się na alternatywną usługę push.</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Wybierz preferowaną usługę dla powiadomień push. Jeśli jest niedostępna, aplikacja automatycznie użyje WebSocket, aby zapewnić dostarczanie powiadomień.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Usługa dostawy</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Usługi Google Play są aktualizowane lub czasowo niedostępne. Spróbuj ponownie.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Powiadamiaj, gdy…</string>
 </resources>

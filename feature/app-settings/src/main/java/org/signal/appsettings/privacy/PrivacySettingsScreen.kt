@@ -53,6 +53,7 @@ object PrivacySettingsTestTags {
   const val ROW_PHONE_NUMBER = "row-phone-number"
   const val ROW_BLOCKED = "row-blocked"
   const val ROW_BLOCK_UNKNOWN = "row-block-unknown"
+  const val ROW_HIDDEN = "row-hidden"
   const val ROW_READ_RECEIPTS = "row-read-receipts"
   const val ROW_TYPING_INDICATORS = "row-typing-indicators"
   const val ROW_DEFAULT_TIMER = "row-default-timer"
@@ -96,7 +97,7 @@ fun PrivacySettingsScreen(
       )
     },
     modifier = modifier,
-    collapseTopBarInSplitPane = true
+    expandableTitle = true
   ) { paddingValues ->
     AppSettingsLazyColumn(
       scaffoldPadding = paddingValues,
@@ -118,10 +119,35 @@ fun PrivacySettingsScreen(
         }
       }
 
+      if (state.showHiddenContacts) {
+        item {
+          Texts.SectionHeader(text = stringResource(R.string.PrivacySettingsScreen__hidden_and_blocked))
+        }
+
+        item {
+          Rows.TextRow(
+            text = stringResource(R.string.PrivacySettingsScreen__hidden),
+            label = if (state.hiddenCount == 0) {
+              stringResource(R.string.PrivacySettingsScreen__none)
+            } else {
+              pluralStringResource(R.plurals.PrivacySettingsScreen__d_hidden_contacts, state.hiddenCount, state.hiddenCount)
+            },
+            icon = SignalIcons.VisibleSlash.painter,
+            onClick = { onEvent(PrivacySettingsEvent.HiddenContactsClicked) },
+            modifier = Modifier.testTag(PrivacySettingsTestTags.ROW_HIDDEN)
+          )
+        }
+      }
+
       item {
         Rows.TextRow(
           text = stringResource(R.string.PrivacySettingsFragment__blocked),
-          label = pluralStringResource(R.plurals.PrivacySettingsFragment__d_contacts, state.blockedCount, state.blockedCount),
+          label = if (state.showHiddenContacts && state.blockedCount == 0) {
+            stringResource(R.string.PrivacySettingsScreen__none)
+          } else {
+            pluralStringResource(R.plurals.PrivacySettingsFragment__d_contacts, state.blockedCount, state.blockedCount)
+          },
+          icon = if (state.showHiddenContacts) SignalIcons.Block.painter else null,
           onClick = { onEvent(PrivacySettingsEvent.BlockedClicked) },
           modifier = Modifier.testTag(PrivacySettingsTestTags.ROW_BLOCKED)
         )

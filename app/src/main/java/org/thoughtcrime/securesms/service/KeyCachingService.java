@@ -47,7 +47,6 @@ import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.migrations.ApplicationMigrations;
 import org.thoughtcrime.securesms.notifications.NotificationChannels;
 import org.thoughtcrime.securesms.notifications.NotificationIds;
-import org.thoughtcrime.securesms.util.DynamicLanguage;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 
 import java.util.concurrent.TimeUnit;
@@ -69,8 +68,6 @@ public class KeyCachingService extends Service {
   public  static final String LOCALE_CHANGE_EVENT      = BuildConfig.APPLICATION_ID + ".service.action.LOCALE_CHANGE_EVENT";
 
   public static final String EXTRA_KEY_EXPIRED = "extra.key_expired";
-
-  private DynamicLanguage dynamicLanguage = new DynamicLanguage();
 
   private final IBinder binder  = new KeySetBinder();
 
@@ -191,7 +188,8 @@ public class KeyCachingService extends Service {
   }
 
   private void handleLocaleChanged() {
-    dynamicLanguage.updateServiceLocale(this);
+    // MOLLY: AppLocale updates the application-wide resources (services included), so the
+    // foreground notification only needs to be rebuilt to pick up the new locale.
     foregroundService();
   }
 

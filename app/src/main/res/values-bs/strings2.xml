@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="preferences__include_beta_updates">Uvrsti testna ažuriranja</string>
     <string name="preferences_network__port">Priključak</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">U toku je sigurno brisanje</string>
     <string name="ChangePassphraseDialogFragment_weak_passphrase">Slaba lozinka!</string>
@@ -19,8 +18,6 @@
     <string name="arrays__tor_via_orbot">Tor preko Orbota</string>
     <string name="preferences_network__connection">Konekcija</string>
     <string name="preferences__map_satellite">Satelitska</string>
-    <string name="preferences__autoupdate_molly">Automatski ažuriraj Molly</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Povremeno provjeri ima li novih verzija i zatraži da se instaliraju</string>
     <string name="preferences__map_normal">Obična</string>
     <string name="preferences__map_hybrid">Miješana</string>
     <string name="preferences_network__host">Poslužitelj</string>
@@ -28,7 +25,6 @@
     <string name="preferences__passphrase_changed">Lozinka promijenjena</string>
     <string name="preferences__map_terrain">Terenska</string>
     <string name="arrays__on_inactivity_timeout">Ako određeno vrijeme ne otključavate uređaj</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Testne verzije namijenjene su za testiranje i mogu sadržavati greške</string>
     <string name="preferences_network__connecting">Povezujem…</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Sad možete odrediti lozinku za šifriranje baze podataka. Dok se ne otključa, Molly ne može primati obavještenja ili pozive. To pomaže u zaštiti podataka na izgubljenim ili ukradenim uređajima.</string>
     <string name="ChangePassphraseDialogFragment_estimated_time_to_crack_suggestion">%1$s\n\nVrijeme potrebno za pogađanje lozinke: %2$s.\n\nPrijedlog: %3$s</string>
@@ -58,25 +54,19 @@
     <string name="BiometricDialogFragment__biometric_verification">Biometrijska potvrda</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Da biste koristili Molly, potvrdite da ste to Vi</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Automatski provjeriti ažuriranja\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Provjeri ažuriranja</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly može povremeno provjeriti ima li novih verzija i upitati Vas da ih instalira.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Bit ćete obaviješteni kad ažuriranja budu dostupna</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s nije registrovan/a na Signalu</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_link_device">Poveži s postojećim uređajem</string>
     <string name="RegistrationActivity_device_name_description">Ime uređaja</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nova aktivnost dok je aplikacija zaljučana</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Žao nam je, ova funkcija zahtijeva push obavještenja koja se isporučuju putem FCM ili UnifiedPush usluga koje trenutno nisu dostupne.</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Primaj obavještenja o porukama ili propuštenim pozivima kada je aplikacija zaključana.</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly je zaključan</string>
     <string name="app_icon_label_zen">Zen</string>
     <string name="app_icon_label_moon">Mjesec</string>
     <string name="app_icon_label_music">Muzika</string>
     <string name="preferences__follow_system">Prati sistem</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Traži nove verzije u tvojoj trgovini aplikacija. Ova verzija ne uključuje aktualiziranje unutar aplikacije.</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Dozvolite Molly da isporuči trenutna obavještenja, čak i kada je uređaj u stanu mirovanja.</string>
     <string name="DozeReminder_disable_battery_restrictions">Onemogući ograničenja baterije</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Zadnja provjera: %s</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Koristi Molly na drugom uređaju. Tvoje poruke se sinhroniziraju s tvojim povezanim uređajima.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Molly na drugom uređaju</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Razmjena poruka je privatna na svim povezanim uređajima.</string>
@@ -85,14 +75,6 @@
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Za Android uređaje: Za instaliranje aplikacije Molly posjetite %s.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Nije moguće registrovati pomoću Play usluga</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Prebacite se na alternativni push servis u Postavke &gt; Obavijesti ili re[ite problem s Play uslugama.</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Došlo je do greške prilikom registrovanja za push obavještenja. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Provjerite jesu li usluge Google Play instalirane i omogućene ili se prebacite na alternativnu push uslugu.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Push obavještenja</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Odaberite željenu uslugu za push obavještenja. Ako nije dostupna, aplikacija će automatski koristiti WebSocket kako bi osigurala isporuku obavještenja.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Usluga isporuke</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Podesi UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Da bi koristili UnifiedPush, potreban vam je pristup MollySocket serveru kako bi povezali vaš Signal nalog.\n\nPočnite skeniranjem QR koda koji je dat od strane vašeg servera.</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket server</string>
     <string name="UnifiedPushSettingsFragment__none_available">Nema dostupnih</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Distributor aplikacija</string>
     <string name="UnifiedPushSettingsFragment__status">Status</string>
@@ -126,9 +108,6 @@
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Došlo je do greške na mreži. Molimo vas, pokušajte ponovno.</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server">MollySocket server</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server_air_gapped">Izolovan</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Instalirana verzija Google Play usluga na ovom uređaju je zastarjela.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services se ažuriraju ili su privremeno nedostupni. Pokušajte ponovo.</string>
     <string name="please_wait">Molimo pričekajte…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Obavijesti kad…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Kopirajte ili dijelite poveznicu korisničkog imena</string>
 </resources>
