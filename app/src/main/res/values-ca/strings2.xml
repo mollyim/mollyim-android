@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="preferences__passphrase_changed">La contrasenya s’ha modificat</string>
-    <string name="preferences__include_beta_updates">Incloure actualitzacions beta</string>
     <string name="preferences__map_normal">Normal</string>
     <string name="preferences_network__connection">Connexió</string>
     <string name="WipeMemoryService_clearing_unencrypted_data_from_ram">S\'estan netejant les dades no xifrades de la RAM</string>
@@ -13,7 +12,6 @@
     <string name="ConversationSettingsFragment__add_to_your_phones_contacts">Afegeix als contactes del dispositiu</string>
     <string name="NetworkPreferenceFragment_molly_wont_connect_without_orbot_which_is_not_installed_on_this_device">Molly no es connectarà sense Orbot, que no està instal·lat en aquest dispositiu.</string>
     <string name="DeviceAddFragment__link_without_scanning">Enllaçar sense escanejar</string>
-    <string name="preferences__autoupdate_molly">Actualitza Molly automàticament</string>
     <string name="preferences__map_hybrid">Híbrid</string>
     <string name="preferences__map_satellite">Satèl·lit</string>
     <string name="preferences__map_terrain">Terreny</string>
@@ -41,13 +39,10 @@
     <string name="BackupsPreferenceFragment__change_schedule">Canvia la programació</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Eliminar i desactivar el registre de depuració?</string>
     <string name="arrays__tor_via_orbot">TOR a través de Orbot</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Les versions beta són versions de prova i poden contenir errors</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Comprovar periòdicament si hi ha noves versions i demanar que s\'instal·lin</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">Formatació segura en curs</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Ara podeu definir una contrasenya per a encriptar la base de dades. Fins que no es desbloquegi, Molly no pot rebre notificacions ni trucades. Això ajuda a protegir les dades dels dispositius perduts o robats.</string>
     <string name="ApplicationPreferencesActivity_network_summary">Servidor intermediari %1$s</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Si el teu dispositiu no pot escanejar el codi QR, pots introduir manualment l\'enllaç codificat en el codi QR.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Per obtenir actualitzacions, consulta la teva botiga d\'aplicacions. Aquesta versió no inclou un actualitzador dins de l\'aplicació.</string>
     <string name="DonateMegaphone_molly_is_free_software">Molly és programari lliure</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Requerir contrasenya per a desbloquejar Molly?</string>
     <string name="RegistrationActivity_link_device">Enllaçar amb un dispositiu existent</string>
@@ -58,18 +53,13 @@
         <item quantity="many">%d dispositius enllaçats</item>
         <item quantity="other">%d dispositius enllaçats</item>
     </plurals>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Comprova si hi ha actualitzacions</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Se\'t notificarà quan hi hagi actualitzacions disponibles</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nova activitat durant el bloqueig</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Rebre notificacions de missatges o trucades perdudes quan l\'aplicació està bloquejada.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Aquesta funció requereix notificacions lliurades a través de FCM o UnifiedPush, que actualment no estan disponibles.</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="BiometricDialogFragment__biometric_verification">Verificació biomètrica</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Si us plau, confirma que realment ets tu qui utilitzes Molly</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Vols comprovar si hi ha actualitzacions automàticament?</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly pot comprovar periòdicament si hi ha noves versions i demanar-te que les instal·lis.</string>
     <string name="RegistrationActivity_device_name_description">Nom del dispositiu</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Última comprovació: %s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly està blocat</string>
     <string name="app_icon_label_moon">Lluna</string>
     <string name="app_icon_label_music">Música</string>
@@ -77,8 +67,6 @@
     <string name="DozeReminder_disable_battery_restrictions">Deshabilita les restriccions de la bateria</string>
     <string name="preferences__follow_system">Mimetitza el sistema</string>
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">S\'ha produït un error de xarxa. Si us plau, torneu-ho a provar.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">El Google Play Services s\'està actualitzant o no està disponible. Torneu a provar-ho.</string>
     <string name="please_wait">Espereu, si us plau…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Notifica quan…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Copiar o compartir un enllaç d\'àlies</string>
 </resources>

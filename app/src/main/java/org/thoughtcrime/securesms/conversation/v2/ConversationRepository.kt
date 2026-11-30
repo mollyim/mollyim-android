@@ -24,15 +24,18 @@ import io.reactivex.rxjava3.core.Maybe
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.core.SingleEmitter
 import io.reactivex.rxjava3.schedulers.Schedulers
+import kotlinx.coroutines.withContext
 import org.signal.core.models.database.StickerRecord
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.DrawableUtil
 import org.signal.core.util.StreamUtil
 import org.signal.core.util.Util
 import org.signal.core.util.concurrent.MaybeCompat
+import org.signal.core.util.concurrent.SignalDispatchers
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.dp
 import org.signal.core.util.groups.GroupNotAMemberException
+import org.signal.core.util.logTime
 import org.signal.core.util.logging.Log
 import org.signal.paging.PagedData
 import org.signal.paging.PagingConfig
@@ -98,18 +101,20 @@ import org.thoughtcrime.securesms.transport.UndeliverableMessageException
 import org.thoughtcrime.securesms.util.AdaptiveBitmapMetrics
 import org.thoughtcrime.securesms.util.GroupUtil
 import org.thoughtcrime.securesms.util.MediaUtil
+import org.thoughtcrime.securesms.util.MessageConstraintsUtil
 import org.thoughtcrime.securesms.util.MessageUtil
 import org.thoughtcrime.securesms.util.SignalLocalMetrics
-import org.thoughtcrime.securesms.util.hasLinkPreview
 import org.thoughtcrime.securesms.util.hasSharedContact
 import org.thoughtcrime.securesms.util.hasTextSlide
 import org.thoughtcrime.securesms.util.isViewOnceMessage
 import org.thoughtcrime.securesms.util.requireTextSlide
+import org.thoughtcrime.securesms.util.shouldDisplayLinkPreview
 import org.whispersystems.signalservice.api.crypto.ContentHint
 import org.whispersystems.signalservice.api.messages.SendMessageResult
 import org.whispersystems.signalservice.api.messages.SignalServiceDataMessage
 import org.whispersystems.signalservice.api.messages.SignalServiceDataMessage.Companion.newBuilder
 import java.io.IOException
+import java.time.ZoneId
 import kotlin.jvm.optionals.getOrNull
 import kotlin.math.max
 import kotlin.time.Duration
@@ -450,6 +455,40 @@ class ConversationRepository(
     return Completable.fromAction {
       SignalDatabase.messages.setStarred(messageIds, starred)
     }.subscribeOn(Schedulers.io())
+  }
+
+  /**
+   * Restores a minimal placeholder for each already-deleted outgoing message and sends a remote delete for it.
+   */
+  suspend fun deleteLocallyDeletedMessagesForEveryone(messages: List<LocallyDeletedMessage>) {
+    withContext(SignalDispatchers.Default) {
+      val currentTime = System.currentTimeMillis()
+
+      for (message in messages) {
+        if (!MessageConstraintsUtil.isValidRemoteDeleteSend(message.dateSent, currentTime)) {
+          Log.w(TAG, "Message ${message.messageId} is no longer eligible for a remote delete. Skipping.")
+          continue
+        }
+
+        val restored = SignalDatabase.messages.restoreDeletedOutgoingMessage(
+          messageId = message.messageId,
+          threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(message.threadRecipientId)),
+          toRecipientId = message.threadRecipientId,
+          dateSent = message.dateSent,
+          dateReceived = message.dateReceived,
+          type = message.type,
+          expiresIn = message.expiresIn,
+          expireStarted = message.expireStarted,
+          expireTimerVersion = message.expireTimerVersion
+        )
+
+        if (restored) {
+          MessageSender.sendRemoteDelete(message.messageId)
+        } else {
+          Log.w(TAG, "Failed to restore message ${message.messageId} for a remote delete.")
+        }
+      }
+    }
   }
 
   private fun applyUniversalExpireTimerIfNecessary(context: Context, recipient: Recipient, outgoingMessage: OutgoingMessage, threadId: Long): OutgoingMessage {
@@ -802,7 +841,7 @@ class ConversationRepository(
       val contact: Contact = (messageRecord as MmsMessageRecord).sharedContacts.first()
 
       SlideDeck() to contact.quoteText(context)
-    } else if (messageRecord.isMms && messageRecord.hasLinkPreview()) {
+    } else if (messageRecord.isMms && messageRecord.shouldDisplayLinkPreview()) {
       val linkPreview = (messageRecord as MmsMessageRecord).linkPreviews.first()
       val slideDeck = SlideDeck()
 
@@ -854,9 +893,13 @@ class ConversationRepository(
     AppDependencies.expiringMessageManager.scheduleDeletion(expirationInfos)
   }
 
-  fun getEarliestMessageSentDate(threadId: Long): Single<Long> {
+  fun getDaysWithMessages(threadId: Long): Single<Set<Long>> {
     return Single
-      .fromCallable { SignalDatabase.messages.getEarliestMessageSentDate(threadId) }
+      .fromCallable {
+        logTime(TAG, "days-with-messages", decimalPlaces = 1) {
+          SignalDatabase.messages.getDaysWithMessages(threadId, ZoneId.systemDefault())
+        }
+      }
       .subscribeOn(Schedulers.io())
   }
 

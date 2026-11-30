@@ -10,6 +10,9 @@ import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore;
 
 public class SecurePreferenceManager {
 
+  // MOLLY: lib/storage keeps this key private; the encryption filter and V1 backup share its stable raw name.
+  public static final String LANGUAGE_KEY = "pref_language";
+
   private static SharedPreferences securePreferences;
 
   public static SharedPreferences getSecurePreferences(Context context) {
@@ -25,7 +28,7 @@ public class SecurePreferenceManager {
     prefs.setEncryptionFilter((key) -> switch (key) {
       case PlainTextKeyValueStore.THEME,
            PlainTextKeyValueStore.DYNAMIC_COLORS_ENABLED,
-           PlainTextKeyValueStore.LANGUAGE,
+           LANGUAGE_KEY,
            PlainTextKeyValueStore.PASSPHRASE_LOCK_ENABLED,
            PlainTextKeyValueStore.PASSPHRASE_LOCK_NOTIFICATIONS_ENABLED,
            PlainTextKeyValueStore.BIOMETRIC_SCREEN_LOCK_ENABLED,

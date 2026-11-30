@@ -24,18 +24,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import org.signal.appsettings.R
 import org.signal.appsettings.chats.ChatsSettingsScreen
 import org.signal.appsettings.chats.chatsSettingsPreviewState
 import org.signal.appsettings.home.AppSettingsScreen
 import org.signal.appsettings.home.PreviewAvatar
 import org.signal.appsettings.home.appSettingsPreviewState
 import org.signal.core.ui.compose.BreakpointPreviews
+import org.signal.core.ui.compose.DialogResult
+import org.signal.core.ui.compose.Dialogs
 import org.signal.core.ui.compose.LocalSplitPaneSettingsEnabled
 import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.core.ui.compose.navigationBarsCompat
@@ -43,11 +48,14 @@ import org.signal.core.ui.compose.split.ListDetailEvents
 import org.signal.core.ui.compose.split.ListDetailNavDisplay
 import org.signal.core.ui.compose.split.PaneAnchor
 import org.signal.core.ui.compose.split.detailEntry
+import org.signal.core.ui.compose.split.hasDetail
 import org.signal.core.ui.compose.split.listEntry
 import org.signal.core.ui.compose.split.rememberCurrentDecoratedNavEntries
 import org.signal.core.ui.compose.split.rememberListDetailPaneLayout
+import org.signal.core.ui.compose.split.rememberListDetailPaneMetrics
 import org.signal.core.ui.compose.systemBarsCompat
 import org.signal.core.ui.compose.theme.SignalTheme
+import org.signal.core.ui.navigation.LocalResultEventBus
 import org.signal.core.ui.rememberIsSplitPane
 
 /**
@@ -61,7 +69,12 @@ import org.signal.core.ui.rememberIsSplitPane
  * @param home the home screen's content, given the section to mark as selected. Always null outside of split-pane,
  *   where the list is never shown beside the section it opened.
  * @param emptyDetailContent shown in the detail pane of a split-pane window while no [AppSettingsRoute] is open.
+ * @param defaultDetailRoute opened whenever the window becomes split-pane with no [AppSettingsRoute] open, including
+ *   when a foldable is unfolded.
  * @param detailEntries registers the content for each [AppSettingsRoute], with `detailEntry`.
+ * @param tryLaunchActivity called for each route navigated to before it is opened. Returns true when the host has
+ *   opened it as an activity of its own instead, which keeps it off the back stack, for screens that are still
+ *   self-contained activities.
  */
 @Composable
 fun AppSettingsNavigation(
@@ -70,24 +83,55 @@ fun AppSettingsNavigation(
   modifier: Modifier = Modifier,
   home: @Composable (selectedRoute: AppSettingsRoute?) -> Unit,
   emptyDetailContent: @Composable () -> Unit = {},
+  defaultDetailRoute: AppSettingsRoute? = null,
+  tryLaunchActivity: (AppSettingsRoute) -> Boolean = { false },
   detailEntries: EntryProviderScope<NavKey>.() -> Unit
 ) {
   val currentOnClose by rememberUpdatedState(onClose)
+  val currentTryLaunchActivity by rememberUpdatedState(tryLaunchActivity)
   val navigator = router.navigator
+  val isSplitPane = LocalResources.current.rememberIsSplitPane()
+  val currentIsSplitPane by rememberUpdatedState(isSplitPane)
 
   val navigate: (AppSettingsNavigationEvent) -> Unit = remember(router) {
     { event ->
-      if (!router.navigate(event)) {
+      val launched = event is AppSettingsNavigationEvent.NavigateToScreen && currentTryLaunchActivity(event.route)
+      if (!launched && !router.navigate(event, currentIsSplitPane)) {
         currentOnClose()
       }
     }
   }
 
   LaunchedEffect(router) {
-    router.events.collect(navigate)
+    router.events.collect { event ->
+      if (router.losesEdits(event)) {
+        if (router.discardEditsDialog.show(Unit) != DialogResult.POSITIVE) {
+          return@collect
+        }
+        router.discardEdits()
+      }
+
+      navigate(event)
+    }
   }
 
-  val isSplitPane = LocalResources.current.rememberIsSplitPane()
+  router.discardEditsDialog.Content { _, onDismissRequest, onConfirm, _, onDeny ->
+    Dialogs.SimpleAlertDialog(
+      title = stringResource(R.string.AppSettingsNavigation__discard_changes),
+      body = stringResource(R.string.AppSettingsNavigation__you_will_lose_changes),
+      confirm = stringResource(R.string.AppSettingsNavigation__discard),
+      dismiss = stringResource(android.R.string.cancel),
+      onConfirm = onConfirm,
+      onDeny = onDeny,
+      onDismissRequest = onDismissRequest
+    )
+  }
+
+  LaunchedEffect(isSplitPane, defaultDetailRoute) {
+    if (isSplitPane && defaultDetailRoute != null && !navigator[AppSettingsHomeRoute].hasDetail) {
+      navigator.processEvent(ListDetailEvents.Push(defaultDetailRoute))
+    }
+  }
 
   val entryProvider = remember(router, isSplitPane, home, detailEntries) {
     entryProvider {
@@ -115,22 +159,28 @@ fun AppSettingsNavigation(
   BoxWithConstraints(
     modifier = modifier
       .fillMaxSize()
-      .background(if (isSplitPane) SignalTheme.colors.colorSurface4 else MaterialTheme.colorScheme.background)
+      .background(if (isSplitPane) SignalTheme.colors.colorSurface1 else MaterialTheme.colorScheme.background)
       .then(insetsModifier)
   ) {
     // Settings screens are shared with the fragment host, which keeps their current look until it goes away.
-    CompositionLocalProvider(LocalSplitPaneSettingsEnabled provides true) {
+    CompositionLocalProvider(
+      LocalSplitPaneSettingsEnabled provides true,
+      LocalResultEventBus provides router.resultBus
+    ) {
       ListDetailNavDisplay(
         entries = entries,
         isSplitPane = isSplitPane,
         paneAnchor = PaneAnchor.SPLIT,
-        onBack = { navigate(AppSettingsNavigationEvent.NavigateBack) },
+        onBack = { navigate(AppSettingsNavigationEvent.NavigateBack()) },
         onExitDetail = { navigator.processEvent(ListDetailEvents.ExitDetail) },
         layout = rememberListDetailPaneLayout(
           paneAnchor = PaneAnchor.SPLIT,
           maxWidth = maxWidth,
           onAnchorSelected = {},
-          isResizable = false
+          isResizable = false,
+          metrics = rememberListDetailPaneMetrics(
+            partitionWidthProvider = { 0.dp }
+          )
         ),
         emptyDetailContent = emptyDetailContent
       )

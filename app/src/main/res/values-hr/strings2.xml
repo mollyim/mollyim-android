@@ -31,8 +31,6 @@
     <string name="NetworkPreferenceFragment_missing_orbot_app">Nedostaje program Orbot</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot je pokrenut</string>
     <string name="arrays__tor_via_orbot">Tor preko Orbota</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Periodično traži nova izdanja i zatraži njihovo istaliranje</string>
-    <string name="preferences__autoupdate_molly">Automatski aktualiziraj Molly</string>
     <string name="preferences_network__online">Povezano</string>
     <string name="preferences_network__connecting">Povezivanje u tijeku …</string>
     <string name="preferences_network__check_connection">Provjeri vezu</string>
@@ -47,8 +45,6 @@
     <string name="MessageRetrievalService_ready_to_receive_messages">Spremno za primanje poruka</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Ako tvoj uređaj ne može snimiti QR kod, ručno upiši u QR kodu kodiranu poveznicu.</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Izbrisati i deaktivirati dnevnik otklanjanja grešaka\?</string>
-    <string name="preferences__include_beta_updates">Uključi beta verzije</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta verzije su namijenjene za testiranje i mogu sadržavati greške</string>
     <string name="DeviceAddFragment__link_without_scanning">Poveži bez snimanja</string>
     <string name="BiometricDialogFragment__biometric_verification">Biometrijska potvrda</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Potvrdi da stvarno ti koristiš Molly</string>
@@ -60,17 +56,11 @@
     </plurals>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Automatski tražiti nove verzije\?</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly može periodično tražiti nova izdanja i zatražiti da ih instaliraš.</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Traži nove verzije</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Dobit ćeš obavijest kad postoje nove verzije</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s nije registriran sa Signalom</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_device_name_description">Ime uređaja</string>
     <string name="RegistrationActivity_link_device">Poveži s postojećim uređajem</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nova aktivnost tijekom zaključane aplikacije</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Žao nam je, ova funkcija zahtijeva automatska primanja obavijesti putem usluga FCM ili UnifiedPush koje trenutačno nisu dostupne.</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Primaj obavijesti o porukama ili propuštenim pozivima kada je aplikacija zaključana.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Traži nove verzije u tvojoj trgovini aplikacija. Ova verzija ne uključuje aktualiziranje unutar aplikacije.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Zadnja provjera: %s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly je zaključan</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Koristi Molly na jednom drugom uređaju. Tvoje će se poruke sinkronizirati s tvojim povezanim uređajima.</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Razmjena poruka je privatna na svim povezanim uređajima.</string>
@@ -78,8 +68,6 @@
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Nakon povezivanja se nove poruke sinkroniziraju na svim uređajima, ali se povijest prijašnjih poruka neće prenijeti.</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Molly podržava povezivanje s drugim Android uređajima koji pokreću Molly, kao i računala i iPad koji pokreću Signal.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Za Android uređaje: Za instaliranje aplikacije Molly posjeti %s.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services se trenutno ažurira ili je nedostupno. Pokušajte ponovno kasnije.</string>
     <string name="please_wait">Molimo pričekajte…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Obavijesti me kada…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Kopiranje ili dijeljenje poveznice s korisničkim imenom</string>
 </resources>

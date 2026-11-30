@@ -49,7 +49,6 @@ import org.thoughtcrime.securesms.stickers.StickerLocator
 import org.thoughtcrime.securesms.stickers.StickerManifest
 import org.thoughtcrime.securesms.stickers.StickerPreviewDataFactory
 import org.thoughtcrime.securesms.util.MediaUtil
-import org.thoughtcrime.securesms.util.RemoteConfig
 import org.signal.core.ui.R as CoreUiR
 
 /**
@@ -115,7 +114,7 @@ class StickerPreviewBottomSheet : ComposeBottomSheetDialogFragment() {
           openPack(sticker)
           dismissAllowingStateLoss()
         },
-        isFavorite = state.isFavorite.takeIf { RemoteConfig.internalUser },
+        isFavorite = state.isFavorite,
         onFavoriteClick = { viewModel.onEvent(StickerPreviewEvent.FavoriteClicked) }
       )
     }
@@ -189,7 +188,7 @@ fun StickerPreviewSheetContent(
       sticker = sticker,
       modifier = Modifier
         .padding(vertical = 24.dp)
-        .size(144.dp)
+        .size(240.dp)
     )
 
     val packDetails = if (stickerManifest != null) {

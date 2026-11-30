@@ -70,6 +70,14 @@
     <string name="RegistrationActivity_link_device">ડિવાઇસ લિંક કરો</string>
     <!-- Clickable text that opens a corresponding URL -->
     <string name="RegistrationActivity_learn_more">વધુ જાણો</string>
+    <!-- Dialog message shown when the server rejects the user\'s captcha response during registration -->
+    <string name="PhoneNumberEntryScreen__captcha_not_accepted">તમારો ચકાસણી પ્રતિસાદ સ્વીકારવામાં આવ્યો ન હતો. કૃપા કરીને ફરી પ્રયાસ કરો અથવા જો સમસ્યા ચાલુ રહે તો સપોર્ટનો સંપર્ક કરો.</string>
+    <!-- Dialog button that lets the user contact support after their captcha response was rejected -->
+    <string name="PhoneNumberEntryScreen__contact_support">સપોર્ટનો સંપર્ક કરો</string>
+    <!-- Subject line of the support email composed when the user\'s captcha response was rejected during registration -->
+    <string name="PhoneNumberEntryScreen__contact_support_email_subject">Signal રજિસ્ટ્રેશન - Android માટે કેપ્ચા સ્વીકારવામાં આવતા નથી</string>
+    <!-- Text placed in the body of the support email composed when the user\'s captcha response was rejected. Used to route the request, so it is not translated. -->
+  <!-- Removed by excludeNonTranslatables <string name="PhoneNumberEntryScreen__contact_support_email_filter" translatable="false">Signal Registration - Captcha Not Accepted for Android</string> -->
 
     <!-- CountryCodePickerScreen -->
     <!-- Title of the country code selection screen -->
@@ -736,7 +744,7 @@
     <!-- Error shown when what the user typed back doesn\'t match the Signal Login they were given. -->
     <string name="SignalLoginCredentialEntryScreen__that_doesnt_match_the_signal_login_you_were_shown">તે તમને બતાવવામાં આવેલ Signal Login સાથે મેચ થતું નથી</string>
     <!-- Subtitle on the Signal Login entry screen when the user opened it from a reminder to check they still know their login -->
-    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">Enter your Signal Login to verify you still know it.</string>
+    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">તમારું Signal Login દાખલ કરો જેથી વેરિફાય કરી શકાય કે તમે હજી તેને જાણો છો.</string>
 
     <!-- Add username screen -->
     <!-- Title of the screen offering the user an optional username. -->
@@ -826,7 +834,7 @@
     <!-- Title of the screen asking the user to verify their account with their passkey -->
     <string name="PasskeyVerificationScreen__two_factor_authentication">બે-પગલાંની ખાતરી</string>
     <!-- Subtitle telling the user to verify their account with their passkey -->
-    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">To continue, verify your account with your passkey.</string>
+    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">ચાલુ રાખવા માટે, તમારી પાસકી સાથે તમારું એકાઉન્ટ વેરિફાય કરો.</string>
     <!-- Button text to start verifying with a passkey -->
     <string name="PasskeyVerificationScreen__continue">ચાલુ રાખો</string>
     <!-- Button text to cancel two-factor authentication -->

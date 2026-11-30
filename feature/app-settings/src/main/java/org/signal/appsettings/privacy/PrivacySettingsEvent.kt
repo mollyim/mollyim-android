@@ -24,8 +24,12 @@ sealed interface PrivacySettingsEvent {
   /** The user tapped the blocked row. */
   data object BlockedClicked : PrivacySettingsEvent
 
+  // MOLLY: Block-unknown-contacts coexists with upstream's hidden contacts.
   /** The user flipped the block-unknown-contacts switch. */
   data class BlockUnknownToggled(val enabled: Boolean) : PrivacySettingsEvent
+
+  /** The user tapped the hidden contacts row. */
+  data object HiddenContactsClicked : PrivacySettingsEvent
 
   /** The user flipped the read receipts switch. */
   data class ReadReceiptsToggled(val enabled: Boolean) : PrivacySettingsEvent

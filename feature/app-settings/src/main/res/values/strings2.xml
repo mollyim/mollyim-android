@@ -16,4 +16,29 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lock Molly access with fingerprint or face recognition</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">No biometric features available on this device</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Please set up your biometrics in Android settings first</string>
+    <string name="preferences__autoupdate_molly">Auto-update Molly</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Periodically check for new releases and ask to install them</string>
+    <string name="preferences__include_beta_updates">Include beta updates</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta versions are intended for testing purposes and may contain bugs</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">For updates, please check your app store. This version does not include an in-app updater.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Check for updates</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">New activity while locked</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Receive notifications for messages or missed calls when the app is locked.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Sorry, this feature requires push notifications delivered via FCM or UnifiedPush, which are currently unavailable.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Last checked: %s</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">An error occurred while registering for push notifications. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Please check if Google Play Services is installed and enabled, or switch to an alternative push service.</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">"The installed version of Google Play services on this device is outdated."</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Push notifications</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Select your preferred service for push notifications. If unavailable, the app will automatically use WebSocket to ensure notifications are delivered.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Delivery service</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configure UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">To use UnifiedPush, you need access to a MollySocket server to link your Signal account.\n\nStart by scanning the QR code provided by your server.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket server</string>
+    <string name="NotificationDeliveryMethod__unifiedpush" translatable="false">UnifiedPush</string>
+    <string name="NotificationDeliveryMethod__fcm" translatable="false">FCM (Google Play Services)</string>
+    <string name="NotificationDeliveryMethod__websocket" translatable="false">WebSocket</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services is updating or temporarily unavailable. Please try again.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Notify when…</string>
+    <string name="NotificationsSettingsFragment__scan_qr_code">Scan QR code</string>
 </resources>

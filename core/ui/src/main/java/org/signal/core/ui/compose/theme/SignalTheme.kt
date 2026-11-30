@@ -149,7 +149,9 @@ private val lightExtendedColors = ExtendedColors(
   neutralFill = Color(0x1A000000),
   colorOnCustom = Color(0xFFFFFFFF),
   colorOnCustomVariant = Color(0xB3FFFFFF),
-  // MOLLY: Molly palette values (theme attributes stay the single theming source)
+  // MOLLY: Molly palette values (theme attributes stay the single theming source). The new
+  // secondary-container tint keeps upstream's neutral tone pending dedicated Molly palette work.
+  colorSecondaryContainer1 = Color(0xFFF5F8FD),
   colorSurface1 = Color(0xFFF3F0FF),
   colorSurface2 = Color(0xFFEEEAFF),
   colorSurface3 = Color(0xFFEAE5FF),
@@ -181,7 +183,9 @@ private val darkExtendedColors = ExtendedColors(
   neutralFill = Color(0x33FFFFFF),
   colorOnCustom = Color(0xFFFFFFFF),
   colorOnCustomVariant = Color(0x18FFFFFF),
-  // MOLLY: Molly palette values (theme attributes stay the single theming source)
+  // MOLLY: Molly palette values (theme attributes stay the single theming source). The new
+  // secondary-container tint keeps upstream's neutral tone pending dedicated Molly palette work.
+  colorSecondaryContainer1 = Color(0xFF585C6D),
   colorSurface1 = Color(0xFF181137),
   colorSurface2 = Color(0xFF1E1645),
   colorSurface3 = Color(0xFF231A4E),

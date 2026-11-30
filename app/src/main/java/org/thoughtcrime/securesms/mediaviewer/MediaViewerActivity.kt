@@ -42,9 +42,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.signal.core.ui.compose.CollectActions
+import org.signal.core.ui.compose.DragToDismissState
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.logging.Log
-import org.signal.mediaviewer.DragToDismissState
 import org.signal.mediaviewer.MediaViewerAction
 import org.signal.mediaviewer.MediaViewerEvent
 import org.signal.mediaviewer.MediaViewerScreen
@@ -58,7 +58,6 @@ import org.thoughtcrime.securesms.components.voice.VoiceNoteMediaControllerOwner
 import org.thoughtcrime.securesms.conversation.mutiselect.forward.MultiselectForwardFragment
 import org.thoughtcrime.securesms.conversation.mutiselect.forward.MultiselectForwardFragmentArgs
 import org.thoughtcrime.securesms.mediapreview.MediaIntentFactory
-import org.thoughtcrime.securesms.mediapreview.MediaPreviewActivity
 import org.thoughtcrime.securesms.mediapreview.MediaPreviewCache
 import org.thoughtcrime.securesms.mediapreview.RecycledBitmapGuardDrawable
 import org.thoughtcrime.securesms.mediasend.MediaSendLauncher
@@ -66,14 +65,12 @@ import org.thoughtcrime.securesms.mms.PartAuthority
 import org.thoughtcrime.securesms.sharing.v2.ShareActivity
 import org.thoughtcrime.securesms.util.DynamicMediaPreviewTheme
 import org.thoughtcrime.securesms.util.DynamicTheme
-import org.thoughtcrime.securesms.util.RemoteConfig
 import org.thoughtcrime.securesms.util.SaveAttachmentUtil
 import org.thoughtcrime.securesms.util.WindowUtil
 import kotlin.math.roundToInt
 
 /**
- * Compose re-implementation of [MediaPreviewActivity], gated by [RemoteConfig.useNewMediaViewer]. Hosts
- * [MediaViewerScreen] and owns everything window-level: the shared element transition, the HDR
+ * Hosts [MediaViewerScreen] and owns everything window-level: the shared element transition, the HDR
  * window color mode, and system bar visibility.
  */
 class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControllerOwner {
@@ -182,7 +179,7 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
 
   private fun buildContainerTransform(startShape: ShapeAppearanceModel, endShape: ShapeAppearanceModel, isEnter: Boolean): MaterialContainerTransform {
     return MaterialContainerTransform().apply {
-      addTarget(MediaPreviewActivity.SHARED_ELEMENT_TRANSITION_NAME)
+      addTarget(SHARED_ELEMENT_TRANSITION_NAME)
       drawingViewId = R.id.transition_container
       startShapeAppearanceModel = startShape
       endShapeAppearanceModel = endShape
@@ -310,7 +307,7 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
         }
         transitionImageView.translationX = dismissState.offsetX
         transitionImageView.translationY = dismissState.offsetY
-        onBackPressedDispatcher.onBackPressed()
+        finishAfterTransition()
       }
       MediaViewerAction.FinishAfterDragDismiss -> {
         finish()
@@ -410,6 +407,8 @@ class MediaViewerActivity : PassphraseRequiredActivity(), VoiceNoteMediaControll
 
   companion object {
     private val TAG = Log.tag(MediaViewerActivity::class)
+
+    const val SHARED_ELEMENT_TRANSITION_NAME = "thumb"
 
     private const val TRANSITION_DURATION_MS = 250L
     private const val TRANSITION_IMAGE_FADE_DURATION_MS = 200L

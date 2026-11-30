@@ -42,6 +42,8 @@ import org.signal.core.ui.compose.Fragments
 import org.signal.core.ui.R as CoreUiR
 import org.signal.core.util.DimensionUnit
 import org.signal.core.util.orNull
+import org.signal.remoteconfig.RemoteConfig
+import org.signal.remoteconfig.SelectionLimits
 import org.thoughtcrime.securesms.ContactSelectionListFragment
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.menu.ActionItem
@@ -52,7 +54,6 @@ import org.thoughtcrime.securesms.contacts.paged.ChatType
 import org.thoughtcrime.securesms.contacts.paged.ContactSearchKey
 import org.thoughtcrime.securesms.contacts.selection.ContactSelectionArguments
 import org.thoughtcrime.securesms.conversation.RecipientSearchBar
-import org.thoughtcrime.securesms.groups.SelectionLimits
 import org.thoughtcrime.securesms.recipients.PhoneNumber
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.ui.RecipientPicker.DisplayMode.Companion.flag
@@ -350,8 +351,9 @@ private suspend fun showItemContextMenu(
 
     if (!recipient.isSelf && !recipient.isGroup) {
       val removeItem = ActionItem(
-        iconRes = R.drawable.ic_minus_circle_20,
-        title = context.getString(R.string.NewConversationActivity__remove),
+        iconRes = if (RemoteConfig.contactDelete) CoreUiR.drawable.symbol_visible_slash_24 else R.drawable.ic_minus_circle_20,
+        title = context.getString(if (RemoteConfig.contactDelete) R.string.NewConversationActivity__hide else R.string.NewConversationActivity__remove),
+        // MOLLY: theme attributes replace core-ui color resources.
         tintRes = com.google.android.material.R.attr.colorOnSurface,
         action = { callbacks.onRemove(recipient) }
       )

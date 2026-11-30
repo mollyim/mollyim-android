@@ -17,11 +17,7 @@ import io.mockk.unmockkObject
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.toList
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -32,9 +28,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.signal.appsettings.dataandstorage.AutoDownloadMediaType
 import org.signal.appsettings.dataandstorage.AutoDownloadNetwork
-import org.signal.appsettings.dataandstorage.DataAndStorageSettingsAction
 import org.signal.appsettings.dataandstorage.DataAndStorageSettingsEvent
 import org.signal.appsettings.dataandstorage.DataAndStorageSettingsState
+import org.signal.appsettings.routes.AppSettingsNavigationEvent
+import org.signal.appsettings.routes.AppSettingsRoute
 import org.signal.core.models.calls.CallDataMode
 import org.signal.core.models.media.SentMediaQuality
 import org.thoughtcrime.securesms.testing.CoroutineDispatcherRule
@@ -43,6 +40,7 @@ import org.thoughtcrime.securesms.testing.CoroutineDispatcherRule
 class DataAndStorageSettingsViewModelTest {
 
   private val testDispatcher = UnconfinedTestDispatcher()
+  private val navigationEvents = mutableListOf<AppSettingsNavigationEvent>()
 
   @get:Rule
   val dispatcherRule = CoroutineDispatcherRule(testDispatcher)
@@ -82,7 +80,7 @@ class DataAndStorageSettingsViewModelTest {
     callDataMode = CallDataMode.LOW_ALWAYS
     every { DataAndStorageSettingsRepository.isProxyEnabled() } returns true
 
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     assertThat(viewModel.state.value).isEqualTo(
       DataAndStorageSettingsState(
@@ -101,7 +99,7 @@ class DataAndStorageSettingsViewModelTest {
 
   @Test
   fun `storage usage is collected as it is calculated`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     storageUse.value = 1_000
 
@@ -110,7 +108,7 @@ class DataAndStorageSettingsViewModelTest {
 
   @Test
   fun `ScreenResumed re-reads settings and recalculates storage usage`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
     every { DataAndStorageSettingsRepository.isProxyEnabled() } returns true
 
     viewModel.onEvent(DataAndStorageSettingsEvent.ScreenResumed)
@@ -120,24 +118,23 @@ class DataAndStorageSettingsViewModelTest {
   }
 
   @Test
-  fun `navigation events emit the matching actions`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
-    val actions = collectActions(viewModel.actions)
+  fun `navigation events navigate to the matching screens`() = runTest(testDispatcher) {
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     viewModel.onEvent(DataAndStorageSettingsEvent.NavigateBackClicked)
     viewModel.onEvent(DataAndStorageSettingsEvent.ManageStorageClicked)
     viewModel.onEvent(DataAndStorageSettingsEvent.UseProxyClicked)
 
-    assertThat(actions).containsExactly(
-      DataAndStorageSettingsAction.NavigateBack,
-      DataAndStorageSettingsAction.NavigateToManageStorage,
-      DataAndStorageSettingsAction.NavigateToProxy
+    assertThat(navigationEvents).containsExactly(
+      AppSettingsNavigationEvent.NavigateBack(),
+      AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.DataAndStorageRoute.Storage),
+      AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.DataAndStorageRoute.Proxy)
     )
   }
 
   @Test
   fun `AutoDownloadChanged stores the selection for that network only`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     viewModel.onEvent(DataAndStorageSettingsEvent.AutoDownloadChanged(AutoDownloadNetwork.ROAMING, setOf(AutoDownloadMediaType.AUDIO)))
 
@@ -148,7 +145,7 @@ class DataAndStorageSettingsViewModelTest {
 
   @Test
   fun `SentMediaQualitySelected stores the quality`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     viewModel.onEvent(DataAndStorageSettingsEvent.SentMediaQualitySelected(SentMediaQuality.HIGH))
 
@@ -158,17 +155,11 @@ class DataAndStorageSettingsViewModelTest {
 
   @Test
   fun `CallDataModeSelected stores the mode`() = runTest(testDispatcher) {
-    val viewModel = DataAndStorageSettingsViewModel()
+    val viewModel = DataAndStorageSettingsViewModel(parentEventEmitter = { navigationEvents += it })
 
     viewModel.onEvent(DataAndStorageSettingsEvent.CallDataModeSelected(CallDataMode.HIGH_ON_WIFI))
 
     verify { DataAndStorageSettingsRepository.setCallDataMode(CallDataMode.HIGH_ON_WIFI) }
     assertThat(viewModel.state.value.callDataMode).isEqualTo(CallDataMode.HIGH_ON_WIFI)
-  }
-
-  private fun TestScope.collectActions(actions: Flow<DataAndStorageSettingsAction>): List<DataAndStorageSettingsAction> {
-    val collected = mutableListOf<DataAndStorageSettingsAction>()
-    backgroundScope.launch { actions.toList(collected) }
-    return collected
   }
 }

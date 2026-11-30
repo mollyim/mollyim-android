@@ -4,15 +4,24 @@ import android.content.Context
 import android.net.Uri
 import android.provider.Settings
 import androidx.annotation.ArrayRes
-import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LiveData
+import kotlinx.coroutines.flow.Flow
 import org.signal.core.models.calls.CallDataMode
 import org.signal.core.models.media.SentMediaQuality
+import org.signal.core.models.storage.KeepMessagesDuration
 import org.signal.core.util.StringStringSerializer
 import org.signal.core.util.logging.Log
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.LegacySharedPrefs
+import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
+import org.signal.storage.keyvalue.integerValue
+import org.signal.storage.keyvalue.longValue
+import org.signal.storage.keyvalue.nullableLongValue
+import org.signal.storage.keyvalue.stringValue
+import org.signal.storage.protos.SignalStoreList
 import org.thoughtcrime.securesms.R
-import org.thoughtcrime.securesms.database.model.databaseprotos.SignalStoreList
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.util.DynamicTheme
 import org.thoughtcrime.securesms.util.Environment
@@ -123,47 +132,48 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     syncBootstrapPreferencesFromStore()
   }
 
-  public override fun getKeysToIncludeInBackup(): List<String> = listOf(
-    LINK_PREVIEWS,
-    KEEP_MESSAGES_DURATION,
-    PREFER_SYSTEM_CONTACT_PHOTOS,
-    CALL_DATA_MODE,
-    THREAD_TRIM_LENGTH,
-    THREAD_TRIM_ENABLED,
-    THEME,
-    MESSAGE_FONT_SIZE,
-    PREFER_SYSTEM_EMOJI,
-    ENTER_KEY_SENDS,
-    BACKUPS_ENABLED,
-    MESSAGE_NOTIFICATIONS_ENABLED,
-    MESSAGE_NOTIFICATION_SOUND,
-    MESSAGE_VIBRATE_ENABLED,
-    MESSAGE_LED_COLOR,
-    MESSAGE_LED_BLINK_PATTERN,
-    MESSAGE_IN_CHAT_SOUNDS_ENABLED,
-    MESSAGE_REPEAT_ALERTS,
-    MESSAGE_NOTIFICATION_PRIVACY,
-    CALL_NOTIFICATIONS_ENABLED,
-    CALL_RINGTONE,
-    CALL_VIBRATE_ENABLED,
-    NOTIFY_WHEN_CONTACT_JOINS_SIGNAL,
-    UNIVERSAL_EXPIRE_TIMER,
-    SENT_MEDIA_QUALITY,
-    KEEP_MUTED_CHATS_ARCHIVED,
-    USE_COMPACT_NAVIGATION_BAR,
-    THREAD_TRIM_SYNC_TO_LINKED_DEVICES,
-    SCREEN_SECURITY_ENABLED,
-    INCOGNITO_KEYBOARD_ENABLED,
-    READ_RECEIPTS_ENABLED,
-    TYPING_INDICATORS_ENABLED,
-    SHOW_UNIDENTIFIED_DELIVERY_INDICATORS,
-    UNIVERSAL_UNIDENTIFIED_ACCESS,
-    ALWAYS_RELAY_CALLS,
-    MEDIA_DOWNLOAD_MOBILE,
-    MEDIA_DOWNLOAD_WIFI,
-    MEDIA_DOWNLOAD_ROAMING,
-    AUTOPLAY_STICKERS_AND_GIFS
-  )
+  override val keysToIncludeInBackup: List<String>
+    get() = listOf(
+      LINK_PREVIEWS,
+      KEEP_MESSAGES_DURATION,
+      PREFER_SYSTEM_CONTACT_PHOTOS,
+      CALL_DATA_MODE,
+      THREAD_TRIM_LENGTH,
+      THREAD_TRIM_ENABLED,
+      THEME,
+      MESSAGE_FONT_SIZE,
+      PREFER_SYSTEM_EMOJI,
+      ENTER_KEY_SENDS,
+      BACKUPS_ENABLED,
+      MESSAGE_NOTIFICATIONS_ENABLED,
+      MESSAGE_NOTIFICATION_SOUND,
+      MESSAGE_VIBRATE_ENABLED,
+      MESSAGE_LED_COLOR,
+      MESSAGE_LED_BLINK_PATTERN,
+      MESSAGE_IN_CHAT_SOUNDS_ENABLED,
+      MESSAGE_REPEAT_ALERTS,
+      MESSAGE_NOTIFICATION_PRIVACY,
+      CALL_NOTIFICATIONS_ENABLED,
+      CALL_RINGTONE,
+      CALL_VIBRATE_ENABLED,
+      NOTIFY_WHEN_CONTACT_JOINS_SIGNAL,
+      UNIVERSAL_EXPIRE_TIMER,
+      SENT_MEDIA_QUALITY,
+      KEEP_MUTED_CHATS_ARCHIVED,
+      USE_COMPACT_NAVIGATION_BAR,
+      THREAD_TRIM_SYNC_TO_LINKED_DEVICES,
+      SCREEN_SECURITY_ENABLED,
+      INCOGNITO_KEYBOARD_ENABLED,
+      READ_RECEIPTS_ENABLED,
+      TYPING_INDICATORS_ENABLED,
+      SHOW_UNIDENTIFIED_DELIVERY_INDICATORS,
+      UNIVERSAL_UNIDENTIFIED_ACCESS,
+      ALWAYS_RELAY_CALLS,
+      MEDIA_DOWNLOAD_MOBILE,
+      MEDIA_DOWNLOAD_WIFI,
+      MEDIA_DOWNLOAD_ROAMING,
+      AUTOPLAY_STICKERS_AND_GIFS
+    )
 
   val onConfigurationSettingChanged: LiveData<String>
     get() = configurationSettingChanged
@@ -319,7 +329,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   var messageNotificationSound: Uri
     get() {
-      var result = getString(MESSAGE_NOTIFICATION_SOUND, Settings.System.DEFAULT_NOTIFICATION_URI.toString())
+      var result = getNonNullString(MESSAGE_NOTIFICATION_SOUND, Settings.System.DEFAULT_NOTIFICATION_URI.toString())
 
       if (result.startsWith("file:")) {
         result = Settings.System.DEFAULT_NOTIFICATION_URI.toString()
@@ -338,7 +348,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   var messageLedBlinkPattern: String by stringValue(MESSAGE_LED_BLINK_PATTERN, "500,2000")
 
   val messageLedBlinkPatternCustom: String
-    get() = getString(MESSAGE_LED_BLINK_PATTERN_CUSTOM, "500,2000")
+    get() = getNonNullString(MESSAGE_LED_BLINK_PATTERN_CUSTOM, "500,2000")
 
   var isMessageNotificationsInChatSoundsEnabled: Boolean by booleanValue(MESSAGE_IN_CHAT_SOUNDS_ENABLED, true)
 
@@ -385,9 +395,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   var callRingtone: Uri
     get() {
-      var result = getString(CALL_RINGTONE, Settings.System.DEFAULT_RINGTONE_URI.toString())
+      var result = getNonNullString(CALL_RINGTONE, Settings.System.DEFAULT_RINGTONE_URI.toString())
 
-      if (result != null && result.startsWith("file:")) {
+      if (result.startsWith("file:")) {
         result = Settings.System.DEFAULT_RINGTONE_URI.toString()
       }
 
@@ -439,7 +449,11 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   /** MOLLY: For Signal compatibility only. */
   var syncedScreenLockTimeoutMinutes: Long? by nullableLongValue(SCREEN_LOCK_TIMEOUT_MINUTES_SYNCED, null)
 
-  var isScreenSecurityEnabled: Boolean by booleanValue(SCREEN_SECURITY_ENABLED, true)
+  // MOLLY: The passphrase and screen-lock preferences live in PlainTextKeyValueStore, not the encrypted store.
+  // Screen security defaults to on.
+  private val isScreenSecurityEnabledValue = booleanValue(SCREEN_SECURITY_ENABLED, true)
+  var isScreenSecurityEnabled: Boolean by isScreenSecurityEnabledValue
+  val isScreenSecurityEnabledFlow: Flow<Boolean> by lazy { isScreenSecurityEnabledValue.toFlow() }
 
   /** When the user last turned screen security back off after it was automatically enabled due to an assistant app, or 0 if never. */
   var assistantScreenSecurityDeclinedAt: Long by longValue(ASSISTANT_SCREEN_SECURITY_DECLINED_AT, 0)
@@ -477,8 +491,11 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       putInteger(FORCE_WEBSOCKET_MODE, value.serialize())
     }
 
+  /** Whether the websocket should be kept open while the app is in the background. */
+  fun shouldStayConnectedInBackground(): Boolean = forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled)
+
   var mediaKeyboardMode: MediaKeyboardMode
-    get() = MediaKeyboardMode.valueOf(getString(MEDIA_KEYBOARD_MODE, MediaKeyboardMode.EMOJI.name))
+    get() = MediaKeyboardMode.valueOf(getNonNullString(MEDIA_KEYBOARD_MODE, MediaKeyboardMode.EMOJI.name))
     set(value) {
       putString(MEDIA_KEYBOARD_MODE, value.name)
     }
@@ -534,7 +551,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
    */
   private fun syncBootstrapPreferencesFromStore() {
     if (store.containsKey(THEME)) {
-      theme = Theme.deserialize(getString(THEME, Theme.LIGHT.serialize()))
+      theme = Theme.deserialize(getNonNullString(THEME, Theme.LIGHT.serialize()))
     }
     if (store.containsKey(PREFER_SYSTEM_EMOJI)) {
       isPreferSystemEmoji = getBoolean(PREFER_SYSTEM_EMOJI, false)
@@ -656,8 +673,14 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     ENABLED_AUTOMATICALLY(2),
     DISABLED_BY_USER(3);
 
-    val isEnabled: Boolean
-      get() = this == ENABLED_BY_USER || this == ENABLED_AUTOMATICALLY
+    /** Without FCM there's no push, so we stay connected unless the user explicitly turned it off. */
+    fun shouldStayConnected(fcmEnabled: Boolean): Boolean {
+      return when (this) {
+        ENABLED_BY_USER, ENABLED_AUTOMATICALLY -> true
+        DISABLED_BY_USER -> false
+        DISABLED_AUTOMATICALLY -> !fcmEnabled
+      }
+    }
 
     fun serialize(): Int = value
 
@@ -713,14 +736,6 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     UNIFIEDPUSH;
 
     fun serialize(): String = name
-
-    @get:StringRes
-    val stringId: Int
-      get() = when (this) {
-        FCM -> R.string.NotificationDeliveryMethod__fcm
-        WEBSOCKET -> R.string.NotificationDeliveryMethod__websocket
-        UNIFIEDPUSH -> R.string.NotificationDeliveryMethod__unifiedpush
-      }
 
     companion object {
       @JvmStatic

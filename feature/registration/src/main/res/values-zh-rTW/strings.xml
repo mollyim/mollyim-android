@@ -70,6 +70,14 @@
     <string name="RegistrationActivity_link_device">連結裝置</string>
     <!-- Clickable text that opens a corresponding URL -->
     <string name="RegistrationActivity_learn_more">了解更多</string>
+    <!-- Dialog message shown when the server rejects the user\'s captcha response during registration -->
+    <string name="PhoneNumberEntryScreen__captcha_not_accepted">你的驗證回覆未被接受。請重試，若問題仍未解決，請聯絡支援團隊。</string>
+    <!-- Dialog button that lets the user contact support after their captcha response was rejected -->
+    <string name="PhoneNumberEntryScreen__contact_support">聯絡支援</string>
+    <!-- Subject line of the support email composed when the user\'s captcha response was rejected during registration -->
+    <string name="PhoneNumberEntryScreen__contact_support_email_subject">Signal 註冊 — Android 的「我不是機械人」驗證未被接受</string>
+    <!-- Text placed in the body of the support email composed when the user\'s captcha response was rejected. Used to route the request, so it is not translated. -->
+  <!-- Removed by excludeNonTranslatables <string name="PhoneNumberEntryScreen__contact_support_email_filter" translatable="false">Signal Registration - Captcha Not Accepted for Android</string> -->
 
     <!-- CountryCodePickerScreen -->
     <!-- Title of the country code selection screen -->
@@ -734,7 +742,7 @@
     <!-- Error shown when what the user typed back doesn\'t match the Signal Login they were given. -->
     <string name="SignalLoginCredentialEntryScreen__that_doesnt_match_the_signal_login_you_were_shown">這與你所看到的 Signal Login 不符</string>
     <!-- Subtitle on the Signal Login entry screen when the user opened it from a reminder to check they still know their login -->
-    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">Enter your Signal Login to verify you still know it.</string>
+    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">請輸入你的 Signal Login，確認你仍然記得。</string>
 
     <!-- Add username screen -->
     <!-- Title of the screen offering the user an optional username. -->
@@ -824,7 +832,7 @@
     <!-- Title of the screen asking the user to verify their account with their passkey -->
     <string name="PasskeyVerificationScreen__two_factor_authentication">雙重驗證</string>
     <!-- Subtitle telling the user to verify their account with their passkey -->
-    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">To continue, verify your account with your passkey.</string>
+    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">若要繼續，請使用你的通行密鑰來驗證帳戶。</string>
     <!-- Button text to start verifying with a passkey -->
     <string name="PasskeyVerificationScreen__continue">繼續</string>
     <!-- Button text to cancel two-factor authentication -->

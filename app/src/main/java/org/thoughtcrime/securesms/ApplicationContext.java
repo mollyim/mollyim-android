@@ -21,6 +21,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
+import android.os.Build;
 
 import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
@@ -30,12 +32,15 @@ import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.google.android.gms.security.ProviderInstaller;
 
 import net.zetetic.database.Logger;
 
 import org.conscrypt.ConscryptSignal;
 import org.signal.aesgcmprovider.AesGcmProvider;
+import org.signal.core.models.storage.KeepMessagesDuration;
 import org.signal.core.util.AppForegroundObserver;
+import org.signal.core.util.DeviceProperties;
 import org.signal.core.util.DiskUtil;
 import org.signal.core.util.MemoryTracker;
 import org.signal.core.util.PartAuthorityUris;
@@ -46,11 +51,16 @@ import org.signal.core.util.crypto.AttachmentSecretProvider;
 import org.signal.core.util.logging.AndroidLogger;
 import org.signal.core.util.logging.Log;
 import org.signal.core.util.logging.Scrubber;
+import org.signal.emoji.EmojiSource;
+import org.signal.emoji.JumboEmoji;
 import org.signal.glide.SignalGlideCodecs;
 import org.signal.libsignal.net.ChatServiceException;
 import org.signal.libsignal.protocol.logging.SignalProtocolLoggerProvider;
 import org.signal.registration.RegistrationDependencies;
+import org.signal.remoteconfig.RemoteConfig;
 import org.signal.ringrtc.CallManager;
+import org.signal.storage.database.DatabaseSecretProvider;
+import org.signal.storage.database.SqlCipherLibraryLoader;
 import org.thoughtcrime.securesms.apkupdate.ApkUpdateRefreshListener;
 import org.thoughtcrime.securesms.avatar.AvatarPickerStorage;
 import org.thoughtcrime.securesms.backup.v2.BackupRepository;
@@ -58,20 +68,16 @@ import org.thoughtcrime.securesms.clockskew.ClockSkewDetector;
 import org.thoughtcrime.securesms.components.AssistantScreenSecurityObserver;
 import org.thoughtcrime.securesms.components.settings.app.subscription.InAppPaymentsRepository;
 import org.thoughtcrime.securesms.contacts.index.ContactIndexRepository;
-import org.thoughtcrime.securesms.jobs.StorageSyncJob;
 import org.thoughtcrime.securesms.conversation.drafts.DraftBlobs;
 import org.thoughtcrime.securesms.crypto.AppAttachmentSecretStore;
-import org.thoughtcrime.securesms.crypto.DatabaseSecretProvider;
 import org.thoughtcrime.securesms.crypto.InvalidPassphraseException;
 import org.thoughtcrime.securesms.crypto.MasterSecretUtil;
 import org.thoughtcrime.securesms.crypto.UnrecoverableKeyException;
 import org.thoughtcrime.securesms.database.LogDatabase;
 import org.thoughtcrime.securesms.database.SignalDatabase;
-import org.thoughtcrime.securesms.database.SqlCipherLibraryLoader;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.dependencies.AppRemoteConfigDependencies;
 import org.thoughtcrime.securesms.dependencies.ApplicationDependencyProvider;
-import org.signal.emoji.EmojiSource;
-import org.signal.emoji.JumboEmoji;
 import org.thoughtcrime.securesms.gcm.FcmFetchManager;
 import org.thoughtcrime.securesms.glide.SignalGlideComponents;
 import org.thoughtcrime.securesms.jobmanager.impl.SealedSenderConstraint;
@@ -98,9 +104,9 @@ import org.thoughtcrime.securesms.jobs.RefreshSvrCredentialsJob;
 import org.thoughtcrime.securesms.jobs.RestoreOptimizedMediaJob;
 import org.thoughtcrime.securesms.jobs.RetrieveProfileJob;
 import org.thoughtcrime.securesms.jobs.RetrieveRemoteAnnouncementsJob;
+import org.thoughtcrime.securesms.jobs.StorageSyncJob;
 import org.thoughtcrime.securesms.jobs.StoryOnboardingDownloadJob;
 import org.thoughtcrime.securesms.jobs.UnifiedPushRefreshJob;
-import org.thoughtcrime.securesms.keyvalue.KeepMessagesDuration;
 import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore;
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
@@ -135,15 +141,15 @@ import org.thoughtcrime.securesms.service.webrtc.AndroidTelecomUtil;
 import org.thoughtcrime.securesms.storage.StorageSyncHelper;
 import org.thoughtcrime.securesms.util.AppStartup;
 import org.thoughtcrime.securesms.util.BatterySnapshotTracker;
-import org.signal.core.util.DeviceProperties;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.Environment;
-import org.thoughtcrime.securesms.util.RemoteConfig;
+import org.thoughtcrime.securesms.util.SecurePreferenceManager;
 import org.thoughtcrime.securesms.util.FileUtils;
+import org.thoughtcrime.securesms.util.ProcessExitReasonTracker;
 import org.thoughtcrime.securesms.util.SignalLocalMetrics;
 import org.thoughtcrime.securesms.util.SignalUncaughtExceptionHandler;
 import org.thoughtcrime.securesms.util.SqlCipherLogTarget;
-import org.thoughtcrime.securesms.util.dynamiclanguage.DynamicLanguageContextWrapper;
+import org.signal.locale.AppLocale;
 import org.whispersystems.signalservice.api.websocket.SignalWebSocket;
 
 import java.io.InterruptedIOException;
@@ -199,6 +205,9 @@ public class ApplicationContext extends Application implements AppForegroundObse
     DynamicTheme.setDefaultDayNightMode(this);
     ScreenLockController.enableAutoLock(PlainTextKeyValueStore.getBiometricScreenLockEnabled());
     AppDependencies.installDependencyProviders();
+    // MOLLY: Locked-screen code can read RemoteConfig before SignalStore exists. The lazy adapter
+    // supplies defaults until unlock without touching the encrypted store.
+    initializeRemoteConfigDependencies();
 
     initializePassphraseLock();
     cleanCacheDir();
@@ -231,7 +240,11 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("app-migrations", this::initializeApplicationMigrations)
               .addBlocking("lifecycle-observer", () -> AppForegroundObserver.addListener(this))
               .addBlocking("push", this::updatePushNotificationServices)
-              .addBlocking("assistant-screen-security", () -> registerActivityLifecycleCallbacks(new AssistantScreenSecurityObserver()))
+              .addBlocking("assistant-screen-security", () -> {
+                AssistantScreenSecurityObserver observer = new AssistantScreenSecurityObserver();
+                registerOnProvideAssistDataListener(observer);
+                registerActivityLifecycleCallbacks(observer);
+              })
               .addBlocking("message-retriever", this::initializeMessageRetrieval)
               .addBlocking("blob-provider", this::initializeBlobProvider)
               .addBlocking("remote-config", RemoteConfig::init)
@@ -243,6 +256,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addNonBlocking(this::initializeRevealableMessageManager)
               .addNonBlocking(this::initializePendingRetryReceiptManager)
               .addNonBlocking(this::initializeScheduledMessageManager)
+              .addNonBlocking(this::recordProcessExits)
               .addNonBlocking(PreKeysSyncJob::enqueueIfNeeded)
               .addNonBlocking(this::initializePeriodicTasks)
               .addNonBlocking(this::initializeCleanup)
@@ -284,6 +298,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addPostRender(RestoreOptimizedMediaJob::enqueueIfNecessary)
               .addPostRender(() -> AppDependencies.getPinnedMessageManager().scheduleIfNecessary())
               .addPostRender(() -> AppDependencies.getUnreadReminderManager().scheduleIfNecessary())
+              .addPostRender(() -> AppDependencies.getLanguageSplitRepository().installMissingLanguagesIfNecessary(org.signal.storage.keyvalue.PlainTextKeyValueStore.getLanguage()))
               .execute();
 
     Log.d(TAG, "onCreateUnlock() took " + (System.currentTimeMillis() - startTime) + " ms");
@@ -528,6 +543,10 @@ public class ApplicationContext extends Application implements AppForegroundObse
     AppForegroundObserver.begin();
   }
 
+  private void initializeRemoteConfigDependencies() {
+    RemoteConfig.initDependencies(AppRemoteConfigDependencies.INSTANCE);
+  }
+
   private void initializeRegistrationDependencies() {
     RegistrationDependencies.provide(
       new RegistrationDependencies(
@@ -588,6 +607,14 @@ public class ApplicationContext extends Application implements AppForegroundObse
     }
   }
 
+  private void recordProcessExits() {
+    if (Build.VERSION.SDK_INT >= 30) {
+      ProcessExitReasonTracker.recordNewExits(this);
+    }
+  }
+
+  // MOLLY: updatePushNotificationServices replaces upstream's initializeFcmCheck: the delivery
+  // method is a Molly setting (FCM, WebSocket, or UnifiedPush) rather than a Play-Services probe.
   @MainThread
   public void updatePushNotificationServices() {
     if (!SignalStore.account().isRegistered()) {
@@ -714,6 +741,10 @@ public class ApplicationContext extends Application implements AppForegroundObse
       if (RemoteConfig.callingFieldTrialAnyAddressPortsKillSwitch()) {
         fieldTrials.put("RingRTC-AnyAddressPortsKillSwitch", "Enabled");
       }
+      String smartFlushing = RemoteConfig.callingFieldTrialSmartFlushing();
+      if (!smartFlushing.isEmpty()) {
+        fieldTrials.put("WebRTC-Audio-NetEqSmartFlushing", smartFlushing);
+      }
       CallManager.initialize(this, new RingRtcLogger(), fieldTrials);
     } catch (UnsatisfiedLinkError e) {
       throw new AssertionError("Unable to load ringrtc library", e);
@@ -804,9 +835,21 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   @Override
   protected void attachBaseContext(Context base) {
-    PlainTextKeyValueStore.init(base);
-    DynamicLanguageContextWrapper.updateContext(base);
+    // MOLLY: Install the single encrypted preference view before anything can read or write
+    // secrets or Molly's bootstrap settings.
+    org.signal.storage.keyvalue.PlainTextKeyValueStore.init(
+        base,
+        BuildConfig.VERSION_CODE,
+        SecurePreferenceManager::getSecurePreferences
+    );
+    AppLocale.initialize(base, BuildConfig.LANGUAGES, BuildConfig.LANGUAGE_SPLITS, org.signal.storage.keyvalue.PlainTextKeyValueStore::getLanguage);
     super.attachBaseContext(base);
+  }
+
+  @Override
+  public void onConfigurationChanged(@NonNull Configuration newConfig) {
+    AppLocale.onConfigurationChanged(this, newConfig);
+    super.onConfigurationChanged(newConfig);
   }
 
   private static class ProviderInitializationException extends RuntimeException {

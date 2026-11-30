@@ -20,9 +20,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.LegacySharedPrefs
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
+import org.signal.storage.keyvalue.PlainTextKeyValueStore as LibPlainTextKeyValueStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testutil.DirectExecutor
 import org.thoughtcrime.securesms.testutil.MasterSecretRule
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 import org.thoughtcrime.securesms.util.SecurePreferenceManager
 
 @RunWith(RobolectricTestRunner::class)
@@ -37,7 +43,7 @@ class MollyPreferenceCompatibilityTest {
 
   @Before
   fun setUp() {
-    PlainTextKeyValueStore.init(context)
+    PreferenceStores.init(context)
     clearPreferenceState()
   }
 
@@ -55,11 +61,11 @@ class MollyPreferenceCompatibilityTest {
       .putString(ATTACHMENT_SECRET_KEY, "wrong raw attachment value")
       .commit()
 
-    PlainTextKeyValueStore.databaseEncryptedSecret = SEALED_DATABASE_SECRET
-    PlainTextKeyValueStore.attachmentEncryptedSecret = SEALED_ATTACHMENT_SECRET
+    LibPlainTextKeyValueStore.databaseEncryptedSecret = SEALED_DATABASE_SECRET
+    LibPlainTextKeyValueStore.attachmentEncryptedSecret = SEALED_ATTACHMENT_SECRET
 
-    assertEquals(SEALED_DATABASE_SECRET, PlainTextKeyValueStore.databaseEncryptedSecret)
-    assertEquals(SEALED_ATTACHMENT_SECRET, PlainTextKeyValueStore.attachmentEncryptedSecret)
+    assertEquals(SEALED_DATABASE_SECRET, LibPlainTextKeyValueStore.databaseEncryptedSecret)
+    assertEquals(SEALED_ATTACHMENT_SECRET, LibPlainTextKeyValueStore.attachmentEncryptedSecret)
     assertEquals("wrong raw database value", rawDefault.getString(DATABASE_SECRET_KEY, null))
     assertEquals("wrong raw attachment value", rawDefault.getString(ATTACHMENT_SECRET_KEY, null))
 
@@ -113,12 +119,12 @@ class MollyPreferenceCompatibilityTest {
 
   @Test
   fun `language remains readable before unlock without exposing it in upstream default file`() {
-    PlainTextKeyValueStore.language = "en"
+    LibPlainTextKeyValueStore.language = "en"
     KeyCachingService.clearMasterSecret()
 
-    assertEquals("en", PlainTextKeyValueStore.language)
-    assertEquals("en", rawMollyValues()[PlainTextKeyValueStore.LANGUAGE])
-    assertFalse(PreferenceManager.getDefaultSharedPreferences(context).contains(PlainTextKeyValueStore.LANGUAGE))
+    assertEquals("en", LibPlainTextKeyValueStore.language)
+    assertEquals("en", rawMollyValues()[SecurePreferenceManager.LANGUAGE_KEY])
+    assertFalse(PreferenceManager.getDefaultSharedPreferences(context).contains(SecurePreferenceManager.LANGUAGE_KEY))
   }
 
   @Test
@@ -126,7 +132,7 @@ class MollyPreferenceCompatibilityTest {
     PlainTextKeyValueStore.biometricScreenLockEnabled = true
     PlainTextKeyValueStore.lockNotificationsEnabled = false
     PlainTextKeyValueStore.isDynamicColorsEnabled = false
-    PlainTextKeyValueStore.language = "en"
+    LibPlainTextKeyValueStore.language = "en"
 
     val exported = PlainTextKeyValueStore.getPreferencesToSaveToBackup()
 
@@ -136,12 +142,12 @@ class MollyPreferenceCompatibilityTest {
         PlainTextKeyValueStore.BIOMETRIC_SCREEN_LOCK_ENABLED,
         PlainTextKeyValueStore.PASSPHRASE_LOCK_NOTIFICATIONS_ENABLED,
         PlainTextKeyValueStore.DYNAMIC_COLORS_ENABLED,
-        PlainTextKeyValueStore.LANGUAGE,
+        SecurePreferenceManager.LANGUAGE_KEY,
       ),
       exported.map { it.key }.toSet(),
     )
     assertTrue(exported.all { it.file_ == SecurePreferenceManager.getSecurePreferencesName() })
-    assertEquals("en", exported.single { it.key == PlainTextKeyValueStore.LANGUAGE }.value_)
+    assertEquals("en", exported.single { it.key == SecurePreferenceManager.LANGUAGE_KEY }.value_)
     assertEquals(false, exported.single { it.key == PlainTextKeyValueStore.DYNAMIC_COLORS_ENABLED }.booleanValue)
   }
 
@@ -171,7 +177,7 @@ class MollyPreferenceCompatibilityTest {
       .remove(TEST_KEY)
       .remove(DATABASE_SECRET_KEY)
       .remove(ATTACHMENT_SECRET_KEY)
-      .remove(PlainTextKeyValueStore.LANGUAGE)
+      .remove(SecurePreferenceManager.LANGUAGE_KEY)
       .remove(PlainTextKeyValueStore.BIOMETRIC_SCREEN_LOCK_ENABLED)
       .remove(PlainTextKeyValueStore.PASSPHRASE_LOCK_NOTIFICATIONS_ENABLED)
       .remove(PlainTextKeyValueStore.DYNAMIC_COLORS_ENABLED)

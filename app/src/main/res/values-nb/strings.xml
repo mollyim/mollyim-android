@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">Feil ved tilkobling til server!</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">PIN-koder er påkrevet for registreringslås. For å deaktivere PIN-koder, vær vennlig å deaktivere registreringslås.</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PIN laget.</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">PIN-kode deaktivert.</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Angi gjenopprettingspassord for betalinger</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">Angi passord</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">Før du kan deaktivere PIN-koden din, må du registrere betalingsgjenopprettingsfrasen for å sikre at du kan gjenopprette betalingskontoen din.</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Lag en ny sikkerhetskode</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">Du må lage og registrere en ny sikkerhetskode før du kan deaktivere PIN-koden din.</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Lag kode</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -370,8 +358,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s slettet denne meldingen</string>
     <string name="ConversationItem_you_deleted_this_message">Du slettet denne meldingen</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">Vil du slette for alle?</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">Administratoren %1$s slettet denne meldingen</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -526,6 +512,8 @@
     <string name="ConversationFragment_deleting_messages">Sletter meldinger…</string>
     <string name="ConversationFragment_delete_for_me">Slett for meg</string>
     <string name="ConversationFragment_delete_for_everyone">Slett for alle</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">Slettet for deg</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="one">Vil du slette meldingen?</item>
@@ -1228,6 +1216,14 @@
         <item quantity="one">Kan ikke legge til medlem.</item>
         <item quantity="other">Kan ikke legge til medlemmer.</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"Appspråket %1$s er klart til bruk. Start Signal på nytt for å bytte."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">Start på nytt</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">Ikke nå</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">Vil du forlate gruppen?</string>
@@ -2934,28 +2930,15 @@
     <string name="KeyCachingService_lock">Lås Molly</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">Deg</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">Ustøttet medietype</string>
-    <string name="MediaPreviewActivity_draft">Utkast</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">Vil du slette denne meldingen?</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">Meldingen blir slettet for godt.</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s til %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">Fra deg til %1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">Fra %1$s til deg</string>
     <string name="MediaPreviewActivity_media_no_longer_available">Media er ikke lenger tilgjengelig.</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">Kan ikke spille av videoen.</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">Kunne ikke finne meldingen.</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">Kan ikke finne app som er i stand til å dele dette mediet.</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">Lukk</string>
     <string name="MediaPreviewFragment_edit_media_error">Mediefeil</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">Kunne ikke slette meldingen. Meldingen kan fremdeles finnes.</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">Les mer</string>
     <string name="MediaPreviewFragment_share">Del</string>
 
     <!-- MessageNotifier -->
@@ -3691,16 +3674,9 @@
     <string name="arrays__enabled">Slått på</string>
     <string name="arrays__disabled">Slått av</string>
 
-    <string name="arrays__name_and_message">Navn og melding</string>
-    <string name="arrays__name_only">Kun navn</string>
-    <string name="arrays__no_name_or_message">Verken navn eller melding</string>
 
 
 
-    <string name="arrays__default">Forvalgt</string>
-    <string name="arrays__high">Høy</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">Maks</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3709,7 +3685,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">KI-assistenter, som Gemini, kan skanne innholdet ditt på Signal. Skjermsikkerhet ble aktivert for å forhindre dette. Dette deaktiverer samtidig muligheten til å ta skjermbilder.</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">Skjermsikkerhet er aktivert</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3717,139 +3693,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">Vil du slå av skjermsikkerhet?</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">Når dette er slått av, kan KI-assistenter som Google Gemini skanne innholdet ditt på Signal og bruke det til formål som ikke er private.</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">Slå av</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">Skjermsikkerhet er slått av</string>
     <string name="preferences__notifications">Varsler</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">Slå på varsler</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">Anropsvarsler</string>
-    <string name="preferences__led_color">LED-farge</string>
     <string name="preferences__led_color_unknown">Ukjent</string>
-    <string name="preferences__pref_led_blink_title">LED-blinkemønster</string>
-    <string name="preferences__customize">Tilpass</string>
-    <string name="preferences__change_sound_and_vibration">Endre lyd og vibrering</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">Lyd</string>
     <string name="preferences__silent">Stille</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">Forvalgt</string>
-    <string name="preferences__repeat_alerts">Gjenta varsler</string>
-    <string name="preferences__never">Aldri</string>
-    <string name="preferences__one_time">Én gang</string>
-    <string name="preferences__two_times">To ganger</string>
-    <string name="preferences__three_times">Tre ganger</string>
-    <string name="preferences__five_times">Fem ganger</string>
-    <string name="preferences__ten_times">Ti ganger</string>
-    <string name="preferences__vibrate">Vibrer</string>
-    <string name="preferences__green">Grønn</string>
-    <string name="preferences__red">Rød</string>
-    <string name="preferences__blue">Blå</string>
-    <string name="preferences__orange">Oransje</string>
-    <string name="preferences__cyan">Cyan</string>
-    <string name="preferences__magenta">Magenta</string>
-    <string name="preferences__white">Hvit</string>
-    <string name="preferences__fast">Raskt</string>
-    <string name="preferences__normal">Normal</string>
-    <string name="preferences__slow">Langsomt</string>
-    <string name="preferences__advanced">Avansert</string>
     <string name="preferences__donate_to_signal">Gi penger til Molly</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">Storyer</string>
-    <string name="preferences__storage">Lagring</string>
     <string name="preferences__payments">Betalinger</string>
-    <string name="preferences__conversation_length_limit">Meldingsgrense for samtaler</string>
-    <string name="preferences__keep_messages">Behold meldinger</string>
     <string name="preferences__linked_devices">Koblede enheter</string>
-    <string name="preferences__disable_pin">Deaktiver PIN-kode</string>
-    <string name="preferences__enable_pin">Aktiver PIN-kode</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">Hvis du deaktiverer PIN-koden vil du miste all informasjon når du gjennomfører Signal-registrering på nytt, med mindre du manuelt tar en sikkerhetskopi og gjenoppretter innholdet. Du kan ikke skru på registreringslås mens PIN-koden er deaktivert.</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN-koder holder informasjon lagret i Signal kryptert slik at bare du kan få tilgang til den. Profilen, innstillingene og kontaktene dine vil gjenopprettes når du installerer Signal på nytt. Du vil ikke trenge PIN-koden for å åpne appen.</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">Avanserte innstillinger for PIN-kode</string>
     <string name="preferences__submit_debug_log">Send inn feilsøkingslogg</string>
-    <string name="preferences_storage__storage_usage">Lagringsbruk</string>
-    <string name="preferences_storage__photos">Bilder</string>
-    <string name="preferences_storage__videos">Videoer</string>
-    <string name="preferences_storage__files">Filer</string>
-    <string name="preferences_storage__audio">Lyd</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">Meldinger</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">Klistremerker</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">Annet</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">Beregner …</string>
-    <string name="preferences_storage__review_storage">Se gjennom lagring</string>
-    <string name="preferences_storage__delete_older_messages">Vil du slette eldre meldinger?</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">Vil du slette meldingsloggen?</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Dette vil permanent slette alle meldingslogger og mediefiler som er eldre enn %1$s fra denne enheten.</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="one">Dette vil forkorte alle samtaler til den siste meldingen.</item>
-        <item quantity="other">Dette vil forkorte alle samtaler til de %1$s siste meldingene.</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Dette vil permanent slette alle meldingslogger og mediefiler fra denne enheten.</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Dette sletter alle meldingslogger og mediefiler fra alle tilkoblede enheter permanent.</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Er du sikker på at du vil slette alle meldingslogger?</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Alle meldingslogger slettes permanent. Denne handlingen kan ikke angres.</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Alle meldingslogger slettes permanent fra alle enheter. Dette kan ikke angres.</string>
-    <string name="preferences_storage__delete_all_now">Slett alt nå</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">For alltid</string>
-    <string name="preferences_storage__one_year">1 år</string>
-    <string name="preferences_storage__six_months">6 Måneder</string>
-    <string name="preferences_storage__thirty_days">30 Dager</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">Ingen</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="one">%1$s melding</item>
-        <item quantity="other">%1$s meldinger</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">Selvvalgt</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">Omdiriger alle anrop gjennom Signal-tjenesten for å unngå å avsløre IP-adressen din til kontakten din. Aktivering vil redusere samtalekvaliteten.</string>
-    <string name="preferences_advanced__always_relay_calls">Omdiriger alle telefonsamtaler</string>
-    <string name="preferences_notifications__in_chat_sounds">Samtalelyder</string>
-    <string name="preferences_notifications__show">Vis</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">Når varsler er deaktivert</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">Reaksjoner</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">Vis varsler for reaksjoner på meldinger du har sendt.</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">Uleste meldinger</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">Varsle meg når det finnes uleste meldinger i samtaler der varslene er deaktivert.</string>
-    <string name="preferences_notifications__ringtone">Ringetone</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">Prioritet</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">Kjør feilsøking av varsler</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">Omgåelse av sensur</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">Omgå sensur</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Når slått på, vil Molly forsøke å unngå sensurforsøk. Ikke skru på denne funksjonen om du ikke er i et område hvor Molly blir forsøkt sensurert.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Sensur-omgåelse har blitt aktivert basert på telefonnummeret som kontoen er registrert med.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Du har manuelt deaktivert censur kringgående.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Omgåelse av sensur er ikke nødvendig; du er allerede koblet til Signal tjenesten.</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Sensur-omgåelse kan bare bli skrudd på når telefonen er koblet til internett.</string>
-    <string name="preferences_communication__category_sealed_sender">Forseglet Avsender</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">Tillat fra hvem som helst</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Aktiver forseglet avsender for innkommende meldinger fra avsendere og personer du ikke har delt profilen din med.</string>
     <string name="preferences_proxy_address">Proxy-adresse</string>
     <string name="preferences_only_use_a_proxy_if">Bruk en proxy kun hvis du ikke kan koble til Signal med mobildata eller Wi-Fi.</string>
     <string name="preferences_share">Del</string>
@@ -3863,10 +3723,6 @@
     <string name="preferences_success">Suksess</string>
     <string name="preferences_failed_to_connect">Tilkobling mislyktes</string>
     <string name="preferences_enter_proxy_address">Skriv inn proxy-adressen</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">Automatisk kodebekreftelse</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">Når dette er aktivert, vil Molly forsøke å bekrefte krypteringen i personlige samtaler automatisk.</string>
 
 
     <!-- Internal only preferences -->
@@ -4247,11 +4103,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">Les mer</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">Lagre</string>
-    <string name="media_preview__edit_title">Rediger</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">Forhåndsvisning av medier</string>
@@ -4380,6 +4231,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Pågående gruppesamtale i Molly</string>
 
     <string name="CallNotificationBuilder_connecting">Kobler til…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Åpne Signal</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">Gi Signal tilgang til mikrofonen for å svare på anropet.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">Den andre personen kan ikke høre deg før du åpner Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">Passordfrase for sikkerhetskopi</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">Sikkerhetskopier blir lagret på eksterne enheter og kryptert med passordfrasen nedenfor. Du må skrive inn denne passordfrasen for å kunne gjennopprette fra en sikkerhetskopi.</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">Du må ha denne passfrasen for å hente inn igjen en sikkerhetskopi.</string>
@@ -4425,8 +4282,6 @@
     <string name="BackupUtil_never">Aldri</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">Ukjent</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">Kunne ikke skru på registreringslås.</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">Kunne ikke skru av registreringslås.</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">Du må skrive inn registrerings-PIN-koden</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">PIN-koden har minst %1$d sifre eller tegn</string>
     <string name="RegistrationActivity_too_many_attempts">For mange forsøk</string>
@@ -5102,45 +4957,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">Ferdig</string>
 
-    <string name="NotificationsSettingsFragment__calls">Samtaler</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">Lyder</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">Kontakt blir med på Signal</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">Få et varsel når en av personene i kontaktlisten din registrerer seg på Signal.</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">Tilbakestill innstillingene for varsler</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">Tilbakestill innstillingene til standard, inkludert de egendefinerte innstillingene for samtalene dine.</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">Vil du tilbakestille innstillingene for varsler for alle samtaler?</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">Tilbakestill</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">Varslingsprofiler</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Lag en profil for å motta varsler fra bare de personene og gruppene du ønsker å høre fra.</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">Når varsler er deaktivert</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">Anrop</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">Ring eller varsle når et nytt anrop startes i en samtale der varsler er deaktivert.</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">Omtaler</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">Få et varsel når du blir nevnt i en samtale der varsler er deaktivert.</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">Svar</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">Få et varsel når noen svarer på meldingene dine i en samtale der varsler er deaktivert.</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">Ring eller varsle når et nytt anrop starter mens varsler er deaktivert.</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">Få et varsel når du blir nevnt i samtalen mens varsler er deaktivert.</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">Få et varsel når noen svarer på meldingen din mens varsler er deaktivert.</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">Varsle meg dersom det finnes uleste meldinger når varsler er deaktivert for denne samtalen.</string>
 
@@ -5157,22 +4982,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Vis status-ikon</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">Vis et statusikon i meldingsdetaljer når de ble levert ved bruk av forseglet avsender.</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Når aktivert vil sendte og mottatte meldinger, i nye samtaler du starter, forsvinne etter at de har blitt sett.</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Når aktivert vil meldinger sendt og mottatt i denne samtalen forsvinne etter at de har blitt sett.</string>
-    <string name="ExpireTimerSettingsFragment__off">Av</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 uker</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 uke</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 dag</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 timer</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 time</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5 minutter</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30 sekunder</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">Selvvalgt tid</string>
-    <string name="ExpireTimerSettingsFragment__save">Lagre</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5224,12 +5034,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">Bli en støttespiller</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">Søk i emojiene</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">Gå tilbake til emojiene</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">Tøm søkefeltet</string>
     <string name="KeyboardPagerFragment_search_giphy">Søk på GIPHY</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">Ukjent ringetone</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5338,6 +5144,8 @@
     <string name="NewConversationActivity__video_call">Videoanrop</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">Fjern</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">Skjul</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">Blokker</string>
     <!-- Dialog title when removing a contact -->
@@ -5346,6 +5154,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">Du vil ikke se denne personen når du søker. Du får en meldingsforespørsel hvis vedkommende sender deg en melding.</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s er fjernet</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Vil du skjule %1$s?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">Denne personen vises ikke i kontaklisten og søk. Dersom du får en melding fra vedkommende i fremtiden, får du en meldingsforespørsel. Du kan administrere skjulte personer via innstillingene.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s ble skjult</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s er blokkert</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5398,6 +5212,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">Velg en farge</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">Farge %1$d av %2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">Del</string>
@@ -5776,8 +5594,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">Varsle meg om alle omtaler</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">Legg til</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">Lag en profil for å motta varsler og anrop fra bare de personene og gruppene du ønsker å høre fra.</string>
@@ -5853,12 +5669,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">Aktiv frem til %1$s</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">Kunne ikke åpne velgeren.</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">Du må gi Molly tillatelse til å vise varsler før du kan slå dem på.</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">Slå på varsler</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">Dette er den offisielle og eneste samtalen du har med Signal</string>
@@ -7143,28 +6953,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">Vi spør deg igjen om en uke.</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Bekreft autentiseringsmetoden</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">Vi kommer til å be deg om å bekrefte autentiseringsmetoden din med jevne mellomrom, for å sikre at den er konfigurert på riktig vis.</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">Bekreft</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">Ikke nå</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Takk for at du bekreftet autentiseringsappen din.</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Takk for at du bekreftet passnøkkelen din.</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Bekreft din Signal Login</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">Vi kommer til å be deg om å bekrefte innloggingsinformasjonen din med jevne mellomrom, for å sikre at du husker den.</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">Bekreft</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">Ikke nå</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Takk for at du bekreftet din Signal Login.</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">Vil du slå på varsler i fullskjerm?</string>
@@ -7485,34 +7295,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">Les mer</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">Du kan ikke abonnere på Sikre sikkerhetskopier på Signal, fordi mobilen din ikke har støtte for Google Play-tjenester. Ta kontakt med mobilprodusenten for å få hjelp.</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">Meldingsgrense i samtaler</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">Slett meldingslogg</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Meldinger som er eldre enn dette, slettes for godt.</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Når du når det valgte antallet meldinger, slettes gamle meldinger for godt.</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">Bruk grenser på tilkoblede enheter</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">Når dette er slått på, slettes også meldinger fra de tilkoblede enhetene dine.</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Lagring på Molly</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimal lagring på Molly</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Ubrukte mediefiler fjernes, men kan lastes ned fra sikkerhetskopien når som helst.</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Optimalisering av lagring kan kun brukes med betalingsabonnement på sikkerhetskopiering av Signal. Abonnementet ditt er ikke aktivert ennå. Prøv igjen senere.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Mediefilene fjernes fra den lokale sikkerhetskopien din</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Du kan slå på «Optimal lagring på Molly» for å avlaste de gamle mediefilene på enheten din. Du kan laste dem ned igjen når du ønsker. Dette sletter også gamle mediefiler fra den lokale sikkerhetskopien.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">Slå på</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -8159,6 +7941,8 @@
     <string name="MainToolbar__notification_profile_content_description">Varslingsprofil</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">Proxy</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">Gi penger</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

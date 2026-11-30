@@ -11,6 +11,7 @@ import org.signal.core.util.eventbus.EventBus
 import org.signal.core.util.eventbus.RestartableSubscription
 import org.signal.core.util.eventbus.ThreadMode
 import org.thoughtcrime.securesms.R
+import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.components.settings.DSLConfiguration
 import org.thoughtcrime.securesms.components.settings.DSLSettingsFragment
 import org.thoughtcrime.securesms.components.settings.DSLSettingsIcon
@@ -19,7 +20,7 @@ import org.thoughtcrime.securesms.components.settings.configure
 import org.thoughtcrime.securesms.events.PushServiceEvent
 import org.thoughtcrime.securesms.util.adapter.mapping.MappingAdapter
 
-class UnifiedPushSettingsFragment : DSLSettingsFragment(R.string.NotificationDeliveryMethod__unifiedpush) {
+class UnifiedPushSettingsFragment : DSLSettingsFragment(AppSettingsR.string.NotificationDeliveryMethod__unifiedpush) {
 
   private lateinit var viewModel: UnifiedPushSettingsViewModel
 

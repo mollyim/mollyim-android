@@ -16,6 +16,14 @@ import org.signal.libsignal.protocol.IdentityKey
 import org.signal.libsignal.protocol.IdentityKeyPair
 import org.signal.libsignal.protocol.ecc.ECPrivateKey
 import org.signal.libsignal.protocol.util.Medium
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.LegacySharedPrefs
+import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
+import org.signal.storage.keyvalue.integerValue
+import org.signal.storage.keyvalue.longValue
+import org.signal.storage.keyvalue.nullableBlobValue
+import org.signal.storage.keyvalue.stringValue
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
 import org.thoughtcrime.securesms.crypto.ProfileKeyUtil
 import org.thoughtcrime.securesms.crypto.storage.PreKeyMetadataStore
@@ -123,18 +131,19 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
 
   public override fun onFirstEverAppLaunch() = Unit
 
-  public override fun getKeysToIncludeInBackup(): List<String> {
-    return listOf(
-      KEY_ACI_IDENTITY_PUBLIC_KEY,
-      KEY_ACI_IDENTITY_PRIVATE_KEY,
-      KEY_PNI_IDENTITY_PUBLIC_KEY,
-      KEY_PNI_IDENTITY_PRIVATE_KEY,
-      KEY_USERNAME,
-      KEY_USERNAME_LINK_ENTROPY,
-      KEY_USERNAME_LINK_SERVER_ID,
-      KEY_ACCOUNT_ENTROPY_POOL
-    )
-  }
+  override val keysToIncludeInBackup: List<String>
+    get() {
+      return listOf(
+        KEY_ACI_IDENTITY_PUBLIC_KEY,
+        KEY_ACI_IDENTITY_PRIVATE_KEY,
+        KEY_PNI_IDENTITY_PUBLIC_KEY,
+        KEY_PNI_IDENTITY_PRIVATE_KEY,
+        KEY_USERNAME,
+        KEY_USERNAME_LINK_ENTROPY,
+        KEY_USERNAME_LINK_SERVER_ID,
+        KEY_ACCOUNT_ENTROPY_POOL
+      )
+    }
 
   val accountEntropyPool: AccountEntropyPool
     get() {
@@ -300,8 +309,8 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
     get() {
       require(store.containsKey(KEY_ACI_IDENTITY_PUBLIC_KEY)) { "Not yet set!" }
       return IdentityKeyPair(
-        IdentityKey(getBlob(KEY_ACI_IDENTITY_PUBLIC_KEY, null)),
-        ECPrivateKey(getBlob(KEY_ACI_IDENTITY_PRIVATE_KEY, null))
+        IdentityKey(getNonNullBlob(KEY_ACI_IDENTITY_PUBLIC_KEY)),
+        ECPrivateKey(getNonNullBlob(KEY_ACI_IDENTITY_PRIVATE_KEY))
       )
     }
 
@@ -310,8 +319,8 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
     get() {
       require(store.containsKey(KEY_PNI_IDENTITY_PUBLIC_KEY)) { "Not yet set!" }
       return IdentityKeyPair(
-        IdentityKey(getBlob(KEY_PNI_IDENTITY_PUBLIC_KEY, null)),
-        ECPrivateKey(getBlob(KEY_PNI_IDENTITY_PRIVATE_KEY, null))
+        IdentityKey(getNonNullBlob(KEY_PNI_IDENTITY_PUBLIC_KEY)),
+        ECPrivateKey(getNonNullBlob(KEY_PNI_IDENTITY_PRIVATE_KEY))
       )
     }
 
@@ -388,6 +397,19 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
         .beginWrite()
         .putBlob(KEY_PNI_IDENTITY_PUBLIC_KEY, publicKey)
         .putBlob(KEY_PNI_IDENTITY_PRIVATE_KEY, privateKey)
+        .commit()
+    }
+  }
+
+  /** Removes the PNI identity key pair. Only for accounts that have no PNI. */
+  fun clearPniIdentityKey() {
+    synchronized(this) {
+      Log.i(TAG, "Clearing the PNI identity key pair.")
+
+      store
+        .beginWrite()
+        .remove(KEY_PNI_IDENTITY_PUBLIC_KEY)
+        .remove(KEY_PNI_IDENTITY_PRIVATE_KEY)
         .commit()
     }
   }

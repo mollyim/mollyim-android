@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Uzamknout přistup k Molly pomocí otisku prstu nebo rozeznání obličeje</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Na tomto zařízení nejsou dostupné biometrické funkce</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Prosíme, nastavte si biometrika nejdříve v nastavení Androidu</string>
+    <string name="preferences__include_beta_updates">Zahrnout beta aktualizace</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta verze jsou zamýšleny pro testovací účely a mouhou obsahovat bugy</string>
+    <string name="preferences__autoupdate_molly">Automaticky aktualizovat Molly</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Pravidelně hledat nové aktualizace a požádat vás o jejich instalaci</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Hledat aktualizace</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nová aktivita během uzamknutí</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Dostávat oznámení o nových zprávách a zmeškaných hovorech když je aplikace zamknutá.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Omlouváme se, tato funkce vyžaduje doručení oznámení skrz FCM nebo UnifiedPush, které nejsou aktuálně dostupné.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Aktualizace naleznete v obchodě s aplikacemi. Tato verze neumožňuje aktualizaci skrz aplikaci.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Naposledy zkontrolováno: %s</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Pro použití služby UnifiedPush potřebujete přístup k serveru MollySocket pro propojení vašeho účtu Signal.\n\nZačněte naskenováním QR kódu poskytnutého vaším serverem.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Doručovací služba</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Při registraci doručování oznámení došlo k chybě. %s</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Server MollySocket</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Zkontrolujte, zda máte nainstalované a aktivované Služby Google Play, nebo změňte doručovací službu.</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Zvolte preferovanou službu pro doručování oznámení. Pokud není dostupná, aplikace automaticky použije WebSocket, aby byla oznámení spolehlivě doručena.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Oznámení</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Nastavit UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Nainstalovaná verze Služeb Google Play na tomto zařízení je zastaralá.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Služba Google Play se aktualizuje nebo je dočasně nedostupná. Zkuste to prosím znovu.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Upozornit, když…</string>
 </resources>

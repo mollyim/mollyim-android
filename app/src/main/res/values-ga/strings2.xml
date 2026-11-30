@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="arrays__on_inactivity_timeout">Má théann tú am áirithe gan do ghléas a dhíghlasáil</string>
-    <string name="preferences__include_beta_updates">Cuir nuashonruithe béite san áireamh</string>
     <string name="arrays__none">Dada</string>
     <string name="ApplicationPreferencesActivity_network_summary">Seachfhreastalaí %1$s</string>
     <string name="ChangePassphraseDialogFragment_passphrase">Pasfhocal</string>
@@ -37,8 +36,6 @@
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_link_device">Nasc le gléas atá ann cheana féin</string>
     <string name="RegistrationActivity_device_name_description">Ainm an ghléis</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Ár leithscéal, éilíonn an ghné seo fógraí brú a sheachadtar trí FCM nó UnifiedPush, nach bhfuil ar fáil faoi láthair.</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Faigh fógraí maidir le teachtaireachtaí nó glaonna caillte nuair atá an aip faoi ghlas.</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">Glanadh slán ar siúl</string>
     <string name="WipeMemoryService_clearing_unencrypted_data_from_ram">Sonraí neamhchriptithe a ghlanadh ó RAM</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Anois is féidir leat pasfhrása a shocrú chun an bunachar sonraí a chriptiú. Go dtí go ndíghlasáiltear é, ní féidir le Molly fógraí nó glaonna a fháil. Cuidíonn sé seo le sonraí ar ghléasanna caillte nó goidte a chosaint.</string>
@@ -57,21 +54,14 @@
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Cuirfear ar an eolas thú nuair a bheidh nuashonruithe ar fáil</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Seiceáil le haghaidh nuashonruithe go huathoibríoch?</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">Níl %1$s cláraithe le Signal</string>
-    <string name="preferences__autoupdate_molly">Molly a nuashonrú go huathoibríoch</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Seiceáil go tréimhsiúil le haghaidh eisiúintí nua agus iarr orthu iad a shuiteáil</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Tá leaganacha béite beartaithe chun críocha tástála agus d’fhéadfadh fabhtanna a bheith iontu</string>
     <string name="preferences_network__hostname_or_ip_address">Óstainm nó seoladh IP</string>
     <string name="preferences_network__check_connection">Seiceáil an nasc</string>
     <string name="preferences_network__tunnels_network_traffic">Trácht líonra tolláin</string>
     <string name="ChangePassphraseDialogFragment_generating_keys_this_may_take_a_while">Eochracha á nginiúint. Seans go dtógfaidh sé seo tamall…</string>
     <string name="MessageRetrievalService_ready_to_receive_messages">Réidh chun teachtaireachtaí a fháil</string>
     <string name="DeviceAddFragment__link_without_scanning">Nasc gan scanadh</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Le haghaidh nuashonruithe, seiceáil le do thoil do siopa app. Níl nuashonróir in-app san áireamh sa leagan seo.</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Deimhnigh le do thoil gur tusa atá ann i ndáiríre a úsáideann Molly</string>
     <string name="BioTextPreference_no_linked_devices">Gan gléasanna nasctha</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Seiceáil le haghaidh nuashonruithe</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Gníomhaíocht nua agus é faoi ghlas</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Seiceáilte go deireanach: %s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Tá Molly faoi ghlas</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Le haghaidh gléasanna Android: Tabhair cuairt ar %s chun Molly a shuiteáil.</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Úsáid Molly ar ghléas eile. Sioncrófar do theachtaireachtaí le do ghléasanna nasctha.</string>
@@ -80,16 +70,10 @@
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Tá teachtaireachtaí príobháideach ar gach gléas nasctha.</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Tacaíonn Molly le nascadh le gléasanna Android eile a ritheann Molly, chomh maith le deasc agus iPad a ritheann Signal.</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Lig do Molly fógraí tráthúla a sheachadadh, fiú nuair a bhíonn do ghléas ar fuireachas.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Fógraí a bhrú</string>
     <string name="IncomingMessageObserver_websocket_service">Seirbhís WebSocket</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Roghnaigh an tseirbhís is fearr leat le haghaidh fógraí brú. Mura bhfuil sé ar fáil, úsáidfidh an aip WebSocket go huathoibríoch chun a chinntiú go seachadtar fógraí.</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Athraigh go seirbhís bhrú eile i Socruithe &gt; Fógraí nó réitigh an cheist le Seirbhísí Súgartha.</string>
     <string name="DozeReminder_disable_battery_restrictions">Díchumasaigh srianta ceallraí</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Ní féidir clárú le Seirbhísí Súgartha</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Seirbhís seachadta</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Tharla earráid agus fógraí brú á chlárú. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Seiceáil le do thoil an bhfuil Google Play Services suiteáilte agus cumasaithe, nó athraigh go seirbhís bhrú eile.</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket freastalaí</string>
     <string name="UnifiedPushSettingsFragment__none_available">Níl aon cheann ar fáil</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">App dáileoir</string>
     <string name="UnifiedPushSettingsFragment__status">Stádas</string>
@@ -116,8 +100,6 @@
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Tharla earráid líonra. Bain triail eile as.</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server_air_gapped">Aer bearna</string>
     <string name="UnifiedPushSettingsFragment__status_summary_linked_device_error">Ní féidir an gléas nasctha a chruthú</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Cumraigh UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Chun UnifiedPush a úsáid, teastaíonn rochtain uait ar fhreastalaí MollySocket chun do chuntas Signal a nascadh.\n\nTosaigh tríd an gcód QR a sholáthraíonn do fhreastalaí a scanadh.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_uuid">Dhiúltaigh an freastalaí MollySocket do chuntas. Seiceáil na UUIDanna ceadaithe i gcumraíocht an fhreastalaí.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_device_limit_hit">Tá an teorainn de %d gléas nasctha sroichte agat. Chun do fhreastalaí MollySocket a nascadh, bain gléas ar dtús.</string>
     <string name="UnifiedPushNotificationBuilder__this_is_a_test_notification">Is fógra tástála é seo ón bhfreastalaí MollySocket.</string>
@@ -128,9 +110,6 @@
     <string name="app_icon_label_moon">Gealach</string>
     <string name="app_icon_label_music">Ceol</string>
     <string name="preferences__follow_system">Córas leantach</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Tá an leagan de sheirbhísí Google Play atá suiteáilte ar an ngléas seo as dáta.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Tá Seirbhísí Google Play á nuashonrú, nó níl aon fháil orthu faoi láthair. Bain triail eile as.</string>
     <string name="please_wait">Fan le do thoil…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Cuir in iúl nuair…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Cóipeáil nó comhroinn nasc ainm úsáideora</string>
 </resources>

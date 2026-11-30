@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly பூட்டப்பட்டுள்ளது</string>
-    <string name="preferences__include_beta_updates">பீட்டா புதுப்பிப்புகளைச் சேர்க்கவும்</string>
     <string name="preferences__map_satellite">செயற்கைக் கோள்</string>
     <string name="preferences_network__online">ஆன்லைனில்</string>
     <string name="RegistrationActivity_device_name_description">சாதன பெயர்</string>
@@ -14,16 +13,13 @@
     <string name="NetworkPreferenceFragment_the_host_you_typed_is_not_valid">நீங்கள் தட்டச்சு செய்த புரவலன் செல்லுபடியாகாது</string>
     <string name="DeviceAddFragment__link_without_scanning">ச்கேன் செய்யாமல் இணைக்கவும்</string>
     <string name="BackupsPreferenceFragment__change_schedule">அட்டவணையை மாற்றவும்</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">பூட்டப்பட்டிருக்கும் போது புதிய செயல்பாடு</string>
     <string name="BioTextPreference_no_linked_devices">இணைக்கப்பட்ட சாதனங்கள் இல்லை</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">பயன்பாடு பூட்டப்படும்போது செய்திகள் அல்லது தவறவிட்ட அழைப்புகளுக்கான அறிவிப்புகளைப் பெறுங்கள்.</string>
     <string name="ChangePassphraseDialogFragment_generating_keys_this_may_take_a_while">விசைகளை உருவாக்குதல். இதற்கு சிறிது நேரம் ஆகலாம்…</string>
     <string name="ConversationSettingsFragment__add_to_your_phones_contacts">உங்கள் சாதன தொடர்புகளில் சேர்க்கவும்</string>
     <string name="BackupsPreferenceFragment__schedule">அட்டவணை</string>
     <string name="arrays__daily">நாள்தோறும்</string>
     <string name="arrays__weekly">வாராந்திர</string>
     <string name="preferences__passphrase_changed">கடவுச்சொல் மாறியது</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">புதிய வெளியீடுகளை அவ்வப்போது சரிபார்த்து அவற்றை நிறுவச் சொல்லுங்கள்</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">மோலியைத் திறக்க பாச்ஃபிரேச் வேண்டுமா?</string>
     <string name="PassphraseCreateActivity_turn_on_database_encryption">தரவுத்தள குறியாக்கத்தை இயக்கவும்</string>
     <string name="NetworkPreferenceFragment_missing_orbot_app">ஆர்போட் பயன்பாடு இல்லை</string>
@@ -32,8 +28,6 @@
     <string name="ApplicationPreferencesActivity_network_summary">பதிலாள் %1$s</string>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">உங்கள் ஆதரவுடன் மோலியை நாங்கள் பராமரிக்கிறோம்! திறந்த கூட்டத்தில் நன்கொடை அளிப்பதைக் கவனியுங்கள்.</string>
     <string name="RegistrationActivity_link_device">இருக்கும் சாதனத்துடன் இணைக்கவும்</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">ஒருங்கிணைந்த புசை உள்ளமைக்கவும்</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">மோலிச்கே சேவையகம்</string>
     <string name="UnifiedPushSettingsFragment__none_available">எதுவும் கிடைக்கவில்லை</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">விநியோகச்தர் பயன்பாடு</string>
     <string name="UnifiedPushSettingsFragment__status">நிலை</string>
@@ -61,16 +55,11 @@
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">மோலி இயங்கும் பிற ஆண்ட்ராய்டு சாதனங்களுடனும், டெச்க்டாப்புகள் மற்றும் இயங்கும் சிக்னலுடனும் இணைவதை மோலி ஆதரிக்கிறார்.</string>
     <string name="IncomingMessageObserver_websocket_service">வெப்சாக்கெட் பணி</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s சமிக்ஞையுடன் பதிவு செய்யப்படவில்லை</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">மன்னிக்கவும், இந்த அம்சத்திற்கு FCM அல்லது UNIFIDEPUSH வழியாக வழங்கப்படும் புச் அறிவிப்புகள் தேவை, அவை தற்போது கிடைக்கவில்லை.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">கடைசியாக சரிபார்க்கப்பட்டது: %s</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">மற்றொரு சாதனத்தில் மோலியைப் பயன்படுத்தவும். உங்கள் செய்திகள் உங்கள் இணைக்கப்பட்ட சாதனங்களுடன் ஒத்திசைக்கப்படும்.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">மற்றொரு சாதனத்தில் மோலி</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">ஆண்ட்ராய்டு சாதனங்களுக்கு: மோலியை நிறுவ %s ஐப் பார்வையிடவும்.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">விளையாட்டு சேவைகளில் பதிவு செய்ய முடியவில்லை</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">அமைப்புகள்&gt; அறிவிப்புகளில் மாற்று புச் சேவைக்கு மாறவும் அல்லது விளையாட்டு சேவைகளுடன் சிக்கலை சரிசெய்யவும்.</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">புச் அறிவிப்புகளுக்கு பதிவு செய்யும் போது பிழை ஏற்பட்டது. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">கூகிள் பிளே சேவைகள் நிறுவப்பட்டு இயக்கப்பட்டதா என்பதை சரிபார்க்கவும் அல்லது மாற்று புச் சேவைக்கு மாறவும்.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">அறிவிப்புகளை அழுத்தவும்</string>
     <string name="UnifiedPushSettingsFragment__status_summary_air_gapped_pending">மோலிசாக்கெட் சேவையகத்திலிருந்து உறுதிப்படுத்த காத்திருக்கிறது</string>
     <string name="UnifiedPushSettingsFragment__status_summary_forbidden_uuid">கணக்கு ஐடி சேவையகத்தால் மறுக்கப்படுகிறது</string>
     <string name="UnifiedPushSettingsFragment__status_summary_missing_endpoint">ஒருங்கிணைந்த புச் விநியோகச்தர் பதிலுக்காக காத்திருக்கிறது</string>
@@ -79,9 +68,6 @@
     <string name="UnifiedPushSettingsFragment__status_summary_distributor_not_selected">விநியோகச்தர் பயன்பாடு எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_device_limit_hit">%d இணைக்கப்பட்ட சாதனங்களின் வரம்பை நீங்கள் அடைந்துவிட்டீர்கள். உங்கள் மோல்சாக்கெட் சேவையகத்தை இணைக்க, முதலில் ஒரு சாதனத்தை அகற்றவும்.</string>
     <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">உங்கள் ஒருங்கிணைந்த புச் இறுதிப்புள்ளி மாறிவிட்டது. உங்கள் இணைப்பை மோலிசாக்கெட்டில் புதுப்பிக்க வேண்டும்.</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">புச் அறிவிப்புகளுக்கு உங்களுக்கு விருப்பமான சேவையைத் தேர்ந்தெடுக்கவும். கிடைக்கவில்லை என்றால், அறிவிப்புகள் வழங்கப்படுவதை உறுதிசெய்ய பயன்பாடு தானாகவே வெப்சாக்கெட்டைப் பயன்படுத்தும்.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">விநியோக பணி</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UNIFICEPUSH ஐப் பயன்படுத்த, உங்கள் சமிக்ஞை கணக்கை இணைக்க மோல்சாக்கெட் சேவையகத்திற்கு அணுகல் தேவை.\n\n உங்கள் சேவையகத்தால் வழங்கப்பட்ட QR குறியீட்டை ச்கேன் செய்வதன் மூலம் தொடங்கவும்.</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">இடைநிலைப்பலகைக்கு நகலெடுக்க தட்டவும்</string>
     <string name="UnifiedPushSettingsFragment__server_parameters">சேவையக அளவுருக்கள்</string>
     <string name="UnifiedPushSettingsFragment__account_id">கணக்கு ஐடி</string>
@@ -96,8 +82,6 @@
     <string name="arrays__on_inactivity_timeout">உங்கள் சாதனத்தைத் திறக்காமல் ஒரு குறிப்பிட்ட நேரம் சென்றால்</string>
     <string name="arrays__none">எதுவுமில்லை</string>
     <string name="arrays__tor_via_orbot">ஆர்போட் வழியாக டோர்</string>
-    <string name="preferences__autoupdate_molly">தானாக புதுப்பித்தல் மோலி</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">பீட்டா பதிப்புகள் சோதனை நோக்கங்களுக்காக வடிவமைக்கப்பட்டுள்ளன மற்றும் பிழைகள் இருக்கலாம்</string>
     <string name="preferences__map_normal">சாதாரண</string>
     <string name="preferences__map_hybrid">கலப்பினம்</string>
     <string name="preferences__map_terrain">பரப்புக்கூறு</string>
@@ -114,20 +98,15 @@
     <string name="BackupsPreferenceFragment__number_of_backups_to_retain">தக்கவைக்க காப்புப்பிரதிகளின் எண்ணிக்கை</string>
     <string name="MessageRetrievalService_ready_to_receive_messages">செய்திகளைப் பெற தயாராக உள்ளது</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">உங்கள் சாதனத்திற்கு QR குறியீட்டை ச்கேன் செய்ய முடியாவிட்டால், QR குறியீட்டில் குறியிடப்பட்ட இணைப்பை கைமுறையாக உள்ளிடலாம்.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">புதுப்பிப்புகளுக்கு, உங்கள் ஆப் ச்டோரை சரிபார்க்கவும். இந்த பதிப்பில் பயன்பாட்டில் உள்ள புதுப்பிப்பாளர் இல்லை.</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">உங்கள் சாதனம் காத்திருப்புடன் இருந்தாலும் கூட, சரியான நேரத்தில் அறிவிப்புகளை வழங்க மோலியை அனுமதிக்கவும்.</string>
     <string name="DozeReminder_disable_battery_restrictions">பேட்டரி கட்டுப்பாடுகளை முடக்கு</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">மோலியைப் பயன்படுத்துவது உண்மையில் நீங்கள் தான் என்பதை உறுதிப்படுத்தவும்</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">புதுப்பிப்புகள் கிடைக்கும்போது உங்களுக்கு அறிவிக்கப்படும்</string>
     <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">உங்கள் தரவை உள்நாட்டில் குறியாக்கப் பயன்படும் கடவுச்சொற்றொடரைத் தேர்வுசெய்க.\n\n இது ஒரு வலுவான கடவுச்சொற்றாக இருக்க வேண்டும்.</string>
     <string name="app_icon_label_zen">சென்</string>
     <string name="app_icon_label_moon">சந்திரன்</string>
     <string name="app_icon_label_music">இசை</string>
     <string name="preferences__follow_system">அமைப்பைப் பின்தொடரவும்</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">இந்தச் சாதனத்தில் Google Play சேவைகளின் நிறுவப்பட்ட பதிப்பு காலாவதியானது.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play சேவைகள் புதுப்பித்தல் அல்லது தற்காலிகமாக கிடைக்கவில்லை. தயவு செய்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="please_wait">தயவுசெய்து காத்திருங்கள்…</string>
-    <string name="NotificationsSettingsFragment__notify_when">எப்போது அறிவிக்கவும்…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">ஒரு பயனர் பெயர் இணைப்பை நகலெடுக்கவும் அல்லது பகிரவும்</string>
 </resources>

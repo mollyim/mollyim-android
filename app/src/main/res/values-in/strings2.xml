@@ -31,9 +31,6 @@
     <string name="preferences__map_normal">Normal</string>
     <string name="arrays__tor_via_orbot">Tor melalui Orbot</string>
     <string name="arrays__none">Tidak ada</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Periksa rilis baru secara berkala dan minta untuk menginstalnya</string>
-    <string name="preferences__autoupdate_molly">Pembaruan otomatis Molly</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Versi beta dimaksudkan untuk tujuan pengujian dan mungkin mengandung bug</string>
     <string name="preferences_network__connecting">Menghubungkan…</string>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">Kami memelihara Molly dengan dukungan Anda! Pertimbangkan untuk berdonasi di Open Collective.</string>
     <string name="preferences_network__check_connection">Periksa koneksi</string>
@@ -47,17 +44,14 @@
     <string name="BackupsPreferenceFragment__change_schedule">Ganti jadwal</string>
     <string name="BackupsPreferenceFragment__number_of_backups_to_retain">Jumlah cadangan yang harus dipertahankan</string>
     <string name="MessageRetrievalService_ready_to_receive_messages">Siap menerima pesan</string>
-    <string name="preferences__include_beta_updates">Sertakan pembaruan beta</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Jika perangkat Anda tidak dapat memindai kode QR, Anda dapat memasukkan tautan secara manual yang dikodekan dalam kode QR.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Periksa pembaruan secara otomatis?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Periksa pembaruan</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Hapus dan menonaktifkan log debug?</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly terkunci</string>
     <string name="app_icon_label_zen">Zen</string>
     <string name="app_icon_label_moon">Bulan</string>
     <string name="app_icon_label_music">Musik</string>
     <string name="preferences__follow_system">Ikuti sistem</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Untuk pembaruan, silakan periksa app store Anda. Versi ini tidak menyertakan pembaru dalam aplikasi.</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Izinkan Molly mengirim notifikasi tepat waktu, bahkan saat perangkat Anda dalam mode siaga.</string>
     <string name="DozeReminder_disable_battery_restrictions">Nonaktifkan pembatasan baterai</string>
     <string name="BiometricDialogFragment__biometric_verification">Verifikasi biometrik</string>
@@ -72,10 +66,6 @@
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">d</string>
     <string name="RegistrationActivity_link_device">Tautkan ke perangkat yang sudah ada</string>
     <string name="RegistrationActivity_device_name_description">Nama perangkat</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Aktivitas baru saat terkunci</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Terima notifikasi untuk pesan atau panggilan tak terjawab saat aplikasi terkunci.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Maaf, fitur ini memerlukan notifikasi push yang dikirim melalui FCM atau UnifiedPush, yang saat ini tidak tersedia.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Terakhir diperiksa: %s</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Gunakan Molly di perangkat lain. Pesan Anda akan disinkronkan ke perangkat tertaut Anda.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Molly di perangkat lain</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Pesan tetap privat di semua perangkat tertaut.</string>
@@ -84,15 +74,6 @@
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Untuk perangkat Android: Kunjungi %s untuk menginstal Molly.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Tidak dapat mendaftar dengan Play Services</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Beralihlah ke layanan push alternatif di Pengaturan &gt; Notifikasi atau perbaiki masalah pada Play Services.</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Terjadi kesalahan saat mendaftar untuk notifikasi push. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Harap periksa apakah Google Play Services terpasang dan diaktifkan, atau beralih ke layanan push alternatif.</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Versi Google Play services yang terpasang di perangkat ini sudah usang.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Notifikasi push</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Pilih layanan pilihan Anda untuk notifikasi push. Jika tidak tersedia, aplikasi akan secara otomatis menggunakan WebSocket untuk memastikan notifikasi tetap dikirim.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Layanan pengiriman</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfigurasikan UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Untuk menggunakan UnifiedPush, Anda memerlukan akses ke server MollySocket untuk menautkan akun Signal Anda.\n\nMulailah dengan memindai kode QR yang disediakan oleh server Anda.</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Server MollySocket</string>
     <string name="UnifiedPushSettingsFragment__none_available">Tidak ada yang tersedia</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Aplikasi distributor</string>
     <string name="UnifiedPushSettingsFragment__status">Status</string>
@@ -126,8 +107,6 @@
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Terjadi kesalahan jaringan. Silakan coba lagi.</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server">Server MollySocket</string>
     <string name="UnifiedPushSettingsFragment__mollysocket_server_air_gapped">Air-gapped</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services diperbarui atau untuk sementara tidak tersedia. Silahkan coba lagi.</string>
     <string name="please_wait">Tunggu sebentar…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Beritahukan ketika …</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Salin atau bagikan tautan nama pengguna</string>
 </resources>

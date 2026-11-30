@@ -3,6 +3,14 @@ package org.thoughtcrime.securesms.keyvalue
 import android.content.Context
 import org.signal.appsettings.usernamelinks.UsernameQrCodeColorScheme
 import org.signal.core.util.logging.Log
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.LegacySharedPrefs
+import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
+import org.signal.storage.keyvalue.integerValue
+import org.signal.storage.keyvalue.longValue
+import org.signal.storage.keyvalue.nullableBlobValue
+import org.signal.storage.keyvalue.protoValue
 import org.thoughtcrime.securesms.database.model.databaseprotos.PendingChangeNumberMetadata
 import org.thoughtcrime.securesms.jobmanager.impl.ChangeNumberConstraintObserver
 import org.thoughtcrime.securesms.jobmanager.impl.SealedSenderConstraint
@@ -44,6 +52,7 @@ class MiscellaneousValues internal constructor(store: KeyValueStore, context: Co
     private const val LEAST_ACTIVE_LINKED_DEVICE = "misc.linked_device.least_active"
     private const val NEXT_DATABASE_ANALYSIS_TIME = "misc.next_database_analysis_time"
     private const val LAST_NETWORK_RESET_TIME = "misc.last_network_reset_time"
+    private const val LAST_PROCESS_EXIT_TIMESTAMP_SEEN = "misc.last_process_exit_timestamp_seen"
     private const val NEW_LINKED_DEVICE_ID = "misc.new_linked_device_id"
     private const val NEW_LINKED_DEVICE_CREATED_TIME = "misc.new_linked_device_created_time"
     private const val STARTED_QUOTE_THUMBNAIL_MIGRATION = "misc.started_quote_thumbnail_migration"
@@ -129,9 +138,10 @@ class MiscellaneousValues internal constructor(store: KeyValueStore, context: Co
     putBoolean(STARTED_QUOTE_THUMBNAIL_MIGRATION, true)
   }
 
-  public override fun getKeysToIncludeInBackup(): List<String> {
-    return listOf(STARTED_QUOTE_THUMBNAIL_MIGRATION)
-  }
+  override val keysToIncludeInBackup: List<String>
+    get() {
+      return listOf(STARTED_QUOTE_THUMBNAIL_MIGRATION)
+    }
 
   /**
    * Represents the last time a _full_ prekey refreshed finished. That means signed+one-time prekeys for both ACI and PNI.
@@ -355,6 +365,9 @@ class MiscellaneousValues internal constructor(store: KeyValueStore, context: Co
   var nextDatabaseAnalysisTime: Long by longValue(NEXT_DATABASE_ANALYSIS_TIME, 0)
 
   var lastNetworkResetDueToStreamResets: Long by longValue(LAST_NETWORK_RESET_TIME, 0L)
+
+  /** The timestamp of the newest process exit we have already logged, so each exit is only reported once. */
+  var lastProcessExitTimestampSeen: Long by longValue(LAST_PROCESS_EXIT_TIMESTAMP_SEEN, 0)
 
   /**
    * The device id of the device that was recently linked

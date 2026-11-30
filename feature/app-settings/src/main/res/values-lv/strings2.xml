@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Aizslēgt piekļuvi Molly ar pirkstu nospiedumu vai sejas atpazīšanu</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Šajā ierīcē nav pieejamas biometriskās iespējas</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Lūgums vispirms iestatīt savu biometrisko informāciju Android iestatījumos</string>
+    <string name="preferences__include_beta_updates">Iekļaut beta atjauninājumus</string>
+    <string name="preferences__autoupdate_molly">Automātiski atjaunināt Molly</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Laiku pa laikam pārbaudīt jaunu laidienu pieejamību un vaicāt uzstādīt tos</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta versijas ir paredzētas pārbaudīšanai, un tajās var būt kļūdas</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Diemžēl šai iespējai ir nepieciešami pašpiegādes paziņojumi, kas tiek piegādāti ar FCM vai UnifiedPush, kas pašlaik nav pieejami.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Jauna darbība, kamēr aizslēgta</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Saņemt paziņojumus par ziņojumiem vai neatbildētiem zvaniem, kad lietotne ir aizslēgta.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Pārbaudīt, vai ir atjauninājumi</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Lai saņemtu atjauninājumus, lūgums pārbaudīt lietotņu veikalu. Šajā versijā nav iekļauts lietotnes atjauninātājs.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Pēdējoreiz pārbaudīts: %s</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Pašpiegādes paziņojumi</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Jāatlasa vēlamais pašpiegādes paziņojumu pakalpojums. Ja nav pieejams, lietotne automātiski izmantos Websocket, lai nodrošinātu, ka paziņojumi tiek piegādāti.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Piegādes pakalpojums</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Atgadījās kļūda, kamēr notika reģistrēšanās pašpiegādes paziņojumiem. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Lūgums pārbaudīt, vai Google Play pakalpojumi ir uzstādīti un iespējoti, vai pārslēgties uz citu pašpiegādes pakalpojumu.</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfigurēt UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Lai izmantotu UnifiedPush, nepieciešama piekļuve MollySocket serverim, lai sasaistītu Signal kontu.\n\nJāuzsāk ar kvadrātkoda, kuru sniedz serveris, nolasīšanu.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket serveris</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Šajā ierīcē uzstādīto Google Play pakalpojumu versija ir novecojusi.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play pakalpojumi tiek aktualizēti vai īslaicīgi nav pieejami. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Paziņot, kad…</string>
 </resources>

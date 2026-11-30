@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">连接服务器出错！</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">PIN 对于注册锁定是必需的。如需禁用 PIN，请先禁用注册锁定。</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PIN 已创建。</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">已禁用 PIN。</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">记下付款恢复短语</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">记下短语</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">在禁用 PIN 码之前，务必记下付款恢复短语，确保可恢复您的付款帐户。</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">创建新的恢复密钥</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">在禁用密码之前，您必须创建和记录一个新的恢复密钥。</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">创建密钥</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -368,8 +356,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$s删除了此消息</string>
     <string name="ConversationItem_you_deleted_this_message">您删除了此消息</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">要对所有人删除？</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">管理员%1$s删除了此消息</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -519,6 +505,8 @@
     <string name="ConversationFragment_deleting_messages">正在删除消息…</string>
     <string name="ConversationFragment_delete_for_me">对我删除</string>
     <string name="ConversationFragment_delete_for_everyone">对每个人删除</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">已为我删除</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="other">删除已选消息？</item>
@@ -1190,6 +1178,14 @@
     <plurals name="GroupsV1MigrationSuggestionsDialog_cannot_add_members">
         <item quantity="other">无法添加成员。</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"The app language %1$s is ready to use. Restart Signal to switch to it."</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">重启</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">稍后再说</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">离开群组？</string>
@@ -2837,28 +2833,15 @@
     <string name="KeyCachingService_lock">锁定 Molly</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">您</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">不支持的媒体类型</string>
-    <string name="MediaPreviewActivity_draft">草稿</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">删除消息？</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">这将永久删除该消息。</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s 至 %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">您发送给%1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s发送给您</string>
     <string name="MediaPreviewActivity_media_no_longer_available">媒体已失效。</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">无法播放媒体。</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">查找消息时出错。</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">未找到可分享此媒体的应用。</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">关闭</string>
     <string name="MediaPreviewFragment_edit_media_error">媒体错误</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">删除消息时出错，消息可能仍然存在。</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">查看更多</string>
     <string name="MediaPreviewFragment_share">分享</string>
 
     <!-- MessageNotifier -->
@@ -3579,16 +3562,9 @@
     <string name="arrays__enabled">启用</string>
     <string name="arrays__disabled">禁用</string>
 
-    <string name="arrays__name_and_message">名字和消息</string>
-    <string name="arrays__name_only">仅名字</string>
-    <string name="arrays__no_name_or_message">无名字或消息</string>
 
 
 
-    <string name="arrays__default">默认</string>
-    <string name="arrays__high">高</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">最大</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3596,7 +3572,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">Gemini 等 AI 助手应用可以扫描您的 Signal 内容。为阻止扫描，屏幕安全功能已开启。此功能还会阻止屏幕截图操作。</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">屏幕安全功能已启用</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3604,137 +3580,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">要关闭屏幕安全功能吗？</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">关闭此功能可能会允许 Google Gemini 等 AI 助手扫描 Signal 的内容，并将这些内容用于可能无法保障隐私的功能。</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">关闭</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">屏幕安全功能已关闭</string>
     <string name="preferences__notifications">通知</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">启用通知</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">通话通知</string>
-    <string name="preferences__led_color">LED 颜色</string>
     <string name="preferences__led_color_unknown">未知</string>
-    <string name="preferences__pref_led_blink_title">LED 闪烁模式</string>
-    <string name="preferences__customize">自定义</string>
-    <string name="preferences__change_sound_and_vibration">更改音效和振动模式</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">声音</string>
     <string name="preferences__silent">无提示</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">默认</string>
-    <string name="preferences__repeat_alerts">通知重复</string>
-    <string name="preferences__never">永不</string>
-    <string name="preferences__one_time">一次</string>
-    <string name="preferences__two_times">两次</string>
-    <string name="preferences__three_times">三次</string>
-    <string name="preferences__five_times">五次</string>
-    <string name="preferences__ten_times">十次</string>
-    <string name="preferences__vibrate">振动</string>
-    <string name="preferences__green">绿色</string>
-    <string name="preferences__red">红色</string>
-    <string name="preferences__blue">蓝色</string>
-    <string name="preferences__orange">橙色</string>
-    <string name="preferences__cyan">蓝绿色</string>
-    <string name="preferences__magenta">洋红色</string>
-    <string name="preferences__white">白色</string>
-    <string name="preferences__fast">快速</string>
-    <string name="preferences__normal">正常</string>
-    <string name="preferences__slow">缓慢</string>
-    <string name="preferences__advanced">高级</string>
     <string name="preferences__donate_to_signal">捐款给 Molly</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">动态</string>
-    <string name="preferences__storage">存储</string>
     <string name="preferences__payments">付款</string>
-    <string name="preferences__conversation_length_limit">聊天中的最大消息数量</string>
-    <string name="preferences__keep_messages">保留消息</string>
     <string name="preferences__linked_devices">已关联设备</string>
-    <string name="preferences__disable_pin">禁用 PIN 码</string>
-    <string name="preferences__enable_pin">启用 PIN 码</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">如果禁用 PIN 码，重新注册 Signal 时全部数据将丢失，除非使用手动备份并还原。PIN 码禁用时，无法启用注册锁定。</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN 用于加密 Signal 存储的信息，这样只有你可以访问。重装之后，可还原你的个人资料、设置和联系人。打开 Signal 无需使用 PIN。</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">高级 PIN 设置</string>
     <string name="preferences__submit_debug_log">提交调试日志</string>
-    <string name="preferences_storage__storage_usage">存储使用量</string>
-    <string name="preferences_storage__photos">图片</string>
-    <string name="preferences_storage__videos">视频</string>
-    <string name="preferences_storage__files">文件</string>
-    <string name="preferences_storage__audio">音频</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">消息</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">贴纸</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">其他</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">正在计算…</string>
-    <string name="preferences_storage__review_storage">查看存储</string>
-    <string name="preferences_storage__delete_older_messages">删除更早消息？</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">要删除消息历史？</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">这将从您的设备中永久删除所有早于 %1$s的消息记录和媒体文件。</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="other">这将永久删减所有聊天，使之仅保留最近 %1$s 条消息。</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">这将从您的设备中永久删除所有消息记录和媒体文件。</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">这将会从此设备和任何已链接设备上永久删除所有消息历史记录和媒体。</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">您确定要删除所有消息记录吗？</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">所有消息记录将会被永久删除。此操作无法撤销。</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">所有设备上的所有消息历史记录将会被永久删除。此操作无法撤销。</string>
-    <string name="preferences_storage__delete_all_now">马上删除所有</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">永久</string>
-    <string name="preferences_storage__one_year">1 年</string>
-    <string name="preferences_storage__six_months">6 个月</string>
-    <string name="preferences_storage__thirty_days">30 天</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">无</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="other">%1$s 条消息</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">自定义</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">通过 Signal 服务器中转全部通话，避免向联系人显示 IP 地址。启用该选项会降低通话质量。</string>
-    <string name="preferences_advanced__always_relay_calls">总是转发通话</string>
-    <string name="preferences_notifications__in_chat_sounds">聊天音效</string>
-    <string name="preferences_notifications__show">显示</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">静音时</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">回应通知</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">有人回应您发送的消息时通知您</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">未读提醒</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">当静音聊天中有未读消息时偶尔通知您</string>
-    <string name="preferences_notifications__ringtone">铃声</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">优先级</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">针对通知延迟的疑难解答</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">审查规避</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">审查规避</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">若启用，Molly 会尝试规避审查。除非 Molly 在您所在地受到审查，否则不要打开该功能。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">已根据您的手机号码启动审查规避。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">您已手动禁用了审查规避功能</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">不需要规避审查；您已连接上了 Signal 服务。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">审查规避只能在联网时启动。</string>
-    <string name="preferences_communication__category_sealed_sender">密封发送人</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">允许来自任何人</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">对于非联系人和未与其分享个人资料的其他人，启用传入消息的密封发送人功能。</string>
     <string name="preferences_proxy_address">代理地址</string>
     <string name="preferences_only_use_a_proxy_if">仅在无法通过移动数据或 Wi-Fi 连接 Signal 时，使用代理。</string>
     <string name="preferences_share">分享</string>
@@ -3748,10 +3610,6 @@
     <string name="preferences_success">成功</string>
     <string name="preferences_failed_to_connect">无法连接</string>
     <string name="preferences_enter_proxy_address">请输入代理地址</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">自动密钥验证</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">如果启用此功能，Molly 会尝试自动验证一对一聊天加密。</string>
 
 
     <!-- Internal only preferences -->
@@ -4130,11 +3988,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">了解详情</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">保存</string>
-    <string name="media_preview__edit_title">编辑</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">媒体预览</string>
@@ -4256,6 +4109,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">正在进行 Molly 群组通话</string>
 
     <string name="CallNotificationBuilder_connecting">正在连接…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">打开 Signal</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">To answer this call, allow Signal access to your microphone.</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">The other person can\'t hear you until you open Signal.</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">备份密码</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">备份将保存至外部存储，并使用以下密码加密。备份还原时需使用该密码。</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">为了还原备份，必须提供密码。</string>
@@ -4301,8 +4160,6 @@
     <string name="BackupUtil_never">永不</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">未知</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">无法启用注册锁。</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">无法禁用注册锁。</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">必须输入注册锁定 PIN</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">您的密码必须是由至少%1$d位数字或字母组成</string>
     <string name="RegistrationActivity_too_many_attempts">尝试次数过多</string>
@@ -4963,45 +4820,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">完成</string>
 
-    <string name="NotificationsSettingsFragment__calls">通话</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">声音</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">联系人加入 Signal</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">当手机通讯录中的联系人加入 Signal 时通知您</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">重置通知设置</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">将通知设置重置为默认，包括针对聊天的自定义设置</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">要将所有聊天的全部通知设置重置为默认吗？</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">重置</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">通知配置</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">创建通知配置，仅接收您选择的用户和群组的通知。</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">静音时</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">通话</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">当静音聊天中有人发起通话时响铃或通知您。</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">提及我</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">当您在静音聊天中被提及时通知您。</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">回复</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">当有人在静音聊天中回复您的消息时通知您。</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">当此聊天处于静音状态且有人发起通话时响铃或通知您。</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">当此聊天处于静音状态且您被提及时通知您。</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">当此聊天处于静音状态且有人回复您的消息时通知您。</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">当此聊天处于静音状态且有未读消息时偶尔通知您。</string>
 
@@ -5018,22 +4845,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">显示状态图标</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">当使用密封发送人送达消息时，在详情中显示图标。</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">如果启用，由您开启的新聊天，收发的新消息将在查看之后消失。</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">如果启用，该聊天中收发的新消息将在查看之后消失。</string>
-    <string name="ExpireTimerSettingsFragment__off">关</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4 周</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1 周</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1 天</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8 小时</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1 小时</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5分钟</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30秒</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">自定义时间</string>
-    <string name="ExpireTimerSettingsFragment__save">保存</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5083,12 +4895,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">成为定期捐款人</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">搜索表情符号</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">返回表情符号</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">清除搜索条目</string>
     <string name="KeyboardPagerFragment_search_giphy">搜索 GIPHY</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">未知铃声</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5196,6 +5004,8 @@
     <string name="NewConversationActivity__video_call">视频通话</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">删除</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">隐藏</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">屏蔽</string>
     <!-- Dialog title when removing a contact -->
@@ -5204,6 +5014,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">您在搜索时将不会看到此用户。如果对方在日后给您发送消息，您将会收到消息请求。</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">已移除%1$s</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">Hide %1$s?</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">This person won\'t appear in your contact list and search. If they message you in the future, you\'ll receive a message request. You can manage people you\'ve hidden in settings.</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$s has been hidden</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">已屏蔽%1$s</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5255,6 +5071,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">选择一种颜色</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">颜色 %1$d/%2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">分享</string>
@@ -5629,8 +5449,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">被提及时均通知</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">添加</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">创建通知配置，仅接收/接听您感兴趣的用户和群组的通知和通话。</string>
@@ -5706,12 +5524,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">开启到 %1$s</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">无法打开选择器。</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">如要启用通知，Molly 需要获得显示通知的权限。</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">开启</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">这是 Signal 的官方且唯一聊天号</string>
@@ -6968,28 +6780,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">我们将会在一周后再次询问您。</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">验证您的双重身份验证方式</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">我们会不时要求您验证双重验证方式，确保其设置仍然正确。</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">验证</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">稍后再说</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">感谢确认您的身份验证器应用。</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">感谢确认您的通行密钥。</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">验证您的 Signal Login</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">我们会不时要求您验证登录信息，确保您仍记得这些信息。</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">验证</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">稍后再说</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">感谢确认您的 Signal Login。</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">要开启全屏通知吗？</string>
@@ -7307,34 +7119,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">了解详情</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">您无法订阅 Signal 安全备份，因为您的手机不支持 Google Play 服务。请联系手机制造商寻求帮助。</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">聊天限制</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">删除消息历史</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">早于选定时间的消息将会被永久删除。</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">超过选定长度的消息将会被永久删除。</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">对已链接设备应用限制</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">启用后，已链接设备上的消息也会被聊天限制功能删除。</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Molly 存储</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">优化 Molly 存储</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">不使用的媒体将会被卸载，但您可以随时从备份中下载这些媒体。</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">存储优化功能仅在 Signal 安全备份付费套餐中可用。您的备份套餐仍在处理中，目前尚未生效。请稍后重试。</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">媒体将会从您设备的本地备份中移除</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">开启“优化 Molly 存储”将会从您的设备上卸载旧媒体。您可以随时重新下载这些媒体。此操作还会将旧媒体从您设备的本地备份中移除。</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">开启</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -7972,6 +7756,8 @@
     <string name="MainToolbar__notification_profile_content_description">通知配置</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">代理</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">捐款</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

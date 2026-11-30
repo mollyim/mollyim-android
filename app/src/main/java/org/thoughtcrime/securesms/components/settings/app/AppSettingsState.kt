@@ -3,7 +3,7 @@ package org.thoughtcrime.securesms.components.settings.app
 import androidx.compose.runtime.Immutable
 import org.signal.appsettings.home.BackupFailureState
 import org.thoughtcrime.securesms.BuildConfig
-import org.thoughtcrime.securesms.util.RemoteConfig
+import org.signal.remoteconfig.RemoteConfig
 
 @Immutable
 data class AppSettingsState(

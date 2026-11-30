@@ -3,14 +3,9 @@ package org.thoughtcrime.securesms.components.settings.app
 import android.os.Bundle
 import android.view.View
 import androidx.compose.runtime.Composable
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
-import org.signal.appsettings.routes.AppSettingsNavigationEvent
 import org.signal.appsettings.routes.AppSettingsRoute
-import org.signal.appsettings.routes.AppSettingsRouter
 import org.signal.core.ui.compose.ComposeFragment
-import org.signal.core.util.collectFlowOnViewLifecycle
 import org.signal.registration.RegistrationDependencies
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.settings.app.subscription.completed.InAppPaymentsBottomSheetDelegate
@@ -22,18 +17,14 @@ import org.thoughtcrime.securesms.util.navigation.safeNavigate
  */
 class AppSettingsFragment : ComposeFragment() {
 
-  private val appSettingsRouter by viewModels<AppSettingsRouter>()
+  private val appSettingsRouter by appSettingsRouter(
+    onNavigateBack = { requireActivity().finishAfterTransition() },
+    onNavigateToScreen = ::navigateToScreen
+  )
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
     viewLifecycleOwner.lifecycle.addObserver(InAppPaymentsBottomSheetDelegate(childFragmentManager, viewLifecycleOwner))
-
-    collectFlowOnViewLifecycle(appSettingsRouter.events, Lifecycle.State.RESUMED) { event ->
-      when (event) {
-        AppSettingsNavigationEvent.NavigateBack -> requireActivity().finishAfterTransition()
-        is AppSettingsNavigationEvent.NavigateToScreen -> navigateToScreen(event.route)
-      }
-    }
   }
 
   @Composable
@@ -60,7 +51,7 @@ class AppSettingsFragment : ComposeFragment() {
       is AppSettingsRoute.NetworkRoute -> RegistrationDependencies.get().proxyConfigCallback?.invoke(requireContext())
       is AppSettingsRoute.DataAndStorageRoute.DataAndStorage -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_dataAndStorageSettingsFragment)
       is AppSettingsRoute.AppUpdates -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_appUpdatesSettingsFragment)
-      is AppSettingsRoute.HelpRoute.Settings -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_helpSettingsFragment)
+      AppSettingsRoute.HelpRoute.Settings -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_helpSettingsFragment)
       is AppSettingsRoute.Invite -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_inviteFragment)
       is AppSettingsRoute.LabsRoute.Labs -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_labsSettingsFragment)
       is AppSettingsRoute.InternalRoute.Internal -> findNavController().safeNavigate(R.id.action_appSettingsFragment_to_internalSettingsFragment)

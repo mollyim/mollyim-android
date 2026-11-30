@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lukitse pääsy Mollyyn sormenjäljellä tai kasvojentunnistuksella</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Ei biometrisiä ominaisuuksia saatavilla tällä laitteella</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Määritä biometriset tietosi ensin Android-asetuksissa</string>
+    <string name="preferences__include_beta_updates">Sisällytä beta-päivitykset</string>
+    <string name="preferences__autoupdate_molly">Päivitä Molly automaattisesti</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Tarkista säännöllisesti uudet julkaisut ja pyydä asentamaan ne</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta-versiot on tarkoitettu testaustarkoituksiin, ja ne voivat sisältää virheitä</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Tarkista päivitykset</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Valitettavasti tämä ominaisuus vaatii FCM:n tai UnifiedPush:n kautta toimitettuja työntöilmoituksia, jotka eivät ole tällä hetkellä saatavilla.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Tarkista päivitysten saatavuutta sovelluskaupastasi. Tämä versio ei sisällä sovelluksen sisäistä päivitysohjelmaa.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Uusi toiminta ollessa lukittuna</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Vastaanota ilmoituksia viesteistä tai vastaamattomista puheluista, kun sovellus on lukittu.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Viimeksi tarkistettu: %s</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Toimituspalvelu</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket-palvelin</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Työntöilmoituksiin rekisteröitymisessä tapahtui virhe. %s</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Valitse haluamasi palvelu työntöilmoituksia varten. Jos sitä ei ole saatavilla, sovellus käyttää automaattisesti WebSocketia varmistaakseen, että ilmoitukset toimitetaan.</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Tarkista, onko Google Play Palvelut asennettu ja otettu käyttöön, tai vaihda vaihtoehtoiseen työntöpalveluun.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Työntöilmoitukset</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Käyttääksesi UnifiedPushia, tarvitset pääsyn MollySocket-palvelimeen Signal-tilisi linkittämiseksi.\n\nAloita skannaamalla palvelimesi toimittama QR-koodi.</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Määritä UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Tälle laitteelle asennettu Google Play Palveluiden versio on vanhentunut.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play -palveluita päivitetään tai ne eivät ole käytettävissä. Yritä myöhemmin uudelleen.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Ilmoita minulle</string>
 </resources>

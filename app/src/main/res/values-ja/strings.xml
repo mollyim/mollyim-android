@@ -35,18 +35,6 @@
 
     <!-- ApplicationPreferencesActivity -->
     <string name="ApplicationPreferencesActivity_error_connecting_to_server">サーバ接続中にエラーが発生しました！</string>
-    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">登録ロックを使うにはPINが必要です。PINを無効にするには、まず登録ロックを無効にしてください。</string>
-    <string name="ApplicationPreferencesActivity_pin_created">PINを作成しました。</string>
-    <string name="ApplicationPreferencesActivity_pin_disabled">PINを無効にしました。</string>
-    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">決済機能リカバリーフレーズの保管</string>
-    <string name="ApplicationPreferencesActivity_record_phrase">フレーズを記録</string>
-    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">PINを無効にする前に、口座を回復するためのリカバリーフレーズを保管しなければなりません。</string>
-    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">新しいリカバリーキーを作成する</string>
-    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">PINを無効にする前に、新しい回復キーを作成・記録する必要があります。</string>
-    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
-    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">キーを作成</string>
 
     <!-- NumericKeyboardView -->
   <!-- Removed by excludeNonTranslatables <string name="NumericKeyboardView__1" translatable="false">1</string> -->
@@ -368,8 +356,6 @@
     <!-- Conversation message shown when someone deletes their own message. Placeholder is the name of the person. -->
     <string name="ConversationItem_s_deleted_this_message">%1$sがこのメッセージを消去しました</string>
     <string name="ConversationItem_you_deleted_this_message">メッセージを消去しました</string>
-    <!-- Tappable text shown on a locally-deleted message tombstone, prompting the user to promote it to a delete-for-everyone -->
-    <string name="ConversationItem_delete_for_everyone_question">全員に対して消去しますか？</string>
     <!-- Conversation message when a message has been deleted by an admin. The placeholder is the admin\'s name. -->
     <string name="ConversationItem_admin_s_deleted_this_message">管理者の%1$sがこのメッセージを消去しました</string>
     <!-- Dialog error message shown when user can\'t download a message from someone else due to a permanent failure (e.g., unable to decrypt), placeholder is other\'s name -->
@@ -519,6 +505,8 @@
     <string name="ConversationFragment_deleting_messages">メッセージを削除しています…</string>
     <string name="ConversationFragment_delete_for_me">自分の分だけ消去</string>
     <string name="ConversationFragment_delete_for_everyone">全員分を消去</string>
+    <!-- Snackbar text shown after the user deletes one or more messages only for themselves -->
+    <string name="ConversationFragment__deleted_for_me">自分の分だけ消去しました</string>
     <!-- Title of dialog confirming whether to delete the message -->
     <plurals name="ConversationFragment_delete_selected_title">
         <item quantity="other">選択したメッセージを消去しますか？</item>
@@ -1190,6 +1178,14 @@
     <plurals name="GroupsV1MigrationSuggestionsDialog_cannot_add_members">
         <item quantity="other">メンバーを追加できません。</item>
     </plurals>
+
+    <!-- LanguagePackReadyBanner -->
+    <!-- Banner shown after a language finished downloading in the background. %1$s is the language\'s name written in that language, for example "Deutsch". -->
+    <string name="LanguagePackReadyBanner__body">"アプリで、%1$sが使用できるようになりました。この言語に切り替えるには、Signalを再起動してください。"</string>
+    <!-- Button on the banner shown after a language finished downloading. Restarts the app so the language takes effect. -->
+    <string name="LanguagePackReadyBanner__restart">再起動</string>
+    <!-- Button on the banner shown after a language finished downloading. Hides the banner without restarting and applying the new language. -->
+    <string name="LanguagePackReadyBanner__not_now">今はしない</string>
 
     <!-- LeaveGroupDialog -->
     <string name="LeaveGroupDialog_leave_group">グループを抜けますか？</string>
@@ -2837,28 +2833,15 @@
     <string name="KeyCachingService_lock">Mollyをロック</string>
 
     <!-- MediaPreviewActivity -->
-    <string name="MediaPreviewActivity_you">あなた</string>
-    <string name="MediaPreviewActivity_unssuported_media_type">サポートされないメディアタイプ</string>
-    <string name="MediaPreviewActivity_draft">下書き</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_title">メッセージを消去しますか？</string>
-    <string name="MediaPreviewActivity_media_delete_confirmation_message">このメッセージを完全に消去します。</string>
-    <string name="MediaPreviewActivity_s_to_s">%1$s から %2$s</string>
-    <!-- All media preview title when viewing media send by you to another recipient (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_you_to_s">あなたから %1$s</string>
-    <!-- All media preview title when viewing media sent by another recipient to you (allows changing of \'You\' based on context) -->
-    <string name="MediaPreviewActivity_s_to_you">%1$s からあなた</string>
     <string name="MediaPreviewActivity_media_no_longer_available">メディアが存在しません。</string>
     <!-- Notifying the user that the device has encountered a technical issue and is unable to render a video. -->
     <string name="MediaPreviewActivity_unable_to_play_media">メディアを再生できません。</string>
     <!-- Toast shown when there is an error finding a media-based message -->
     <string name="MediaPreviewActivity_error_finding_message">メッセージ検索中にエラーが発生しました。</string>
     <string name="MediaPreviewActivity_cant_find_an_app_able_to_share_this_media">このメディアを共有できるアプリが見つかりません。</string>
-    <string name="MediaPreviewActivity_dismiss_due_to_error">閉じる</string>
     <string name="MediaPreviewFragment_edit_media_error">メディアエラー</string>
     <!-- This is displayed as a toast notification when we encounter an error deleting a message, including potentially on other people\'s devices -->
     <string name="MediaPreviewFragment_media_delete_error">メッセージ削除中にエラーが発生しました。メッセージが削除されていない可能性があります</string>
-    <!-- A suffix to be attached to truncated captions that the user may tap onto to view the entire text caption -->
-    <string name="MediaPreviewFragment_read_more_overflow_text">さらに表示</string>
     <string name="MediaPreviewFragment_share">共有</string>
 
     <!-- MessageNotifier -->
@@ -3579,16 +3562,9 @@
     <string name="arrays__enabled">有効</string>
     <string name="arrays__disabled">無効</string>
 
-    <string name="arrays__name_and_message">名前とメッセージ</string>
-    <string name="arrays__name_only">名前のみ</string>
-    <string name="arrays__no_name_or_message">名前もメッセージも非表示</string>
 
 
 
-    <string name="arrays__default">既定</string>
-    <string name="arrays__high">高</string>
-    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
-    <string name="arrays__max">最大</string>
 
     <!-- plurals.xml -->
     <plurals name="hours_ago">
@@ -3596,7 +3572,7 @@
     </plurals>
 
     <!-- Bottom sheet message shown after an assistant app requested the contents of the screen, explaining that screenshots were automatically disabled -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityBottomSheet__body" translatable="false">Screenshots have been disabled</string> -->
+    <string name="AssistantScreenSecurityBottomSheet__body">GeminiのようなAIアシスタントアプリがSignalのコンテンツをスキャンできる状態です。これを防ぐために、スクリーンセキュリティが有効になりました。有効になるとスクリーンショットもできなくなります。</string>
     <!-- Bottom sheet title shown after an assistant app requested the contents of the screen and screen security was automatically turned on -->
     <string name="AssistantScreenSecurityBottomSheet__title">画面のセキュリティが有効化されています</string>
     <!-- Bottom sheet button that turns screen security back off -->
@@ -3604,137 +3580,23 @@
     <!-- Title of the dialog confirming that the user wants to turn off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__title">画面のセキュリティを無効化しますか？</string>
     <!-- Body of the dialog confirming that the user wants to turn off screen security -->
-  <!-- Removed by excludeNonTranslatables <string name="AssistantScreenSecurityTurnOffDialog__body" translatable="false">Enable screenshots?</string> -->
+    <string name="AssistantScreenSecurityTurnOffDialog__body">オフにすると、Google GeminiなどのAIアシスタントがSignalコンテンツをスキャンできるようになり、プライバシーが保護されない恐れのある機能に利用される場合があります。</string>
     <!-- Dialog button that confirms turning off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__turn_off">無効化する</string>
     <!-- Snackbar shown after the user turns off screen security -->
     <string name="AssistantScreenSecurityTurnOffDialog__screen_security_is_off">画面のセキュリティは無効化されています</string>
     <string name="preferences__notifications">通知</string>
-    <!-- Preference item menu to enable notifications -->
-    <string name="preferences__enable_notifications">通知を有効にする</string>
-    <!-- Preference header for call notifications -->
-    <string name="preferences__call_notifications">着信通知</string>
-    <string name="preferences__led_color">LED色</string>
     <string name="preferences__led_color_unknown">不明</string>
-    <string name="preferences__pref_led_blink_title">LED点滅パターン</string>
-    <string name="preferences__customize">カスタマイズ</string>
-    <string name="preferences__change_sound_and_vibration">サウンドとバイブの変更</string>
-    <!-- Preference menu item to control the sound of notifications -->
-    <string name="preferences__sound">着信音</string>
     <string name="preferences__silent">無音</string>
-    <!-- Preference menu item to use the default sound for notifications -->
-    <string name="preferences__default">既定</string>
-    <string name="preferences__repeat_alerts">アラートの繰り返し</string>
-    <string name="preferences__never">なし</string>
-    <string name="preferences__one_time">1回</string>
-    <string name="preferences__two_times">2回</string>
-    <string name="preferences__three_times">3回</string>
-    <string name="preferences__five_times">5回</string>
-    <string name="preferences__ten_times">10回</string>
-    <string name="preferences__vibrate">バイブレーション</string>
-    <string name="preferences__green">緑</string>
-    <string name="preferences__red">赤</string>
-    <string name="preferences__blue">青</string>
-    <string name="preferences__orange">オレンジ</string>
-    <string name="preferences__cyan">シアン</string>
-    <string name="preferences__magenta">マゼンタ</string>
-    <string name="preferences__white">白</string>
-    <string name="preferences__fast">速い</string>
-    <string name="preferences__normal">普通</string>
-    <string name="preferences__slow">遅い</string>
-    <string name="preferences__advanced">詳細設定</string>
     <string name="preferences__donate_to_signal">Mollyへの寄付</string>
     <!-- Preference label for stories -->
     <string name="preferences__stories">ストーリー</string>
-    <string name="preferences__storage">ストレージ</string>
     <string name="preferences__payments">決済機能</string>
-    <string name="preferences__conversation_length_limit">チャットの最大メッセージ件数</string>
-    <string name="preferences__keep_messages">メッセージの保存期間</string>
     <string name="preferences__linked_devices">リンク済み端末</string>
-    <string name="preferences__disable_pin">PINを無効化</string>
-    <string name="preferences__enable_pin">PINを有効化</string>
-    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">PINを無効にすると、自身でバックアップと復元を行わない限り、Signalに再登録する際すべてのデータが失われます。PINを無効にしている間は登録ロックは使用できません。</string>
-    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">Signal内に保存された情報は、PINにより暗号化を保持されるため、あなたのみアクセスできます。PINを使うことで、Signalの再インストール時にあなたのプロフィール、設定および連絡先が復元されます。アプリを開く際にはPINは必要はありません。</string>
-    <!-- Title of toolbar for the advanced pin settings screen -->
-    <string name="preferences__advanced_pin_settings_title">PINの詳細設定</string>
     <string name="preferences__submit_debug_log">デバッグログの提出</string>
-    <string name="preferences_storage__storage_usage">ストレージ使用量</string>
-    <string name="preferences_storage__photos">写真</string>
-    <string name="preferences_storage__videos">動画</string>
-    <string name="preferences_storage__files">ファイル</string>
-    <string name="preferences_storage__audio">音声</string>
-    <!-- Storage usage legend label for the size of the main message database -->
-    <string name="preferences_storage__messages">メッセージ</string>
-    <!-- Storage usage legend label for the size of downloaded sticker packs -->
-    <string name="preferences_storage__stickers">ステッカー</string>
-    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
-    <string name="preferences_storage__other">その他</string>
-    <!-- Shown in place of the total storage size while usage is still being computed -->
-    <string name="preferences_storage__calculating">計算中…</string>
-    <string name="preferences_storage__review_storage">ストレージを確認</string>
-    <string name="preferences_storage__delete_older_messages">より古いメッセージを消去しますか？</string>
-    <!-- Dialog title shown when selecting delete message history from manage storage -->
-    <string name="preferences_storage__delete_message_history">メッセージ履歴を消去しますか？</string>
-    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">%1$sより古いすべてのメッセージ履歴とメディアを、この端末から完全に消去します。</string>
-    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
-    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
-        <item quantity="other">すべてのチャットで最新 %1$s 件のメッセージを残して完全に消去します。</item>
-    </plurals>
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">すべてのメッセージ履歴とメディアを、この端末から完全に消去します。</string>
-    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
-    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">この端末と、リンク済み端末からすべてのメッセージ履歴とメディアが完全に消去されます。</string>
-    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">本当にすべてのメッセージ履歴を消去しますか？</string>
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">すべてのメッセージ履歴を完全に削除します。取り消しはできません。</string>
-    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
-    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">すべてのメッセージ履歴を、すべての端末から完全に削除します。削除すると復元することはできません。</string>
-    <string name="preferences_storage__delete_all_now">すべて消去する</string>
-    <!-- Option for keeping messages forever when managing storage -->
-    <string name="preferences_storage__forever">無期限</string>
-    <string name="preferences_storage__one_year">1年</string>
-    <string name="preferences_storage__six_months">6ヶ月</string>
-    <string name="preferences_storage__thirty_days">30日</string>
-    <!-- Option for setting no limit of the length of chat messages -->
-    <string name="preferences_storage__none">なし</string>
-    <plurals name="preferences_storage__s_messages_plural">
-        <item quantity="other">%1$s件のメッセージ</item>
-    </plurals>
 
-    <string name="preferences_storage__custom">カスタム</string>
-    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">すべての通話をSignalサーバで中継して、相手にIPアドレスを知られることを防ぎます。ただし通話の品質は下がります。</string>
-    <string name="preferences_advanced__always_relay_calls">通話を常に中継する</string>
-    <string name="preferences_notifications__in_chat_sounds">チャット中の着信音</string>
-    <string name="preferences_notifications__show">表示</string>
-    <!-- Preference item to set notification settings when chats are muted -->
-    <string name="preferences_notifications__while_muted">ミュート中</string>
-    <!-- Option in settings to turn on reaction notifications -->
-    <string name="preferences_notifications__reaction">リアクション通知</string>
-    <!-- Body option in settings to turn on reaction notifications    -->
-    <string name="preferences_notifications__notify_reaction">送信したメッセージへのリアクションの通知を表示します</string>
     <!-- Option in settings to turn on unread reminders -->
     <string name="preferences_notifications__unread">未読リマインダー</string>
-    <!-- Body option to turn on unread reminders -->
-    <string name="preferences_notifications__notify_unread">ミュート中のチャットに未読メッセージがある場合、ときどき通知をおこないます</string>
-    <string name="preferences_notifications__ringtone">着信音</string>
-    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
-    <string name="preferences_notifications__priority">優先度</string>
-    <!-- Option in settings to trouble shoot delayed notifications -->
-    <string name="preferences_notifications__troubleshoot">さまざまな通知のトラブルシューティング</string>
-    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
-    <string name="preferences_communication__category_censorship_circumvention">閲覧回避</string>
-    <!-- Title of the \'censorship circumvention\' toggle switch -->
-    <string name="preferences_communication__censorship_circumvention">閲覧回避</string>
-    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">有効にすると、Mollyは検閲回避を試行します。Mollyが検閲される場所にいない場合は、有効にしないでください。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">アカウントの電話番号に基づいた、検閲回避が有効になりました。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
-    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">検閲回避を手動で無効にしました。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
-    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">すでにSignalサービスに接続しているため、検問回避は不要です。</string>
-    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
-    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">検閲回避は、インターネットに接続されている場合にのみ有効です。</string>
-    <string name="preferences_communication__category_sealed_sender">送信者の秘匿化</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone">全員を許可する</string>
-    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">あなたのプロフィールを共有しておらず、連絡先にもないユーザーからのメッセージ受信において、送信者の秘匿化を有効にします。</string>
     <string name="preferences_proxy_address">プロキシアドレス</string>
     <string name="preferences_only_use_a_proxy_if">Wi-FiやモバイルデータでSignalに接続できない場合のみ、プロキシを使用してください。</string>
     <string name="preferences_share">共有</string>
@@ -3748,10 +3610,6 @@
     <string name="preferences_success">成功</string>
     <string name="preferences_failed_to_connect">接続に失敗しました</string>
     <string name="preferences_enter_proxy_address">プロキシアドレスを入力してください</string>
-    <!-- Preference title for automatic key verification -->
-    <string name="preferences_automatic_key_verification">自動キー確認</string>
-    <!-- Preference summary for automatic key verification -->
-    <string name="preferences_automatic_key_verification_body">有効にすると、Mollyは1対1のチャットの暗号化を自動的に確認します。</string>
 
 
     <!-- Internal only preferences -->
@@ -4130,11 +3988,6 @@
     <!-- Label for a button in a banner to learn more about why we cannot process the user\'s contacts -->
     <string name="reminder_cds_permanent_error_learn_more">詳しく見る</string>
 
-    <!-- media_preview -->
-    <string name="media_preview__save_title">保存</string>
-    <string name="media_preview__edit_title">編集</string>
-
-
     <!-- media_preview_activity -->
     <!-- Content description of images or videos when viewing media -->
     <string name="media_preview_activity__media_content_description">メディアのプレビュー</string>
@@ -4256,6 +4109,12 @@
     <string name="CallNotificationBuilder__ongoing_signal_group_call">Mollyグループ通話中</string>
 
     <string name="CallNotificationBuilder_connecting">接続しています…</string>
+    <!-- Notification title shown when Signal needs to be opened to use the microphone during a call -->
+    <string name="CallNotificationBuilder__open_signal">Signalを開きます</string>
+    <!-- Notification body shown when a call was answered from a watch or other device but Signal needs microphone permission before it can connect -->
+    <string name="CallNotificationBuilder__to_answer_this_call_allow_signal_access_to_your_microphone">通話に出るには、Signalにマイクのアクセスを許可してください。</string>
+    <!-- Notification body shown during a call when Android blocked microphone access because Signal was in the background -->
+    <string name="CallNotificationBuilder__the_other_person_cant_hear_you_until_you_open_signal">Signalを開くまで、相手にはあなたの声は聞こえません。</string>
     <string name="enter_backup_passphrase_dialog__backup_passphrase">バックアップ用パスフレーズ</string>
     <string name="backup_enable_dialog__backups_will_be_saved_to_external_storage_and_encrypted_with_the_passphrase_below_you_must_have_this_passphrase_in_order_to_restore_a_backup">バックアップは、外部ストレージにパスフレーズで暗号化して保存されます。バックアップを復元するには、このパスフレーズが必要です。</string>
     <string name="backup_enable_dialog__you_must_have_this_passphrase">バックアップを復元するには、このパスフレーズが必要です。</string>
@@ -4301,8 +4160,6 @@
     <string name="BackupUtil_never">なし</string>
     <!-- Subtext below last backup time when we do not know when the last backup was -->
     <string name="BackupUtil_unknown">不明</string>
-    <string name="preferences_app_protection__failed_to_enable_registration_lock">登録ロックを有効にすることに失敗しました。</string>
-    <string name="preferences_app_protection__failed_to_disable_registration_lock">登録ロックを無効にすることに失敗しました</string>
     <string name="RegistrationActivity_you_must_enter_your_registration_lock_PIN">登録ロックPINの入力が必要です</string>
     <string name="RegistrationActivity_your_pin_has_at_least_d_digits_or_characters">あなたのPINは%1$d字以上です</string>
     <string name="RegistrationActivity_too_many_attempts">試行回数が多すぎます</string>
@@ -4963,45 +4820,15 @@
     <!-- Done button label to save selected chats to folder -->
     <string name="ChooseChatsFragment__done">完了</string>
 
-    <string name="NotificationsSettingsFragment__calls">通話</string>
-    <!-- Notification header for sounds -->
-    <string name="NotificationsSettingsFragment__sounds">着信音</string>
-    <string name="NotificationsSettingsFragment__contact_joins_signal">連絡先のSignal参加時</string>
-    <!-- Notification body to get notified when someone joins Signal -->
-    <string name="NotificationsSettingsFragment__notify_contact">連絡先に登録している相手がSignalに参加したときに通知を表示します</string>
-    <!-- Option to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset">通知設定のリセット</string>
-    <!-- Option body to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_notifications">各チャットのカスタム設定を含め、通知設定をデフォルトに戻します</string>
-    <!-- Dialog to reset their notification settings -->
-    <string name="NotificationsSettingsFragment__reset_body">すべてのチャットの通知設定をデフォルトに戻しますか？</string>
-    <!-- Confirmation button to reset dialog -->
-    <string name="NotificationsSettingsFragment__reset_confirm">リセットする</string>
     <!-- Notification preference header -->
     <string name="NotificationsSettingsFragment__notification_profiles">通知プロファイル</string>
-    <!-- Notification preference summary text -->
-    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">プロファイルを作成すると、通知を受け取りたい相手やグループを限定できます。</string>
 
-    <!-- Header to describe screen that shows while muted settings -->
-    <string name="MutedNotificationsFragment__while">ミュート中</string>
     <!-- Title for toggle row to control call settings while muted -->
     <string name="MutedNotificationsFragment__calls">通話</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body_global">ミュート中のチャットで着信音を鳴らす、または通知します。</string>
     <!-- Title for toggle row to control mentions settings while muted -->
     <string name="MutedNotificationsFragment__mentions">メンション</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body_global">ミュート中のチャットでメンションされたとき通知します。</string>
     <!-- Title for toggle row to control replies settings while muted -->
     <string name="MutedNotificationsFragment__replies">返信</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body_global">ミュート中のチャットであなたのメッセージに誰かが返信したときに通知します。</string>
-    <!-- Description for toggle row to control call settings while muted -->
-    <string name="MutedNotificationsFragment__calls_body">このチャットをミュート中に通話が開始されたときに着信音を鳴らす、または通知します。</string>
-    <!-- Description for toggle row to control mentions settings while muted -->
-    <string name="MutedNotificationsFragment__mentions_body">このチャットをミュート中にあなたがメンションされた時に通知します。</string>
-    <!-- Description for toggle row to control replies settings while muted -->
-    <string name="MutedNotificationsFragment__replies_body">このチャットをミュート中にあなたのメッセージに誰かが返信したときに通知します。</string>
     <!-- Description for toggle row to control unread reminders while muted -->
     <string name="MutedNotificationsFragment__unread_body">このチャットをミュートしている間は未読メッセージがある場合はときどき通知します。</string>
 
@@ -5018,22 +4845,7 @@
 
     <!-- AdvancedPrivacySettingsFragment -->
   <!-- Removed by excludeNonTranslatables <string name="AdvancedPrivacySettingsFragment__sealed_sender_link" translatable="false">https://signal.org/blog/sealed-sender</string> -->
-    <string name="AdvancedPrivacySettingsFragment__show_status_icon">ステータスアイコンを表示する</string>
-    <string name="AdvancedPrivacySettingsFragment__show_an_icon">送信者を秘匿化して届けられたメッセージの詳細で、アイコンを表示します。</string>
 
-    <!-- ExpireTimerSettingsFragment -->
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">有効にすると、あなたの新規チャットで新たに送受信されるメッセージは、閲覧後に消えます。</string>
-    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">有効にすると、このチャットで新たに送受信されたメッセージは、閲覧後に消えます。</string>
-    <string name="ExpireTimerSettingsFragment__off">オフ</string>
-    <string name="ExpireTimerSettingsFragment__4_weeks">4週間</string>
-    <string name="ExpireTimerSettingsFragment__1_week">1週間</string>
-    <string name="ExpireTimerSettingsFragment__1_day">1日</string>
-    <string name="ExpireTimerSettingsFragment__8_hours">8時間</string>
-    <string name="ExpireTimerSettingsFragment__1_hour">1時間</string>
-    <string name="ExpireTimerSettingsFragment__5_minutes">5分</string>
-    <string name="ExpireTimerSettingsFragment__30_seconds">30秒</string>
-    <string name="ExpireTimerSettingsFragment__custom_time">カスタム時間</string>
-    <string name="ExpireTimerSettingsFragment__save">保存</string>
 
 
     <!-- ChatColorSelectionFragment -->
@@ -5083,12 +4895,8 @@
     <string name="BecomeASustainerMegaphone__become_a_sustainer">サポーターになりませんか</string>
 
     <!-- KeyboardPagerFragment -->
-    <string name="KeyboardPagerFragment_search_emoji">絵文字を検索</string>
-    <string name="KeyboardPagerfragment_back_to_emoji">絵文字に戻る</string>
-    <string name="KeyboardPagerfragment_clear_search_entry">検索テキストを消去</string>
     <string name="KeyboardPagerFragment_search_giphy">GIPHYを検索</string>
 
-    <string name="NotificationsSettingsFragment__unknown_ringtone">不明な着信音</string>
 
     <!-- ConversationSettingsFragment -->
     <!-- Dialog title displayed when non-admin tries to add a story to an audience group -->
@@ -5196,6 +5004,8 @@
     <string name="NewConversationActivity__video_call">ビデオ通話</string>
     <!-- Context menu item remove -->
     <string name="NewConversationActivity__remove">削除</string>
+    <!-- Context menu item that hides a contact -->
+    <string name="NewConversationActivity__hide">隠す</string>
     <!-- Context menu item block -->
     <string name="NewConversationActivity__block">ブロック</string>
     <!-- Dialog title when removing a contact -->
@@ -5204,6 +5014,12 @@
     <string name="NewConversationActivity__you_wont_see_this_person">検索してもこのユーザーは見つかりません。以後、メッセージがあった場合は、メッセージリクエストが届きます。</string>
     <!-- Snackbar message after removing a contact -->
     <string name="NewConversationActivity__s_has_been_removed">%1$s さんは削除されています</string>
+    <!-- Dialog title when hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__hide_s">%1$sを非表示にしますか？</string>
+    <!-- Dialog body when hiding a contact -->
+    <string name="NewConversationActivity__this_person_wont_appear">相手はあなたの連絡先リストに表示されなくなり、検索結果にも表示されなくなります。この先、相手があなたにメッセージを送信すると、メッセージリクエストを受け取ることになります。非表示にした相手の管理は設定でおこなえます。</string>
+    <!-- Snackbar message after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="NewConversationActivity__s_has_been_hidden">%1$sは非表示になりました</string>
     <!-- Snackbar message after blocking a contact -->
     <string name="NewConversationActivity__s_has_been_blocked">%1$s はブロックされました</string>
     <!-- Error message shown when looking up a person by phone number and that phone number is not associated with a signal account -->
@@ -5255,6 +5071,10 @@
 
     <!-- VectorAvatarCreationFragment -->
     <string name="VectorAvatarCreationFragment__select_a_color">色を選択</string>
+
+    <!-- AvatarColorGrid -->
+    <!-- Accessibility label for one of the colors an avatar can be drawn in. %1$d is the color\'s position in the list, %2$d is how many colors there are. -->
+    <string name="AvatarColorGrid__color_d_of_d">色：%1$d/%2$d</string>
 
     <!-- Displayed in the toolbar when externally sharing text to multiple recipients -->
     <string name="ShareInterstitialActivity__share">共有</string>
@@ -5629,8 +5449,6 @@
     <!-- List preference to toggle that allows mentions through the notification profile during create flow -->
     <string name="AddAllowedMembers__notify_for_all_mentions">すべてのメンションを通知する</string>
 
-    <!-- Call to action button on contact picker for adding to profile -->
-    <string name="SelectRecipientsFragment__add">追加する</string>
 
     <!-- Notification profiles home fragment, shown when no profiles have been created yet -->
     <string name="NotificationProfilesFragment__create_a_profile_to_receive_notifications_and_calls_only_from_the_people_and_groups_you_want_to_hear_from">プロファイルを作成すると、通知や通話着信を受け取りたい相手やグループを限定できます。</string>
@@ -5706,12 +5524,6 @@
     <!-- Descriptor text indicating how long a profile will be on when there is a time component associated with it -->
     <string name="NotificationProfileSelection__on_until_s">%1$sまで有効</string>
 
-    <!-- Displayed in a toast when we fail to open the ringtone picker -->
-    <string name="NotificationSettingsFragment__failed_to_open_picker">ファイルピッカーを開けませんでした</string>
-    <!-- Banner title when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__to_enable_notifications">通知を有効にするには、Mollyに通知を表示する権限を与える必要があります。</string>
-    <!-- Banner action when notification permission is disabled -->
-    <string name="NotificationSettingsFragment__turn_on">有効にする</string>
 
     <!-- Text description in Signal Release channel details explaining that it is the only chat from Signal -->
     <string name="ReleaseNotes__this_is_official_chat">これはSignalの公式かつ唯一のチャットです</string>
@@ -6968,28 +6780,28 @@
     <string name="VerifyBackupKey__we_will_ask_again">1週間後に、再度リマインドします。</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">Verify your two-factor method</string>
+    <string name="TwoFactorReminderMegaphone__verify_your_two_factor_method">2要素認証方法を確認してください</string>
     <!-- Body of a megaphone shown to prompt the user to verify one of their two-factor authentication methods -->
-    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your two-factor authentication method to ensure it\'s still set up correctly.</string>
+    <string name="TwoFactorReminderMegaphone__well_occasionally_ask_you_to_verify">2要素認証がきちんと設定されていることを確認させていただくことがあります。</string>
     <!-- Button of a megaphone that will take users to the screen where they verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__verify">検証</string>
     <!-- Button of a megaphone that will snooze the reminder to verify a two-factor method -->
     <string name="TwoFactorReminderMegaphone__not_now">今はしない</string>
     <!-- Snackbar text shown after the user verified their authenticator app from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">Thanks for confirming your authenticator app.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_authenticator_app">認証アプリの確認が完了しました。</string>
     <!-- Snackbar text shown after the user verified their passkey from the reminder -->
-    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">Thanks for confirming your passkey.</string>
+    <string name="TwoFactorReminderMegaphone__thanks_for_confirming_your_passkey">パスキーの確認が完了しました。</string>
 
     <!-- Title of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login (their account ID and recovery key) -->
-    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Verify your Signal Login</string>
+    <string name="SignalLoginReminderMegaphone__verify_your_signal_login">Signal Loginを確認してください</string>
     <!-- Body of a megaphone shown to prompt a user without a phone number to verify they still know their Signal Login -->
-    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">We\'ll occasionally ask you to verify your login info to ensure you still know it.</string>
+    <string name="SignalLoginReminderMegaphone__well_occasionally_ask_you_to_verify">ログイン情報がきちんと保管されていることを確認させていただくことがあります。</string>
     <!-- Button of a megaphone that will take users to the screen where they enter their Signal Login to verify it -->
     <string name="SignalLoginReminderMegaphone__verify">検証</string>
     <!-- Button of a megaphone that will snooze the reminder to verify the Signal Login -->
     <string name="SignalLoginReminderMegaphone__not_now">今はしない</string>
     <!-- Snackbar text shown after the user verified their Signal Login from the reminder -->
-    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Thanks for confirming your Signal Login.</string>
+    <string name="SignalLoginReminderMegaphone__thanks_for_confirming_your_signal_login">Signal Loginの確認が完了しました。</string>
 
     <!-- Title of a megaphone shown at the bottom of the chat list when a user has disable the system setting for showing full screen notifications used showing incoming calls -->
     <string name="GrantFullScreenIntentPermission_megaphone_title">全画面通知をオンにしますか？</string>
@@ -7307,34 +7119,6 @@
     <string name="GooglePlayServicesAvailability__learn_more">詳しく見る</string>
     <!-- Dialog message shown when Google Play services is invalid and subscriptions are not available -->
     <string name="GooglePlayServicesAvailability__service_invalid_message">ご利用のスマートフォンは Google Play開発者サービスをサポートしていないため、Signalセキュアバックアップをサブスクリプションできません。サポートについては、スマートフォンの製造元にお問い合わせください。</string>
-
-    <!-- ManageStorageSettingsFragment -->
-    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
-    <string name="ManageStorageSettingsFragment_chat_limit">チャット内の最大メッセージ件数</string>
-    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
-    <string name="ManageStorageSettingsFragment_delete_message_history">メッセージ履歴を消去する</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
-    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">選択した期間を超えた古いメッセージは完全に消去されます。</string>
-    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
-    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">選択した最大件数を超えたメッセージは完全に消去されます。</string>
-    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_title">リンク済み端末に制限を適用する</string>
-    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
-    <string name="ManageStorageSettingsFragment_apply_limits_description">有効にすると、チャット内の最大メッセージ件数が制限を超えた際にリンク済み端末からも消去されます。</string>
-    <!-- Setting section title header for storage optimization -->
-    <string name="ManageStorageSettingsFragment__on_device_storage">Mollyストレージ</string>
-    <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Mollyのストレージの最適化</string>
-    <!-- Setting row explanation for storage optimization -->
-    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">未使用のメディアはオフロードされますが、バックアップからいつでもダウンロードできます。</string>
-    <!-- Dialog message for paid tier pending dialog -->
-    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">ストレージの最適化は、Signalセキュアバックアップの有料版でのみご利用いただけます。バックアップサブスクリプションはまだ処理中で、アクティブになっていません。あとでもう一度お試しください。</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">端末内バックアップからメディアが削除されます</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">「Mollyのストレージを最適化」をオンにすると、端末上の以前のメディアはオフロードされます。オフロードされたメディアはいつでも再ダウンロードできますが、端末内バックアップからも削除されます。</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
-    <string name="ManageStorageSettingsFragment__turn_on">有効にする</string>
 
     <!-- UpgradeToEnableOptimizedStorageSheet -->
     <!-- Title on a bottom sheet, detailing that the user must upgrade to enable storage optimization -->
@@ -7972,6 +7756,8 @@
     <string name="MainToolbar__notification_profile_content_description">通知プロファイル</string>
     <!-- Accessibility label for more options button in MainToolbar -->
     <string name="MainToolbar__proxy_content_description">プロキシ</string>
+    <!-- Overflow menu item in MainToolbar that opens donation settings -->
+    <string name="MainToolbar__donate">寄付する</string>
     <!-- Accessibility label for search filter button in MainToolbar -->
   <!-- Removed by excludeNonTranslatables <string name="MainToolbar__search_filter_content_description" translatable="false">Search filter</string> -->
 

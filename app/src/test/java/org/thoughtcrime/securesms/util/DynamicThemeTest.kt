@@ -24,6 +24,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore
+import org.thoughtcrime.securesms.testutil.PreferenceStores
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -37,7 +38,7 @@ class DynamicThemeTest {
 
   @Before
   fun setUp() {
-    PlainTextKeyValueStore.init(context)
+    PreferenceStores.init(context)
     PlainTextKeyValueStore.isDynamicColorsEnabled = false
     dynamicColorsAvailable = true
 

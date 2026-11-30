@@ -70,6 +70,14 @@
     <string name="RegistrationActivity_link_device">ချိတ်ဆက်ထားသော စက်</string>
     <!-- Clickable text that opens a corresponding URL -->
     <string name="RegistrationActivity_learn_more">ပိုမိုလေ့လာရန်</string>
+    <!-- Dialog message shown when the server rejects the user\'s captcha response during registration -->
+    <string name="PhoneNumberEntryScreen__captcha_not_accepted">သင်၏ အတည်ပြုတုံ့ပြန်ချက်ကို လက်မခံပါ။ ကျေးဇူးပြု၍ ထပ်မံကြိုးစားကြည့်ပါ။ ပြဿနာဆက်ရှိနေပါက ပံ့ပိုးမှုသို့ ဆက်သွယ်ပါ။</string>
+    <!-- Dialog button that lets the user contact support after their captcha response was rejected -->
+    <string name="PhoneNumberEntryScreen__contact_support">ပံ့ပိုးရေးသို့ ဆက်သွယ်ရန်</string>
+    <!-- Subject line of the support email composed when the user\'s captcha response was rejected during registration -->
+    <string name="PhoneNumberEntryScreen__contact_support_email_subject">Signal မှတ်ပုံတင်ခြင်း - Android အတွက် Captcha အတည်ပြုချက်ကို လက်မခံပါ</string>
+    <!-- Text placed in the body of the support email composed when the user\'s captcha response was rejected. Used to route the request, so it is not translated. -->
+  <!-- Removed by excludeNonTranslatables <string name="PhoneNumberEntryScreen__contact_support_email_filter" translatable="false">Signal Registration - Captcha Not Accepted for Android</string> -->
 
     <!-- CountryCodePickerScreen -->
     <!-- Title of the country code selection screen -->
@@ -734,7 +742,7 @@
     <!-- Error shown when what the user typed back doesn\'t match the Signal Login they were given. -->
     <string name="SignalLoginCredentialEntryScreen__that_doesnt_match_the_signal_login_you_were_shown">သင့်အား ပြသခဲ့သော Signal Login နှင့် ကိုက်ညီမှုမရှိပါ</string>
     <!-- Subtitle on the Signal Login entry screen when the user opened it from a reminder to check they still know their login -->
-    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">Enter your Signal Login to verify you still know it.</string>
+    <string name="SignalLoginCredentialEntryScreen__enter_your_signal_login_to_verify_you_still_know_it">သင့် Signal Login ကို ရိုက်ထည့်ပြီး မှတ်မိနေသေးကြောင်း အတည်ပြုပါ။</string>
 
     <!-- Add username screen -->
     <!-- Title of the screen offering the user an optional username. -->
@@ -824,7 +832,7 @@
     <!-- Title of the screen asking the user to verify their account with their passkey -->
     <string name="PasskeyVerificationScreen__two_factor_authentication">နှစ်ဆင့် အတည်ပြုခြင်း</string>
     <!-- Subtitle telling the user to verify their account with their passkey -->
-    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">To continue, verify your account with your passkey.</string>
+    <string name="PasskeyVerificationScreen__to_continue_verify_your_account">ဆက်လက်လုပ်ဆောင်ရန် သင့် Passkey ဖြင့် အကောင့်ကို အတည်ပြုပါ။</string>
     <!-- Button text to start verifying with a passkey -->
     <string name="PasskeyVerificationScreen__continue">ရှေ့ဆက်ရန်</string>
     <!-- Button text to cancel two-factor authentication -->

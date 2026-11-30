@@ -14,4 +14,24 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Закључајте приступ Моли са отиском прста или препознавањем лица</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Нема биометријских функција доступних на овом уређају</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Молимо вас прво подесите своје биометрије у Android подешавањима</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Бета верзије су намењене за тестирање и могу садржати грешке</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Нова активност док је закључано</string>
+    <string name="preferences__autoupdate_molly">Аутоматско ажурирање Моли</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Периодично проверавајте нова издања и питајте да их инсталирате</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Провери ажурирања</string>
+    <string name="preferences__include_beta_updates">Укључи бета ажурирања</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket сервер</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Молимо вас да проверите да ли су Google Play услуге инсталиране и омогућене, или се пребаците на алтернативну пуш услугу.</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Добите обавештења за поруке или пропуштене позиве када је апликација закључана.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">За новости, молимо вас да проверите вашу апликацију у продавници. Ова верзија не укључује ажурирање у апликацији.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Последњи пут проверено: %s</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Пуш обавештења</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Услуга испоруке</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Догодила се грешка током регистрације за пуш обавештења. %s</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Конфигуриши UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Да бисте користили UnifiedPush, потребан вам је приступ MollySocket серверу да повежете ваш Signal налог.\n\nПочните скенирањем QR кода који вам је обезбедио ваш сервер.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Извините, ова функција захтева пуш обавештења испоручена преко FCM или UnifiedPush, која су тренутно недоступна.</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Изаберите вашу омиљену услугу за пуш обавештења. Ако није доступна, апликација ће аутоматски користити WebSocket да осигура да обавештења буду испоручена.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play сервиси се ажурирају или су привремено недоступни. Пробајте поново касније.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Пошаљи обавештење када…</string>
 </resources>

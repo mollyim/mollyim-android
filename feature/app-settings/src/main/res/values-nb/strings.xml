@@ -315,9 +315,9 @@
     <!-- Bullet point on the delete account screen, shown in place of the plain one when the account has a username. Placeholder is the username. -->
     <string name="DeleteAccountScreen__delete_your_account_info_and_profile_photo_including_your_username_s">slette kontoopplysningene og profilbildene dine, inkludert brukernavnet «%1$s»</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, telling the user their account ID and recovery key will be deleted -->
-    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">Delete your account ID and recovery key.</string>
+    <string name="DeleteAccountScreen__delete_your_account_id_and_recovery_key">slette konto-ID-en og sikkerhetskoden din</string>
     <!-- Bullet point on the delete account screen for an account with no phone number, warning the user that the account can\'t be registered again or restored afterwards -->
-    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">You won\'t be able to re-register or restore your account.</string>
+    <string name="DeleteAccountScreen__you_wont_be_able_to_re_register_or_restore_your_account">fjerne muligheten til å gjenopprette og registrere kontoen på nytt</string>
     <!-- Bullet point on the delete account screen warning the user that the deletion is permanent -->
     <string name="DeleteAccountScreen__this_action_can_not_be_undone">handlingen kan ikke angres</string>
     <!-- Message of the deletion confirmation dialog, shown when the account has a username. Placeholder is the username. -->
@@ -439,8 +439,31 @@
     <string name="preferences_normal">Normal</string>
     <!-- Preference summary for compact navigation bar size -->
     <string name="preferences_compact">Kompakt</string>
+
+    <!-- AppearanceSettingsScreen -->
     <!-- Dialog message body explaining that we have to restart the app in order to apply the user\'s new language setting.  -->
     <string name="preferences_language_change_confirmation_message">Appen starter på nytt for å bytte til det nye språket.</string>
+    <!-- Dialog message body shown when selecting a language that hasn\'t been downloaded yet, notifying the user that a download will happen and then restart. -->
+    <string name="preferences_language_change_download_confirmation_message">Språkpakken lastes ned, og deretter startes appen på nytt med de nye språkinnstillingene.</string>
+    <!-- Dialog message shown while a language pack is being downloaded after the user picks a language. -->
+    <string name="preferences_language_change_downloading_message">Laster ned språkpakken …</string>
+    <!-- Dialog message shown when downloading a language pack fails for a reason that trying again may fix. %1$d is Google Play\'s numeric error code, for example -6, shown so the user can report it. -->
+    <string name="preferences_language_change_download_failed_message">Språkpakken kunne ikke lastes ned (feil %1$d). Sjekk internettilkoblingen, og prøv på nytt.</string>
+    <!-- Dialog message shown when downloading a language pack fails because the device is out of storage. -->
+    <string name="preferences_language_change_download_failed_storage_message">Språkpakken kunne ikke lastes ned. Frigjør plass på enheten din, og prøv på nytt.</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the Google Play Store or Google Play services app is missing, or Google Play didn\'t install this copy of Signal. Directs the user to download a universal build with full language support from signal.org. "Google Play" is a product name and "signal.org" is a web address; do not translate either. -->
+    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play kan ikke laste ned språkpakker for denne kopien av Signal. Du må laste ned en SPK fra signal.org for å bruke de støttede språkene.</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play Store app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_disabled_message">Språkpakkene lastes ned via Google Play, som er deaktivert på denne enheten. Du må aktivere tjenesten i innstillingene for å laste ned dette språket.</string>
+    <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play services app in system settings. "Google Play" is a product name; do not translate it. -->
+    <string name="preferences_language_change_download_failed_play_services_disabled_message">Språkpakkene lastes ned via Google Play, som er deaktivert på denne enheten. Du må aktivere tjenesten i innstillingene for å laste ned dette språket.</string>
+    <!-- Positive button label on the language pack download failure dialog when the Google Play Store or Google Play services app is turned off. Opens that app\'s page in system settings, where it can be turned on. -->
+    <string name="preferences_language_unavailable_open_settings">Åpne innstillingene</string>
+    <!-- Positive button label on the language pack download failure dialog. Starts the download again. -->
+    <string name="preferences_language_change_download_retry">Prøv på nytt</string>
+    <!-- Positive button label on the language pack download failure dialog when Google Play cannot download the pack. Opens signal.org/android/apk in a browser. -->
+    <string name="preferences_language_unavailable_visit_website">Gå til nettstedet</string>
+
     <!-- Phone number heading displayed as a screen title -->
     <string name="preferences_app_protection__phone_number">Telefonnummer</string>
     <!-- Section title above two radio buttons for enabling and disabling phone number display -->
@@ -500,6 +523,10 @@
     <string name="DataAndStorageSettingsFragment__staying_connected_while_in_the_background_will_likely_result_in_increased_battery_usage">Å være pålogget i bakgrunnen vil sannsynligvis føre til at appen bruker mer batteri. Dette er ikke nødvendig på de fleste enheter. Slå det kun på dersom du har hatt problemer med varsler før.</string>
     <!-- Button label that enables the "Stay connected in background" setting from a confirmation dialog -->
     <string name="DataAndStorageSettingsFragment__enable">Slå på</string>
+    <!-- Body of a confirmation dialog shown when a user without Google Play Services tries to disable the "Stay connected in background" setting -->
+    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">Google Play er ikke tilgjengelig på denne enheten. Hvis dette er deaktivert, mister du muligheten til å motta meldinger når appen kjører i bakgrunnen.</string>
+    <!-- Button label that disables the "Stay connected in background" setting from a confirmation dialog -->
+    <string name="DataAndStorageSettingsFragment__continue">Fortsett</string>
   <!-- Setting option that can be selected to default media to be sent as high quality by default -->
   <string name="SentMediaQuality__high">Høy</string>
   <!-- Setting option that can be selected to default media to be sent as standard quality by default -->
@@ -595,11 +622,11 @@
     <!-- PrivacySettingsScreen -->
     <string name="ApplicationPreferenceActivity_you_havent_set_a_passphrase_yet">Du har ikke angitt en passordfrase ennå!</string>
     <string name="ApplicationPreferencesActivity_disable">Deaktiver</string>
-    <string name="ApplicationPreferencesActivity_disable_passphrase">Deaktiver passordfrase?</string>
-    <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Dette vil låse opp Molly og meldingsvarsler permanent.</string>
-    <string name="PrivacySettingsFragment__app_security">App-sikkerhet</string>
+    <string name="ApplicationPreferencesActivity_disable_passphrase">Vil du deaktivere passordfrasen?</string>
+    <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">Dette låser opp Molly og meldingsvarsler permanent.</string>
+    <string name="PrivacySettingsFragment__app_security">Appsikkerhet</string>
     <!-- This refers to the multi-tasking overview (recent apps) from the Android operating system.-->
-    <string name="PrivacySettingsFragment__block_screenshots_in_the_recents_list_and_inside_the_app">Blokker skjermbilder i sist brukte-listen og inne i appen</string>
+    <string name="PrivacySettingsFragment__block_screenshots_in_the_recents_list_and_inside_the_app">Blokker skjermbilder i Nylige-listen og inne i appen</string>
     <string name="PrivacySettingsFragment__blocked">Blokkert</string>
     <!-- Alert dialog description to setup screen lock or fingerprint in phone settings -->
     <string name="PrivacySettingsFragment__cant_enable_description">Du må slå på skjermlås eller fingeravtrykk i telefonens innstillinger for å bruke betalingslås.</string>
@@ -616,21 +643,21 @@
     <string name="PrivacySettingsFragment__messaging">Meldinger</string>
     <!-- Description for the payment lock toggle in privacy settings -->
     <string name="PrivacySettingsFragment__payment_lock_require_lock">Sett opp krav om Android-skjermlås eller fingeravtrykk for å overføre penger</string>
-    <string name="PrivacySettingsFragment__set_a_default_disappearing_message_timer_for_all_new_chats_started_by_you">Sett standard utløpstid for tidsavgrensede meldinger, for nye samtaler startet av deg.</string>
+    <string name="PrivacySettingsFragment__set_a_default_disappearing_message_timer_for_all_new_chats_started_by_you">Angi standard utløpstid for tidsbegrensede meldinger, for alle nye samtaler startet av deg.</string>
     <string name="PrivacySettingsFragment__signal_message_and_calls">Signal-meldinger og samtaler, omdiriger alle samtaler, og forseglet avsender</string>
     <!-- Text shown when screen lock is not enabled -->
     <string name="ScreenLockSettingsFragment__off">Av</string>
     <string name="preferences__auto_lock_signal_after_a_specified_time_interval_of_inactivity">Lås Signal automatisk etter valgt tid uten aktivitet</string>
     <string name="preferences__change_passphrase">Endre passordfrase</string>
-    <string name="preferences__change_your_passphrase">Endre passordet ditt</string>
+    <string name="preferences__change_your_passphrase">Endre passordfrasen din</string>
     <!-- Legacy preference menu item to enable a passphrase screen lock that is only available to those who have previously had a passphrase -->
-    <string name="preferences__enable_passphrase">Aktiver passordfrase-skjermlås</string>
+    <string name="preferences__enable_passphrase">Aktiver skjermlås for passordfrase</string>
     <string name="preferences__if_read_receipts_are_disabled_you_wont_be_able_to_see_read_receipts">Hvis du slår av lesebekreftelser, får du heller ikke se lesebekreftelser fra andre.</string>
-    <string name="preferences__if_typing_indicators_are_disabled_you_wont_be_able_to_see_typing_indicators">Hvis skriveindikatorer er deaktivert, vil du ikke kunne se skriveindikatorer fra andre.</string>
+    <string name="preferences__if_typing_indicators_are_disabled_you_wont_be_able_to_see_typing_indicators">Hvis skrivetegn er deaktivert, vil du ikke kunne se skrivetegn fra andre.</string>
     <!-- Legacy preference menu item to choose the interval of inactivity before lockout -->
     <string name="preferences__inactivity_timeout_interval">Tidsavbrudd ved inaktivitet</string>
     <!-- Legacy preference menu item to enable locking of app after inactivity -->
-    <string name="preferences__inactivity_timeout_passphrase">Passord ved tidsavbrudd</string>
+    <string name="preferences__inactivity_timeout_passphrase">Passordfrase ved tidsavbrudd</string>
     <string name="preferences__incognito_keyboard">Inkognito-tastatur</string>
   <!-- Removed by excludeNonTranslatables <string name="preferences__incognito_keyboard_learn_more" translatable="false">https://support.signal.org/hc/articles/360055276112</string> -->
     <string name="preferences__lock_signal_and_message_notifications_with_a_passphrase">Lås skjerm og varsler med passordfrase</string>
@@ -640,7 +667,7 @@
     <string name="preferences__request_keyboard_to_disable">Be tastaturet ignorere personlig læring.</string>
     <string name="preferences__screen_security">Skjermsikkerhet</string>
     <string name="preferences__this_setting_is_not_a_guarantee">Dette er ikke en garanti, og tastaturet ditt kan ignorere forespørselen.</string>
-    <string name="preferences__typing_indicators">Skriveindikatorer</string>
+    <string name="preferences__typing_indicators">Skrivetegn</string>
     <!-- Subtext below option to launch into phone number privacy settings screen -->
     <string name="preferences_app_protection__choose_who_can_see">Velg hvem som kan se telefonnummeret ditt og bruke det til å komme i kontakt med deg på Molly.</string>
     <!-- Privacy settings payments section title -->
@@ -650,7 +677,7 @@
     <!-- Title of the privacy settings screen -->
     <string name="PrivacySettingsScreen__privacy">Personvern</string>
     <!-- Section header in privacy settings for disappearing message defaults -->
-    <string name="PrivacySettingsScreen__disappearing_messages">Tidsavgrensede meldinger</string>
+    <string name="PrivacySettingsScreen__disappearing_messages">Tidsbegrensede meldinger</string>
     <!-- Row in privacy settings that opens advanced privacy settings -->
     <string name="PrivacySettingsScreen__advanced">Avansert</string>
     <!-- Confirm button on the dialog explaining payment lock needs a device screen lock; opens the system settings -->
@@ -661,20 +688,45 @@
     <string name="PrivacySettingsScreen__signal">Molly</string>
     <!-- Link after the incognito keyboard disclaimer that opens a support article -->
     <string name="PrivacySettingsScreen__learn_more">Finn ut mer</string>
+    <!-- Section header in privacy settings above the rows for hidden and blocked contacts -->
+    <string name="PrivacySettingsScreen__hidden_and_blocked">Skjult og blokkert</string>
+    <!-- Row label in privacy settings shown when the user has no hidden contacts or no blocked contacts -->
+    <string name="PrivacySettingsScreen__none">Ingen</string>
+    <!-- Row title in privacy settings that opens the list of contacts the user has hidden -->
+    <string name="PrivacySettingsScreen__hidden">Skjult</string>
+    <!-- Row label in privacy settings showing how many contacts the user has hidden. Placeholder is the count. -->
+    <plurals name="PrivacySettingsScreen__d_hidden_contacts">
+        <item quantity="one">%1$d kontakt</item>
+        <item quantity="other">%1$d kontakter</item>
+    </plurals>
+
+    <!-- HiddenContactsScreen -->
+    <!-- Title of the screen listing the contacts the user has hidden -->
+    <string name="HiddenContactsScreen__hidden_contacts">Skjulte kontakter</string>
+    <!-- Explanation at the top of the hidden contacts screen -->
+    <string name="HiddenContactsScreen__hidden_contacts_description">Skjulte kontakter vises ikke i søk. Du får en meldingsforespørsel hvis de forsøker å sende deg en melding. Trykk på en kontakt for å gjøre den synlig igjen.</string>
+    <!-- Shown on the hidden contacts screen when the user hasn\'t hidden anyone -->
+    <string name="HiddenContactsScreen__no_hidden_contacts">Ingen skjulte kontakter</string>
+    <!-- Dialog title asking whether to unhide a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__unhide_s">Vil du gjøre %1$s synlig?</string>
+    <!-- Dialog body explaining what unhiding a contact does -->
+    <string name="HiddenContactsScreen__unhide_body">Denne personen vises i søk igjen og kan se profilen din.</string>
+    <!-- Dialog button that unhides a contact -->
+    <string name="HiddenContactsScreen__unhide">Vis</string>
 
     <!-- AppSettingsScreen -->
     <!-- String alerting user that backup storage limit has been reached -->
     <string name="AppSettingsFragment__backup_storage_limit_reached">Grensen for sikkerhetskopiering er nådd</string>
     <!-- String displayed in a snackbar when we successfully copy the backups subscriber id to the clipboard -->
-    <string name="AppSettingsFragment__copied_backups_subscriber_id_to_clipboard">Abonnent-ID for sikkerhetskopier kopiert til utklippstavlen</string>
+    <string name="AppSettingsFragment__copied_backups_subscriber_id_to_clipboard">Abonnent-ID for sikkerhetskopier er kopiert til utklippstavlen</string>
     <!-- String displayed in a snackbar when we successfully copy the donations subscriber id to the clipboard -->
-    <string name="AppSettingsFragment__copied_donor_subscriber_id_to_clipboard">Abonnent-ID for giver kopiert til utklippstavlen</string>
+    <string name="AppSettingsFragment__copied_donor_subscriber_id_to_clipboard">Abonnent-ID for giver er kopiert til utklippstavlen</string>
     <!-- String alerting user that backup failed -->
     <string name="AppSettingsFragment__couldnt_complete_backup">Sikkerhetskopiering kunne ikke fullføres</string>
     <!-- String displayed telling user to invite their friends to Signal -->
     <string name="AppSettingsFragment__invite_your_friends">Inviter vennene dine</string>
     <!-- String alerting user that something is wrong with their backups subscription -->
-    <string name="AppSettingsFragment__renew_your_signal_backups_subscription">Forny abonnementet ditt på sikkerhetskopiering av Signal</string>
+    <string name="AppSettingsFragment__renew_your_signal_backups_subscription">Forny abonnementet ditt på Sikre sikkerhetskopier</string>
     <!-- App settings row that opens privacy settings -->
     <string name="preferences__privacy">Personvern</string>
     <!-- Title of the top level app settings screen -->
@@ -684,11 +736,11 @@
     <!-- Warning row in app settings shown when the user\'s backups subscription was already redeemed -->
     <string name="AppSettingsScreen__couldnt_redeem_your_backups_subscription">Vi kunne ikke løse inn abonnementet ditt på sikkerhetskopiering</string>
     <!-- App settings row that opens donations -->
-    <string name="AppSettingsScreen__donate_to_signal">Gi penger til Signal</string>
+    <string name="AppSettingsScreen__donate_to_signal">Gi penger til Molly</string>
     <!-- App settings row that opens internal-only preferences -->
-    <string name="AppSettingsScreen__internal_preferences">Internal Preferences</string>
+    <string name="AppSettingsScreen__internal_preferences">Interne innstillinger</string>
     <!-- App settings row that opens linked devices -->
-    <string name="AppSettingsScreen__linked_devices">Koblede enheter</string>
+    <string name="AppSettingsScreen__linked_devices">Tilkoblede enheter</string>
     <!-- App settings row that opens notification settings -->
     <string name="AppSettingsScreen__notifications">Varsler</string>
     <!-- App settings row that opens payments -->
@@ -708,6 +760,21 @@
 
     <!-- Content description for the back button on the chats settings screen -->
     <string name="ChatsSettingsScreen__go_back">Gå tilbake</string>
+
+    <!-- StorageUsageOverview -->
+    <string name="preferences_storage__photos">Bilder</string>
+    <string name="preferences_storage__videos">Videoer</string>
+    <string name="preferences_storage__files">Filer</string>
+    <string name="preferences_storage__audio">Lyd</string>
+    <!-- Storage usage legend label for the size of the main message database -->
+    <string name="preferences_storage__messages">Meldinger</string>
+    <!-- Storage usage legend label for the size of downloaded sticker packs -->
+    <string name="preferences_storage__stickers">Klistremerker</string>
+    <!-- Storage usage legend label for all remaining app storage, such as other databases, caches and temporary files -->
+    <string name="preferences_storage__other">Annet</string>
+    <!-- Shown in place of the total storage size while usage is still being computed -->
+    <string name="preferences_storage__calculating">Beregner …</string>
+    <string name="preferences_storage__review_storage">Se gjennom lagring</string>
 
     <!-- TwoFactorVerifyScreen -->
     <!-- Title of the screens where the user verifies one of their two-factor authentication methods -->
@@ -735,7 +802,7 @@
 
     <!-- EditProfileNameScreen -->
     <!-- Title of the screen for editing your profile name -->
-    <string name="EditProfileNameFragment_your_name">Ditt navn</string>
+    <string name="EditProfileNameFragment_your_name">Navnet ditt</string>
     <!-- Hint for the first name field when editing your profile name -->
     <string name="EditProfileNameFragment_first_name">Fornavn</string>
     <!-- Hint for the last name field when editing your profile name -->
@@ -745,11 +812,42 @@
     <!-- Snackbar shown when your profile name couldn\'t be saved because of a network problem -->
     <string name="EditProfileNameScreen__failed_to_save_due_to_network_issues">Kunne ikke lagre på grunn av nettverksproblemer. Prøv igjen senere.</string>
 
+    <!-- KeepMessagesSettingsScreen -->
+    <string name="preferences__keep_messages">Behold meldinger</string>
+    <!-- Option for keeping messages forever when managing storage -->
+    <string name="preferences_storage__forever">For alltid</string>
+    <string name="preferences_storage__one_year">1 år</string>
+    <string name="preferences_storage__six_months">6 måneder</string>
+    <string name="preferences_storage__thirty_days">30 dager</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (time is a range like 30 days or 1 year etc) -->
+    <string name="ManageStorageSettingsFragment_keep_messages_duration_warning">Meldinger som er eldre enn dette, slettes for godt.</string>
+    <string name="preferences_storage__delete_older_messages">Vil du slette eldre meldinger?</string>
+    <string name="preferences_storage__this_will_permanently_delete_all_message_history_and_media">Dette sletter permanent alle meldingslogger og mediefiler som er eldre enn %1$s, fra denne enheten.</string>
+    <!-- Dialog action that confirms deleting older messages -->
+    <string name="preferences_storage__delete">Slett</string>
+
+    <!-- ChatLengthLimitSettingsScreen -->
+    <string name="preferences__conversation_length_limit">Meldingsgrense for samtaler</string>
+    <plurals name="preferences_storage__s_messages_plural">
+        <item quantity="one">%1$s melding</item>
+        <item quantity="other">%1$s meldinger</item>
+    </plurals>
+    <!-- Option for setting no limit of the length of chat messages -->
+    <string name="preferences_storage__none">Ingen</string>
+    <string name="preferences_storage__custom">Selvvalgt</string>
+    <!-- Warning message at the bottom of a settings screen indicating how messages will be deleted based on user\'s selection (limit is a number like 500 or 5,000) -->
+    <string name="ManageStorageSettingsFragment_chat_length_limit_warning">Når du når det valgte antallet meldinger, slettes gamle meldinger for godt.</string>
+    <!-- The body of an alert dialog that is shown when confirming a trim operation. Trimming will delete all but the most recent messages in a chat. The placeholder represents how many messages are kept in each chat. All older messages are deleted. -->
+    <plurals name="preferences_storage__this_will_permanently_trim_all_conversations_to_the_d_most_recent_messages">
+        <item quantity="one">Dette forkorter alle samtaler til den siste meldingen.</item>
+        <item quantity="other">Dette forkorter alle samtaler til de %1$s siste meldingene.</item>
+    </plurals>
+
     <!-- EditAboutScreen -->
     <!-- Title of the screen for editing the about text on your profile -->
     <string name="EditAboutFragment_about">Om</string>
     <!-- Placeholder in the about field when it is empty -->
-    <string name="EditAboutFragment_write_a_few_words_about_yourself">Skriv noen ord om deg selv…</string>
+    <string name="EditAboutFragment_write_a_few_words_about_yourself">Skriv noen ord om deg selv …</string>
     <!-- How many characters of the about text are used, out of the maximum, e.g. 125/140 -->
     <string name="EditAboutFragment_count">%1$d/%2$d</string>
     <!-- Preset about text -->
@@ -757,7 +855,7 @@
     <!-- Preset about text -->
     <string name="EditAboutFragment_encrypted">Kryptert</string>
     <!-- Preset about text -->
-    <string name="EditAboutFragment_be_kind">Vær grei</string>
+    <string name="EditAboutFragment_be_kind">Vær snill</string>
     <!-- Preset about text -->
     <string name="EditAboutFragment_coffee_lover">Kaffielsker</string>
     <!-- Preset about text -->
@@ -785,11 +883,11 @@
     <!-- Button that deletes your username -->
     <string name="UsernameEditFragment_delete">Slett</string>
     <!-- Snackbar shown when a username change failed because of a network problem -->
-    <string name="UsernameEditFragment_encountered_a_network_error">Det oppstod en nettverksfeil.</string>
+    <string name="UsernameEditFragment_encountered_a_network_error">Det oppsto en nettverksfeil.</string>
     <!-- Toast message shown if user exceeds the rate limit for reserving usernames -->
     <string name="UsernameEditFragment_rate_limit_exceeded_error">Du har gjort for mange forsøk. Prøv igjen senere.</string>
     <!-- Shown when the username someone typed already belongs to someone else -->
-    <string name="UsernameEditFragment_this_username_is_taken">Dette brukernavnet er tatt.</string>
+    <string name="UsernameEditFragment_this_username_is_taken">Dette brukernavnet er allerede i bruk.</string>
     <!-- Shown when a username has characters that usernames can\'t have -->
     <string name="UsernameEditFragment_usernames_can_only_include">Brukernavn kan bare inneholde a–Z, 0–9 og understrek.</string>
     <!-- Shown when a username starts with a digit -->
@@ -973,4 +1071,235 @@
     <string name="UsernameLinkSettingsScreen__allow_access">Gi tilgang</string>
     <!-- Shown when the camera permission was denied, or permanently denied, and a QR code can\'t be scanned -->
     <string name="UsernameLinkSettingsScreen__camera_needed">Du må gi Molly tilgang til kameraet for å skanne QR-koder</string>
+
+    <!-- ManageStorageSettingsScreen -->
+    <string name="preferences__storage">Lagring</string>
+    <string name="preferences_storage__storage_usage">Lagringsbruk</string>
+    <!-- Setting section title header for storage optimization -->
+    <string name="ManageStorageSettingsFragment__on_device_storage">Lagring på Molly</string>
+    <!-- Setting row title for storage optimization -->
+    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimal lagring på Molly</string>
+    <!-- Setting row explanation for storage optimization -->
+    <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Ubrukte mediefiler avlastes, men kan lastes ned fra sikkerhetskopien når som helst.</string>
+    <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
+    <string name="ManageStorageSettingsFragment_chat_limit">Meldingsgrense i samtaler</string>
+    <!-- Setting title for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_title">Bruk grenser på tilkoblede enheter</string>
+    <!-- Setting description for syncing automated chat limit trimming (deleting messages automatically by length or date) to linked devices -->
+    <string name="ManageStorageSettingsFragment_apply_limits_description">Når dette er slått på, slettes også meldinger fra de tilkoblede enhetene dine.</string>
+    <!-- Settings row title text that can be clicked to delete all messages and associated data from the device -->
+    <string name="ManageStorageSettingsFragment_delete_message_history">Slett meldingslogg</string>
+    <!-- Dialog title shown when selecting delete message history from manage storage -->
+    <string name="preferences_storage__delete_message_history">Vil du slette meldingsloggen?</string>
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device">Dette sletter alle meldingslogger og mediefiler fra denne enheten permanent.</string>
+    <!-- Dialog message warning about delete chat message history will delete everything everywhere including linked devices -->
+    <string name="preferences_storage__this_will_delete_all_message_history_and_media_from_your_device_linked_device">Dette sletter alle meldingslogger og mediefiler fra denne enheten og alle tilkoblede enheter permanent.</string>
+    <string name="preferences_storage__are_you_sure_you_want_to_delete_all_message_history">Er du sikker på at du vil slette alle meldingslogger?</string>
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone">Alle meldingslogger slettes permanent. Denne handlingen kan ikke angres.</string>
+    <!-- Secondary warning dialog message about deleting all chat message history from everything everywhere including linked devices -->
+    <string name="preferences_storage__all_message_history_will_be_permanently_removed_this_action_cannot_be_undone_linked_device">Alle meldingslogger slettes permanent fra alle enheter. Denne handlingen kan ikke angres.</string>
+    <string name="preferences_storage__delete_all_now">Slett alt nå</string>
+    <!-- Dialog message for paid tier pending dialog -->
+    <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Optimalisering av lagring kan kun brukes med betalingsabonnement på Sikre sikkerhetskopier. Abonnementet ditt på sikkerhetskopiering er ikke aktivert ennå. Prøv igjen senere.</string>
+    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Mediefilene fjernes fra den lokale sikkerhetskopien din</string>
+    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Du kan slå på «Optimal lagring på Molly» for å avlaste de gamle mediefilene på enheten din. Du kan laste dem ned igjen når du ønsker. Dette sletter også gamle mediefiler fra den lokale sikkerhetskopien.</string>
+    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <string name="ManageStorageSettingsFragment__turn_on">Slå på</string>
+
+    <!-- MutedNotificationsScreen -->
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body">Ring eller varsle når et nytt anrop starter mens varsler for denne samtalen er deaktivert.</string>
+    <!-- Description for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsFragment__calls_body_global">Ring eller varsle når et nytt anrop startes i en samtale der varsler er deaktivert.</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body">Få et varsel når du blir nevnt i samtalen mens varsler for denne samtalen er deaktivert.</string>
+    <!-- Description for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsFragment__mentions_body_global">Få et varsel når du blir nevnt i en samtale der varsler er deaktivert.</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body">Få et varsel når noen svarer på meldingen din mens varsler i denne samtalen er deaktivert.</string>
+    <!-- Description for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsFragment__replies_body_global">Få et varsel når noen svarer på meldingene dine i en samtale der varsler er deaktivert.</string>
+    <!-- Header to describe screen that shows while muted settings -->
+    <string name="MutedNotificationsFragment__while">Når varsler er deaktivert</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="MutedNotificationsScreen__calls">Anrop</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="MutedNotificationsScreen__mentions">Omtaler</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="MutedNotificationsScreen__replies">Svar</string>
+
+    <!-- NotificationsSettingsScreen -->
+    <!-- Displayed in a toast when we fail to open the ringtone picker -->
+    <string name="NotificationSettingsFragment__failed_to_open_picker">Kunne ikke åpne velgeren.</string>
+    <!-- Banner title when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__to_enable_notifications">Du må gi Molly tillatelse til å vise varsler før du kan slå dem på.</string>
+    <!-- Banner action when notification permission is disabled -->
+    <string name="NotificationSettingsFragment__turn_on">Slå på varsler</string>
+    <string name="NotificationsSettingsFragment__calls">Anrop</string>
+    <string name="NotificationsSettingsFragment__contact_joins_signal">Kontakt blir med på Signal</string>
+    <!-- Notification preference summary text -->
+    <string name="NotificationsSettingsFragment__create_a_profile_to_receive_notifications_only_from_people_and_groups_you_choose">Lag en profil for å motta varsler fra bare de personene og gruppene du ønsker å høre fra.</string>
+    <!-- Notification body to get notified when someone joins Signal -->
+    <string name="NotificationsSettingsFragment__notify_contact">Få et varsel når en av personene i kontaktlisten din registrerer seg på Signal.</string>
+    <!-- Option to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset">Tilbakestill innstillingene for varsler</string>
+    <!-- Dialog to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_body">Vil du tilbakestille innstillingene for varsler for alle samtaler?</string>
+    <!-- Confirmation button to reset dialog -->
+    <string name="NotificationsSettingsFragment__reset_confirm">Tilbakestill</string>
+    <!-- Option body to reset their notification settings -->
+    <string name="NotificationsSettingsFragment__reset_notifications">Tilbakestill innstillingene til standard, inkludert de egendefinerte innstillingene for samtalene dine.</string>
+    <!-- Notification header for sounds -->
+    <string name="NotificationsSettingsFragment__sounds">Lyder</string>
+    <string name="NotificationsSettingsFragment__unknown_ringtone">Ukjent ringetone</string>
+    <!-- Title for toggle row to control call settings while muted -->
+    <string name="NotificationsSettingsScreen__calls">Anrop</string>
+    <!-- Title for toggle row to control mentions settings while muted -->
+    <string name="NotificationsSettingsScreen__mentions">Omtaler</string>
+    <!-- Notification preference header -->
+    <string name="NotificationsSettingsScreen__notification_profiles">Varslingsprofiler</string>
+    <string name="NotificationsSettingsScreen__notifications">Varsler</string>
+    <!-- Title for toggle row to control replies settings while muted -->
+    <string name="NotificationsSettingsScreen__replies">Svar</string>
+    <string name="NotificationsSettingsScreen__silent">Stille</string>
+    <!-- Option in settings to turn on unread reminders -->
+    <string name="NotificationsSettingsScreen__unread_reminders">Uleste påminnelser</string>
+    <string name="arrays__default">Standard</string>
+    <string name="arrays__high">Høy</string>
+    <!-- Setting title that represent an abstract priority to assign to notifications as the max/highest priority a notification can be within the system. -->
+    <string name="arrays__max">Maks</string>
+    <string name="arrays__name_and_message">Navn og melding</string>
+    <string name="arrays__name_only">Kun navn</string>
+    <string name="arrays__no_name_or_message">Verken navn eller melding</string>
+    <string name="preferences__blue">Blå</string>
+    <!-- Preference header for call notifications -->
+    <string name="preferences__call_notifications">Anropsvarsler</string>
+    <string name="preferences__change_sound_and_vibration">Endre lyd og vibrering</string>
+    <string name="preferences__customize">Tilpass</string>
+    <string name="preferences__cyan">Cyan</string>
+    <!-- Preference menu item to use the default sound for notifications -->
+    <string name="preferences__default">Standard</string>
+    <!-- Preference item menu to enable notifications -->
+    <string name="preferences__enable_notifications">Slå på varsler</string>
+    <string name="preferences__fast">Raskt</string>
+    <string name="preferences__five_times">Fem ganger</string>
+    <string name="preferences__green">Grønn</string>
+    <string name="preferences__led_color">LED-farge</string>
+    <string name="preferences__magenta">Magenta</string>
+    <string name="preferences__never">Aldri</string>
+    <string name="preferences__normal">Normal</string>
+    <string name="preferences__one_time">Én gang</string>
+    <string name="preferences__orange">Oransje</string>
+    <string name="preferences__pref_led_blink_title">LED-blinkemønster</string>
+    <string name="preferences__red">Rød</string>
+    <string name="preferences__repeat_alerts">Gjenta varsler</string>
+    <string name="preferences__slow">Langsomt</string>
+    <!-- Preference menu item to control the sound of notifications -->
+    <string name="preferences__sound">Lyd</string>
+    <string name="preferences__ten_times">Ti ganger</string>
+    <string name="preferences__three_times">Tre ganger</string>
+    <string name="preferences__two_times">To ganger</string>
+    <string name="preferences__vibrate">Vibrer</string>
+    <string name="preferences__white">Hvit</string>
+    <string name="preferences_notifications__in_chat_sounds">Samtalelyder</string>
+    <!-- Body option in settings to turn on reaction notifications    -->
+    <string name="preferences_notifications__notify_reaction">Vis varsler for reaksjoner på meldinger du har sendt.</string>
+    <!-- Body option to turn on unread reminders -->
+    <string name="preferences_notifications__notify_unread">Varsle meg når det finnes uleste meldinger i samtaler der varslene er deaktivert.</string>
+    <!-- Option in settings that will provide a shortcut to notification system settings to control the priority of Signal notifications -->
+    <string name="preferences_notifications__priority">Prioritet</string>
+    <!-- Option in settings to turn on reaction notifications -->
+    <string name="preferences_notifications__reaction">Reaksjoner</string>
+    <string name="preferences_notifications__ringtone">Ringetone</string>
+    <string name="preferences_notifications__show">Vis</string>
+    <!-- Option in settings to trouble shoot delayed notifications -->
+    <string name="preferences_notifications__troubleshoot">Kjør feilsøking av varsler</string>
+    <!-- Preference item to set notification settings when chats are muted -->
+    <string name="preferences_notifications__while_muted">Når varsler er deaktivert</string>
+
+    <!-- SelectRecipientsScreen -->
+    <!-- Call to action button on contact picker for adding to profile -->
+    <string name="SelectRecipientsFragment__add">Legg til</string>
+    <!-- Title for add recipients to notification profile screen in create flow -->
+    <string name="SelectRecipientsScreen__allowed_notifications">Tillatte varsler</string>
+
+    <!-- AdvancedPrivacySettingsScreen -->
+    <string name="preferences__advanced">Avansert</string>
+    <string name="preferences_advanced__always_relay_calls">Omdiriger alle anrop</string>
+    <string name="preferences_advanced__relay_all_calls_through_the_signal_server_to_avoid_revealing_your_ip_address">Omdiriger alle anrop gjennom Signal-tjenesten for å unngå å avsløre IP-adressen din til kontakten din. Aktivering vil redusere samtalekvaliteten.</string>
+    <!-- Heading for the \'censorship circumvention\' section of privacy preferences -->
+    <string name="preferences_communication__category_censorship_circumvention">Omgåelse av sensur</string>
+    <!-- Title of the \'censorship circumvention\' toggle switch -->
+    <string name="preferences_communication__censorship_circumvention">Omgåelse av sensur</string>
+    <string name="preferences_communication__censorship_circumvention_if_enabled_signal_will_attempt_to_circumvent_censorship">Når dette er aktivert, forsøker Molly å omgå sensur. Ikke slå på denne funksjonen med mindre du er i et område hvor Molly er sensurert.</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that we automatically enabled it because we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_has_been_activated_based_on_your_accounts_phone_number">Omgåelse av sensur har blitt aktivert basert på telefonnummeret som kontoen din er registrert med.</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you disabled it even though we believe you\'re in a censored country -->
+    <string name="preferences_communication__censorship_circumvention_you_have_manually_disabled">Du har manuelt deaktivert omgåelse av sensur.</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re already connected to the Signal service -->
+    <string name="preferences_communication__censorship_circumvention_is_not_necessary_you_are_already_connected">Omgåelse av sensur er ikke nødvendig. Du er allerede koblet til Signal-tjenesten.</string>
+    <!-- Summary text for \'censorship circumvention\' toggle. Indicates that you cannot use it because you\'re not connected to the internet -->
+    <string name="preferences_communication__censorship_circumvention_can_only_be_activated_when_connected_to_the_internet">Omgåelse av sensur kan bare slås på når telefonen er koblet til internett.</string>
+    <string name="preferences_communication__category_sealed_sender">Forseglet avsender</string>
+    <string name="AdvancedPrivacySettingsFragment__show_status_icon">Vis statusikon</string>
+    <string name="AdvancedPrivacySettingsFragment__show_an_icon">Vis et statusikon i meldingsdetaljer når de ble levert ved bruk av forseglet avsender.</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone">Tillat fra hvem som helst</string>
+    <string name="preferences_communication__sealed_sender_allow_from_anyone_description">Aktiver forseglet avsender for innkommende meldinger fra avsendere og personer du ikke har delt profilen din med.</string>
+    <!-- Preference title for automatic key verification -->
+    <string name="preferences_automatic_key_verification">Automatisk kodebekreftelse</string>
+    <!-- Preference summary for automatic key verification -->
+    <string name="preferences_automatic_key_verification_body">Når dette er aktivert, forsøker Molly å bekrefte krypteringen i personlige samtaler automatisk.</string>
+
+    <!-- ExpireTimerSettingsScreen -->
+    <!-- Title of the screen for choosing a disappearing messages timer -->
+    <string name="ExpireTimerSettingsScreen__disappearing_messages">Tidsbegrensede meldinger</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_new_chats_started_by_you_will_disappear_after_they_have_been_seen">Når dette er aktivert, forsvinner nye og mottatte meldinger i nye samtaler du starter, etter at de har blitt sett.</string>
+    <string name="ExpireTimerSettingsFragment__when_enabled_new_messages_sent_and_received_in_this_chat_will_disappear_after_they_have_been_seen">Når dette er aktivert, forsvinner nye meldinger som er sendt og mottatt i denne samtalen, etter at de har blitt sett.</string>
+    <string name="ExpireTimerSettingsFragment__off">Av</string>
+    <string name="ExpireTimerSettingsFragment__4_weeks">4 uker</string>
+    <string name="ExpireTimerSettingsFragment__1_week">1 uke</string>
+    <string name="ExpireTimerSettingsFragment__1_day">1 dag</string>
+    <string name="ExpireTimerSettingsFragment__8_hours">8 timer</string>
+    <string name="ExpireTimerSettingsFragment__1_hour">1 time</string>
+    <string name="ExpireTimerSettingsFragment__5_minutes">5 minutter</string>
+    <string name="ExpireTimerSettingsFragment__30_seconds">30 sekunder</string>
+    <string name="ExpireTimerSettingsFragment__custom_time">Selvvalgt tid</string>
+    <string name="ExpireTimerSettingsFragment__save">Lagre</string>
+
+    <!-- AccountSettingsScreen -->
+    <!-- Snackbar shown after the user creates a PIN -->
+    <string name="AccountSettingsScreen__pin_created">PIN-koden er laget.</string>
+    <!-- Snackbar shown when wiping all of the app\'s data on this device fails -->
+    <string name="AccountSettingsScreen__delete_all_data_failed">Kunne ikke slette data</string>
+    <string name="preferences_app_protection__failed_to_enable_registration_lock">Kunne ikke slå på registreringslås.</string>
+    <string name="preferences_app_protection__failed_to_disable_registration_lock">Kunne ikke slå av registreringslås.</string>
+
+    <!-- AdvancedPinSettingsScreen -->
+    <!-- Title of toolbar for the advanced pin settings screen -->
+    <string name="preferences__advanced_pin_settings_title">Avanserte innstillinger for PIN-kode</string>
+    <string name="preferences__enable_pin">Aktiver PIN-kode</string>
+    <string name="preferences__pins_keep_information_stored_with_signal_encrypted_so_only_you_can_access_it">PIN-koder holder informasjon som er lagret i Signal, kryptert, slik at bare du kan få tilgang til den. Profilen din, innstillingene dine og kontaktene dine gjenopprettes når du installerer Signal på nytt. Du trenger ikke PIN-koden for å åpne appen.</string>
+    <string name="preferences__disable_pin">Deaktiver PIN-kode</string>
+    <string name="preferences__if_you_disable_the_pin_you_will_lose_all_data">Hvis du deaktiverer PIN-koden, mister du all informasjon når du registrerer Signal på nytt, med mindre du manuelt tar en sikkerhetskopi og gjenoppretter innholdet. Du kan ikke slå på registreringslåsen mens PIN-koden er deaktivert.</string>
+    <string name="ApplicationPreferencesActivity_pins_are_required_for_registration_lock">PIN-koder er påkrevd for registreringslås. For å deaktivere PIN-koder må du først deaktivere registreringslåsen.</string>
+    <string name="ApplicationPreferencesActivity_record_payments_recovery_phrase">Angi gjenopprettingspassord for betalinger</string>
+    <string name="ApplicationPreferencesActivity_before_you_can_disable_your_pin">Før du kan deaktivere PIN-koden din må du registrere gjenopprettingspassordet for betalinger for å sikre at du kan gjenopprette betalingskontoen din.</string>
+    <string name="ApplicationPreferencesActivity_record_phrase">Angi passord</string>
+    <!-- The title of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_title">Lag en ny sikkerhetskode</string>
+    <!-- The body of a dialog letting the user know they have to rotate their recovery key if they want to disable PINs -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_body">Du må lage og registrere en ny sikkerhetskode før du kan deaktivere PIN-koden din.</string>
+    <!-- The confirmation button for a dialog letting the user know they have to rotate their recovery key if they want to disable PINs. If they click the button, they will be taken to a flow to rotate their key. -->
+    <string name="AdvancedPinSettingsFragment_rotate_aep_dialog_positive_button">Opprett kode</string>
+    <string name="ApplicationPreferencesActivity_pin_created">PIN-koden er opprettet.</string>
+    <string name="ApplicationPreferencesActivity_pin_disabled">PIN-koden er deaktivert.</string>
+
+    <!-- Title of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard_changes">Vil du forkaste endringene?</string>
+    <!-- Body of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__you_will_lose_changes">Du mister endringene dine.</string>
+    <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
+    <string name="AppSettingsNavigation__discard">Forkast</string>
 </resources>

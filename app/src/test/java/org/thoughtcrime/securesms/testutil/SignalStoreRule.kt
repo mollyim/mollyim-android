@@ -12,10 +12,11 @@ import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
 import org.junit.runner.Description
 import org.junit.runners.model.Statement
-import org.thoughtcrime.securesms.keyvalue.KeyValueDataSet
-import org.thoughtcrime.securesms.keyvalue.KeyValueStore
-import org.thoughtcrime.securesms.keyvalue.MockKeyValuePersistentStorage
-import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore
+import org.signal.remoteconfig.RemoteConfig
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
+import org.thoughtcrime.securesms.dependencies.AppRemoteConfigDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 
 /**
@@ -28,8 +29,9 @@ class SignalStoreRule : TestRule {
   private val storeRule = object : ExternalResource() {
     override fun before() {
       val application = ApplicationProvider.getApplicationContext<Application>()
-      PlainTextKeyValueStore.init(application)
+      PreferenceStores.init(application)
       SignalStore.testInject(SignalStore(application, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())))
+      RemoteConfig.initDependencies(AppRemoteConfigDependencies)
     }
 
     override fun after() {

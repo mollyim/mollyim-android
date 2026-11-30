@@ -12,8 +12,6 @@
     <string name="PassphraseCreateActivity_turn_on_database_encryption">Ενεργοποίηση κρυπτογράφησης βάσης δεδομένων</string>
     <string name="arrays__on_inactivity_timeout">Αν περάσεις ένα συγκεκριμένο χρονικό διάστημα χωρίς να ξεκλειδώσεις τη συσκευή σου</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Το Molly είναι κλειδωμένο</string>
-    <string name="preferences__include_beta_updates">Συμπερίληψη δοκιμαστικών εκδόσεων</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Οι δοκιμαστικές εκδόσεις προορίζονται για δοκιμές και ίσως περιέχουν σφάλματα</string>
     <string name="preferences__map_hybrid">Υβριδικό</string>
     <string name="preferences__map_terrain">Εδάφους</string>
     <string name="ConversationSettingsFragment__add_to_your_phones_contacts">Προσθήκη στις επαφές της συσκευής σου</string>
@@ -32,8 +30,6 @@
     <string name="preferences_network__check_connection">Έλεγχος σύνδεσης</string>
     <string name="preferences_network__connecting">Συνδέεται…</string>
     <string name="arrays__none">Κανένα</string>
-    <string name="preferences__autoupdate_molly">Αυτόματη ενημέρωση Molly</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Περιοδικός έλεγχος για νέες κυκλοφορίες και αίτηση για εγκατάσταση</string>
     <string name="preferences_network__connection">Σύνδεση</string>
     <string name="preferences_network__host">Εξυπηρετητής</string>
     <string name="preferences_network__port">Θύρα</string>
@@ -52,10 +48,7 @@
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Αυτόματος έλεγχος για ενημερώσεις;</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">Ο χρήστης %1$s δεν είναι καταχωρημένος στο Signal</string>
     <string name="BioTextPreference_no_linked_devices">Χωρίς συνδεδεμένες συσκευές</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Νέα δραστηριότητα ενώ είναι κλειδωμένο</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Λήψη ειδοποιήσεων για μηνύματα ή αναπάντητες κλήσεις όσο η εφαρμογή είναι κλειδωμένη.</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Αν η συσκευή σου δε μπορεί να σαρώσει τον κωδικό QR, μπορείς να εισαγωγείς χειροκίνητα τον σύνδεσμο που έχει κωδικοποιηθεί στον κωδικό QR.</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Έλεγχος για ενημερώσεις</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Θα ενημερώνεσαι για τυχόν διαθέσιμες ενημερώσεις</string>
     <plurals name="BioTextPreference_n_linked_devices">
         <item quantity="one">%d συνδεδεμένη συσκευή</item>
@@ -68,26 +61,16 @@
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Το Molly υποστηρίζει σύνδεση με άλλες συσκευές Android που χρησιμοποιούν Molly, καθώς και επιτραπέζιους υπολογιστές και iPad με Signal.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Για συσκευές Android: Επισκέψου το %s για να εγκατάσταση του Molly.</string>
     <string name="DonateMegaphone_molly_is_free_software">Το Molly είναι δωρεάν λογισμικό</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Για ενημερώσεις, παρακαλώ έλεγξε το κατάστημα των εφαρμογών σου. Αυτή η έκδοση δεν περιέχει ενσωματωμένο πρόγραμμα ενημέρωσης.</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Το Molly μπορεί να ελέγχει περιοδικά για νέες εκδόσεις και να σου ζητά να τις εγκαταστήσεις.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Λυπούμαστε, αυτή η λειτουργία απαιτεί ειδοποιήσεις push που παραδίδονται μέσω FCM ή UnifiedPush, οι οποίες προς το παρόν δεν είναι διαθέσιμες.</string>
     <string name="BiometricDialogFragment__biometric_verification">Βιομετρική ταυτοποίηση</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">δ</string>
     <string name="RegistrationActivity_link_device">Σύνδεση με υπάρχουσα συσκευή</string>
     <string name="RegistrationActivity_device_name_description">Όνομα συσκευής</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Τελευταίος έλεγχος: %s</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Επέτρεψε στο Molly να παρέχει έγκαιρες ειδοποιήσεις, ακόμη και όταν η συσκευή σου είναι σε αναμονή.</string>
     <string name="DozeReminder_disable_battery_restrictions">Απενεργοποίηση περιορισμών μπαταρίας</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Προέκυψε σφάλμα κατά την εγγραφή για ειδοποιήσεις push. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Παρακαλούμε έλεγξε εάν οι Υπηρεσίες Google Play είναι εγκατεστημένες και ενεργοποιημένες ή μεταβάσου σε μια εναλλακτική υπηρεσία push.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Αδυναμία εγγραφής με Υπηρεσίες Play</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Μετάβαση σε μια εναλλακτική υπηρεσία push στις ρυθμίσεις &gt; Ειδοποιήσεις ή διόρθωση του θέματος με τις Υπηρεσίες Play.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Ειδοποιήσεις push</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Επέλεξε την υπηρεσία που προτιμάς για ειδοποιήσεις push. Εάν δεν είναι διαθέσιμη, η εφαρμογή θα χρησιμοποιήσει αυτόματα το WebSocket για να διασφαλίσει την παράδοση των ειδοποιήσεων.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Υπηρεσία παράδοσης</string>
     <string name="IncomingMessageObserver_websocket_service">Υπηρεσία WebSocket</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Ρύθμιση UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Διακομιστής MollySocket</string>
     <string name="UnifiedPushSettingsFragment__none_available">Κανένα διαθέσιμο</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Εφαρμογή διανομής</string>
     <string name="UnifiedPushSettingsFragment__status">Κατάσταση</string>
@@ -110,7 +93,6 @@
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_password">Η εγγραφή σου στο MollySocket δεν είναι πλέον έγκυρη. Παρακαλώ αφαίρεσε τη συνδεδεμένη συσκευή και δοκίμασε να εγγραφείς ξανά.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_uuid">Ο λογαριασμός σου απορρίφθηκε από τον διακομιστή MollySocket. Παρακαλούμε ελέγξτε τα επιτρεπόμενα UUIDs στη ρύθμιση του διακομιστή.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_no_distributor">Δεν έχει εγκατασταθεί διανομέας UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Για να χρησιμοποιήσεις το UnifiedPush, χρειάζεσαι πρόσβαση σε διακομιστή MollySocket για να συνδέσεις τον λογαριασμό σου στο Signal.\n\nΞεκίνα με τη σάρωση του κωδικού QR που παρέχεται από τον διακομιστή σου.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_air_gapped_pending">Αναμονή επιβεβαίωσης από τον διακομιστή MollySocket</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_endpoint">Ο διακομιστής push σου απορρίφθηκε από τον διακομιστή MollySocket. Παρακαλούμε έλεγξε τα επιτρεπόμενα τελικά σημεία στη διαμόρφωση διακομιστή.</string>
     <string name="MollySocketLink_scan_the_qr_code">Σάρωσε τον κωδικό QR που εμφανίζεται στην αρχική σελίδα του διακομιστή MollySocket ή στην κονσόλα.</string>
@@ -125,8 +107,6 @@
     <string name="preferences__follow_system">Βάσει συστήματος</string>
     <string name="UnifiedPushNotificationBuilder__registration_failed">Η εγγραφή με τον διανομέα UnifiedPush απέτυχε. Αυτό θα μπορούσε να οφείλεται σε ένα ζήτημα δικτύου ή σε μια αγνοούμενη απαίτηση από τον διανομέα σου.</string>
     <string name="MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code">Προσπάθησε να σαρώσεις μια άλλη εικόνα που περιέχει έναν κωδικό MollySocket QR.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Οι υπηρεσίες Google Play αναβαθμίζονται ή είναι προσωρινά μη διαθέσιμες. Παρακαλώ ξαναπροσπάθησε.</string>
     <string name="please_wait">Περίμενε λίγο…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Να ειδοποιούμαι όταν…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Αντίγραψε ή μοιράσου έναν σύνδεσμο ονόματος χρήστη</string>
 </resources>

@@ -17,7 +17,6 @@
     <string name="ProxyManager_successfully_started_orbot">Orbot elindult</string>
     <string name="BioTextPreference_no_linked_devices">Nincsenek kapcsolt eszközök</string>
     <string name="NetworkPreferenceFragment_molly_wont_connect_without_orbot_which_is_not_installed_on_this_device">Molly nem fog kapcsolódni Orbot nélkül, ami jelenleg nem telepített eszközén.</string>
-    <string name="preferences__autoupdate_molly">Molly auto frissítése</string>
     <string name="NetworkPreferenceFragment_a_valid_port_number_is_between_0_and_65535">A helyes port csak 0 és 65535 között lehet</string>
     <string name="preferences_network__host">Hoszt</string>
     <plurals name="BioTextPreference_n_linked_devices">
@@ -42,17 +41,13 @@
     <string name="BackupsPreferenceFragment__change_schedule">Ütemezés változtatása</string>
     <string name="arrays__tor_via_orbot">Orbot-os Tor</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Jelmondat legyen szükséges a Molly feloldására\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Frissítések keresése</string>
     <string name="preferences_network__connection">Kapcsolat</string>
     <string name="DonateMegaphone_molly_is_free_software">A Molly egy ingyenes szoftver</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Időközönként új verziók keresése és telepítése</string>
     <string name="DeviceAddFragment__link_without_scanning">Link szkennelés nélkül</string>
     <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">Kérem adjon meg jelmondatot a helyi adatok titkosítására.\n\nEnnek egy erős jelmondatnak kell lennie.</string>
     <string name="NetworkPreferenceFragment_missing_orbot_app">Hiányzó Orbot app</string>
     <string name="arrays__daily">Naponta</string>
-    <string name="preferences__include_beta_updates">Beleértve a béta frissítéseket is</string>
     <string name="arrays__none">Nincs</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">A béta verziók lényege a tesztelés, ezért tartalmazhatnak hibákat</string>
     <string name="BiometricDialogFragment__biometric_verification">Azonosítás biometriával</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly időközönként rákereshet, hogy van e új frissítés és rákérdez a telepítésükre.</string>
     <string name="preferences__map_terrain">Terep</string>
@@ -64,12 +59,7 @@
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s nem regisztrált még fel Signal-ra</string>
     <string name="arrays__weekly">Hetente</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Immáron állíthat be jelmondatot az adatbázisa titkosításához. Amíg nem kerül feloldásra, Molly nem fogad be se értesítéseket, se hívásokat. Ez segít az adatok megőrzéséhez ellopott eszközökön.</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Értesítések üzenetekről és nem fogadott hívásokról, amíg az app le volt zárva.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Ehhez a funkcióhoz push értesítések kellenek FCM vagy UnifiedPush-on keresztül. Ezek sajnos nem elérhetőek.</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Új aktivitás míg le volt zárva</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly zárolva</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">A Google Play Szolgáltatások épp frissítés alatt áll, vagy átmenetileg nem elérhető. Kérlek próbáld újra.</string>
     <string name="please_wait">Kérlek várj…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Értesítsen mikor…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Felhasználónév hivatkozás másolása vagy megosztása</string>
 </resources>

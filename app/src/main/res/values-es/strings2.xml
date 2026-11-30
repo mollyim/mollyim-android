@@ -30,8 +30,6 @@
     <string name="NetworkPreferenceFragment_get_orbot">Descargar Orbot</string>
     <string name="NetworkPreferenceFragment_missing_orbot_app">Falta la aplicación Orbot</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot iniciado</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Comprobar periódicamente si hay versiones nuevas y pedir que se instalen</string>
-    <string name="preferences__autoupdate_molly">Actualizar Molly automáticamente</string>
     <string name="arrays__tor_via_orbot">Tor mediante Orbot</string>
     <string name="preferences_network__online">En línea</string>
     <string name="preferences_network__connecting">Conectando…</string>
@@ -47,8 +45,6 @@
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">¡Mantenemos a Molly con su apoyo! Considere la posibilidad de donar en Open Collective.</string>
     <string name="WipeMemoryService_clearing_unencrypted_data_from_ram">Borrando datos no cifrados de la RAM</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">¿Borrar y desactivar el registro de depuración\?</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Las versiones beta están destinadas a las pruebas y pueden contener errores</string>
-    <string name="preferences__include_beta_updates">Incluir actualizaciones beta</string>
     <string name="DeviceAddFragment__link_without_scanning">Enlazar sin escanear</string>
     <string name="BiometricDialogFragment__biometric_verification">Verificación biométrica</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Por favor, confirma que eres realmente tú para usar Molly</string>
@@ -60,17 +56,11 @@
     </plurals>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly puede comprobar periódicamente si hay nuevas versiones y pedirte que las instales.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">¿Recibir actualizaciones automáticamente\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Comprobar si hay actualizaciones</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Se le notificará cuando haya actualizaciones disponibles</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s no está registrado/a en Signal</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="RegistrationActivity_device_name_description">Nombre del dispositivo</string>
     <string name="RegistrationActivity_link_device">Vincular a un dispositivo existente</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Lo sentimos, esta función requiere notificaciones push enviadas a través de FCM o UnifiedPush, que actualmente no están disponibles.</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nueva actividad mientras está bloqueado</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Recibe notificaciones de mensajes o llamadas perdidas cuando la aplicación esté bloqueada.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Para conocer las actualizaciones, consulta tu tienda de aplicaciones. Esta versión no incluye un actualizador dentro de la aplicación.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Última comprobación: %s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly está bloqueado</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Utiliza Molly en otro dispositivo. Tus mensajes se sincronizarán con tus dispositivos vinculados.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Molly en otro dispositivo</string>
@@ -78,23 +68,15 @@
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Una vez vinculados, los mensajes nuevos se sincronizan entre los dispositivos, pero el historial de mensajes anteriores no se transfiere.</string>
     <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Molly permite enlazar con otros dispositivos Android que ejecuten Molly, así como con ordenadores de sobremesa e iPads que ejecuten Signal.</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Para dispositivos Android: Visita %s para instalar Molly.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Servicio de entrega</string>
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Permite que Molly envíe notificaciones de forma oportuna, incluso cuando el dispositivo está en espera.</string>
     <string name="DozeReminder_disable_battery_restrictions">Deshabilitar las restricciones de la batería</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Cambiar a un servicio de envío por push alternativo en Ajustes &gt; Notificaciones o solucionar el problema con Play Services.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">No se puede registrar con Google Play Services</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Notificaciones push</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Seleccione su servicio preferido para las notificaciones push. Si no está disponible, la aplicación utilizará automáticamente WebSocket para garantizar que se entreguen las notificaciones.</string>
     <string name="IncomingMessageObserver_websocket_service">Servicio de WebSocket</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Se ha producido un error al registrarse para recibir notificaciones push. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Por favor, comprueba si Google Play Services está instalado y activado, o cambia a un servicio push alternativo.</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Para utilizar UnifiedPush, necesita acceso a un servidor MollySocket para vincular su cuenta de Signal.\n\nComience escaneando el código QR proporcionado por su servidor.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_air_gapped_pending">Esperando confirmación del servidor MollySocket</string>
     <string name="UnifiedPushSettingsFragment__status_summary_forbidden_endpoint">El punto de acceso fue vetado por el servidor</string>
     <string name="UnifiedPushSettingsFragment__status_summary_forbidden_uuid">El servidor rechazó el ID de la cuenta</string>
     <string name="UnifiedPushSettingsFragment__tap_to_request_a_test_notification_from_mollysocket">Toque para solicitar una notificación de prueba de MollySocket</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configurar UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Servidor MollySocket</string>
     <string name="UnifiedPushSettingsFragment__none_available">Ninguno disponible</string>
     <string name="UnifiedPushSettingsFragment__status">Estado</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Aplicación del distribuidor</string>
@@ -127,8 +109,6 @@
     <string name="app_icon_label_moon">Luna</string>
     <string name="app_icon_label_music">Música</string>
     <string name="preferences__follow_system">Seguir al sistema</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Servicios de Google Play se está actualizando o está temporalmente no disponible. Inténtalo de nuevo.</string>
     <string name="please_wait">Espera un momento…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Notificarme cuando…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Copiar o compartir un enlace de alias</string>
 </resources>

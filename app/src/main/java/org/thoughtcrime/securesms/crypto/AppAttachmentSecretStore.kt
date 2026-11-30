@@ -7,9 +7,9 @@ package org.thoughtcrime.securesms.crypto
 
 import android.content.Context
 import org.signal.core.util.crypto.AttachmentSecretStore
-import org.thoughtcrime.securesms.database.KeyValueDatabase
+import org.signal.storage.keyvalue.KeyValueDatabase
+import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.database.SignalDatabase
-import org.thoughtcrime.securesms.keyvalue.PlainTextKeyValueStore
 
 object AppAttachmentSecretStore : AttachmentSecretStore {
   override fun getAttachmentUnencryptedSecret(context: Context): String? {

@@ -31,8 +31,6 @@
     <string name="NetworkPreferenceFragment_missing_orbot_app">Отсутствует приложение Orbot</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot запущен</string>
     <string name="arrays__tor_via_orbot">Tor через Orbot</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Периодически проверять новые релизы и предлагать их установить</string>
-    <string name="preferences__autoupdate_molly">Автообновление Molly</string>
     <string name="preferences_network__online">В сети</string>
     <string name="preferences_network__connecting">Подключение…</string>
     <string name="preferences_network__check_connection">Проверить соединение</string>
@@ -48,8 +46,6 @@
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Если ваше устройство не может сосканировать QR-код, вы можете вручную ввести закодированную в нем ссылку.</string>
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Удалить и отключить лог отладки\?</string>
     <string name="DeviceAddFragment__link_without_scanning">Связать без сканирования</string>
-    <string name="preferences__include_beta_updates">Включить бета-версии обновлений</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Бета-версии предназначены для тестирования и могут содержать ошибки</string>
     <string name="BiometricDialogFragment__biometric_verification">Биометрическая верификация</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Пожалуйста, подтвердите, что это действительно вы используете Molly</string>
     <string name="BioTextPreference_no_linked_devices">Нет связанных устройств</string>
@@ -60,21 +56,13 @@
         <item quantity="other">%d связанных устройств</item>
     </plurals>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Проверять наличие обновлений автоматически\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Проверить наличие обновлений</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly может периодически проверять наличие новых версий и предлагать их установку.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Вы будете уведомлены о появлении обновлений</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s не зарегистрирован в Signal</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">сек.</string>
     <string name="RegistrationActivity_device_name_description">Название устройства</string>
     <string name="RegistrationActivity_link_device">Связать с существующим устройством</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Получайте уведомления о сообщениях или пропущенных вызовах, когда приложение заблокировано.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">К сожалению, для этой функции требуются push-уведомления, доставляемые через FCM или UnifiedPush, которые в настоящее время недоступны.</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Новая активность при блокировке</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly заблокирован</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Для получения обновлений проверьте ваш магазин приложений. Эту версию приложения нельзя обновить без магазина.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Последняя проверка: %s</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Push-уведомления</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Сервер MollySocket</string>
     <string name="UnifiedPushSettingsFragment__server_parameters">Параметры сервера</string>
     <string name="UnifiedPushSettingsFragment__account_id">ID аккаунта</string>
     <string name="UnifiedPushSettingsFragment__test_configuration">Тестовая конфигурация</string>
@@ -101,16 +89,12 @@
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Невозможно зарегистрироваться в Play Services</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Переключитесь на альтернативную службу push в Настройки &gt; Уведомления или устраните проблему с помощью Play Services.</string>
     <string name="IncomingMessageObserver_websocket_service">Служба WebSocket</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Выберите предпочтительный сервис для push-уведомлений. Если он недоступен, приложение автоматически использует WebSocket для обеспечения доставки уведомлений.</string>
     <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">Ваша конечная точка UnifiedPush изменилась. Вы должны обновить свое соединение на MollySocket.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_endpoint">Ваш push-сервер был отвергнут сервером MollySocket. Проверьте, пожалуйста, разрешенные конечные точки в конфигурации сервера.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_missing_endpoint">Ожидание ответа дистрибьютора UnifiedPush</string>
     <string name="app_icon_label_zen">Дзен</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Чтобы использовать UnifiedPush, вам нужен доступ к серверу MollySocket для связи с учетной записью Signal.\n\nНачните со сканирования QR-кода, предоставленного вашим сервером.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_linked_device_error">Невозможно создать связанное устройство</string>
     <string name="DozeReminder_disable_battery_restrictions">Отключить ограничение на использование батареи</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Служба доставки</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Проверьте, установлен ли и включен ли сервис Google Play Services, или переключитесь на другой сервис push.</string>
     <string name="UnifiedPushSettingsFragment__status">Статус</string>
     <string name="UnifiedPushSettingsFragment__status_summary_mollysocket_url_missing">Отсутствует URL MollySocket</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">Нажмите, чтобы скопировать в буфер обмена</string>
@@ -119,17 +103,13 @@
     <string name="UnifiedPushSettingsFragment__distributor_app">Приложение-дистрибьютор</string>
     <string name="UnifiedPushSettingsFragment__status_summary_no_distributor">Дистрибьютор UnifiedPush не установлен</string>
     <string name="MollySocketLink_mollysocket_server_not_found_at_s">Сервер MollySocket не найден по адресу \'%s\'</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">При регистрации push-уведомлений произошла ошибка. %s</string>
     <string name="app_icon_label_moon">Луна</string>
     <string name="preferences__follow_system">Как в системе</string>
     <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Для устройств Android: Зайдите на сайт %s, чтобы установить Molly.</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Настройка UnifiedPush</string>
     <string name="UnifiedPushSettingsFragment__none_available">Отсутствует</string>
     <string name="UnifiedPushSettingsFragment__status_summary_bad_response">Неверный ответ от сервера</string>
     <string name="MollySocketLink_scan_the_qr_code">Сосканируйте QR-код, отображаемый на домашней странице сервера MollySocket или в консоли.</string>
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Возникла сетевая ошибка. Пожалуйста, попробуйте еще раз.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Службы Google Play обновляются или временно недоступны. Пожалуйста, попробуйте еще раз.</string>
     <string name="please_wait">Пожалуйста, подождите…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Уведомлять, когда…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Копировать или поделиться ссылкой на имя пользователя</string>
 </resources>

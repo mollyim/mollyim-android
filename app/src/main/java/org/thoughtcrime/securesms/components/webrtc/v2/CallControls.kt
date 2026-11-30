@@ -37,12 +37,12 @@ import org.signal.core.ui.compose.Tooltips
 import org.signal.core.ui.compose.TriggerAlignedPopupState.Companion.popupTrigger
 import org.signal.core.ui.compose.TriggerAlignedPopupState.Companion.rememberTriggerAlignedPopupState
 import org.signal.core.ui.compose.spaceBetweenUpTo
+import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.webrtc.CallParticipantsState
 import org.thoughtcrime.securesms.components.webrtc.ToggleButtonOutputState
 import org.thoughtcrime.securesms.components.webrtc.WebRtcAudioOutput
 import org.thoughtcrime.securesms.components.webrtc.WebRtcControls
-import org.thoughtcrime.securesms.util.RemoteConfig
 import org.signal.core.ui.R as CoreUiR
 
 /**
@@ -456,7 +456,8 @@ data class CallControlsState(
   val displayStartCallButton: Boolean = false,
   val startCallButtonText: Int = R.string.WebRtcCallView__start_call,
   val displayEndCallButton: Boolean = false,
-  val isLocalScreenSharing: Boolean = false
+  val isLocalScreenSharing: Boolean = false,
+  val usesTelecom: Boolean = false
 ) {
 
   val hasAnyControls: Boolean
@@ -500,7 +501,8 @@ data class CallControlsState(
         displayStartCallButton = webRtcControls.displayStartCallControls(),
         startCallButtonText = webRtcControls.startCallButtonText,
         displayEndCallButton = webRtcControls.displayEndCall(),
-        isLocalScreenSharing = isLocalScreenSharing
+        isLocalScreenSharing = isLocalScreenSharing,
+        usesTelecom = callParticipantsState.usesTelecom
       )
     }
   }

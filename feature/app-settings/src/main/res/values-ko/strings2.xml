@@ -15,4 +15,23 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Molly 접근을 지문 또는 얼굴 인식으로 잠그기</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">이 기기에서는 생체 인식 기능을 사용할 수 없습니다</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">안드로이드 설정에서 생체 인식을 우선 설정해주세요</string>
+    <string name="preferences__include_beta_updates">베타 업데이트 포함하기</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">베타 버전은 테스트용이며 버그가 있을 수 있습니다</string>
+    <string name="preferences__autoupdate_molly">Molly 자동 업데이트</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">업데이트 확인하기</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">잠겨 있는 동안의 새로운 활동</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">죄송합니다. 이 기능을 사용하려면 현재 사용할 수 없는 FCM 또는 UnifiedPush를 통해 푸시 알림을 전달해야 합니다.</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">앱이 잠겨있을 때 온 메시지나 부재중 전화의 알림을 받습니다.</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">새로운 업데이트를 주기적으로 확인하고 설치를 요청합니다</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">업데이트를 위해, 앱 스토어를 확인해주세요. 이 버전은 인앱 업데이터를 포함하지 않습니다.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">마지막 확인: %s</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">선호하는 푸시 알림 서비스를 고르세요. 이용 불가능하다면, 알림 전송을 보장하기 위해 자동으로 웹소켓을 사용합니다.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">푸시 알림</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">푸시 알림을 등록하는데 오류가 발생했습니다. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">구글 Play 서비스가 활성화 되었는지 확인하거나, 대체 푸시 서비스로 전환해주세요.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">전달 서비스</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UnifiedPush를 사용하려면 MollySocket 서버에 액세스하여 Signal 계정을 연결해야 합니다.\n\n서버에서 제공되는 QR 코드를 스캔하여 시작하세요.</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">이 장치의 설치된 버전의 Google Play 서비스가 구형됩니다.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services가 업데이트 중이거나 잠시 제공되지 않고 있습니다. 다시 시도해 주세요.</string>
+    <string name="NotificationsSettingsFragment__notify_when">다음 경우에 알림</string>
 </resources>

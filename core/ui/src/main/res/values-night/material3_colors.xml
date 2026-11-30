@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Core colors for Material3 -->
+    <!-- MOLLY: signal_colorPrimary is mapped to the Molly palette so upstream aliases like
+         conversation_list_archive_background_* resolve to Molly's primary color. -->
+    <color name="signal_colorPrimary">@color/molly_primary_dark</color>
     <color name="signal_colorOnPrimary">@color/molly_on_primary_dark</color>
     <color name="signal_colorOnPrimaryContainer">@color/molly_on_primary_container_dark</color>
     <color name="signal_colorOnSurface">@color/signal_dark_colorOnSurface</color>

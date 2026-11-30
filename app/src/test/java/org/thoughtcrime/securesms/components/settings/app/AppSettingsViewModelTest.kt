@@ -127,12 +127,12 @@ class AppSettingsViewModelTest {
   }
 
   @Test
-  fun `NavigateBackClicked navigates back`() = runTest(testDispatcher) {
+  fun `NavigateBackClicked closes settings`() = runTest(testDispatcher) {
     val viewModel = createViewModel()
 
     viewModel.onEvent(AppSettingsEvent.NavigateBackClicked)
 
-    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateBack)
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.Close)
   }
 
   @Test
@@ -171,7 +171,7 @@ class AppSettingsViewModelTest {
       AppSettingsRoute.NetworkRoute,
       AppSettingsRoute.DataAndStorageRoute.DataAndStorage,
       AppSettingsRoute.AppUpdates,
-      AppSettingsRoute.HelpRoute.Settings(),
+      AppSettingsRoute.HelpRoute.Settings,
       AppSettingsRoute.Invite,
       AppSettingsRoute.LabsRoute.Labs,
       AppSettingsRoute.InternalRoute.Internal
@@ -259,7 +259,7 @@ class AppSettingsViewModelTest {
     viewModel.onEvent(AppSettingsEvent.BackupWarningClicked)
 
     verify { AppSettingsRepository.markBackupFailedIndicatorClicked() }
-    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote()))
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote(), replacesDetail = true))
   }
 
   @Test
@@ -271,7 +271,7 @@ class AppSettingsViewModelTest {
 
     verify { AppSettingsRepository.markBackupAlreadyRedeemedIndicatorClicked() }
     verify(exactly = 0) { AppSettingsRepository.markBackupFailedIndicatorClicked() }
-    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote()))
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote(), replacesDetail = true))
   }
 
   @Test
@@ -283,7 +283,7 @@ class AppSettingsViewModelTest {
 
     verify(exactly = 0) { AppSettingsRepository.markBackupFailedIndicatorClicked() }
     verify(exactly = 0) { AppSettingsRepository.markBackupAlreadyRedeemedIndicatorClicked() }
-    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote()))
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.BackupsRoute.Remote(), replacesDetail = true))
   }
 
   @Test

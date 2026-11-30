@@ -10,6 +10,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.signal.appsettings.R as AppSettingsR
 
 class UnifiedPushNotificationBuilder(val context: Context) {
 
@@ -23,7 +24,7 @@ class UnifiedPushNotificationBuilder(val context: Context) {
   private val builder: NotificationCompat.Builder =
     NotificationCompat.Builder(context, NotificationChannels.getInstance().APP_ALERTS)
       .setSmallIcon(R.drawable.ic_notification)
-      .setContentTitle(context.getString(R.string.NotificationDeliveryMethod__unifiedpush))
+      .setContentTitle(context.getString(AppSettingsR.string.NotificationDeliveryMethod__unifiedpush))
       .setContentIntent(null)
       .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 

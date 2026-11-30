@@ -16,4 +16,24 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lås Molly med hjälp av fingeravtryck eller ansiktsigenkänning</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Denna enhet saknar stöd för biometrisk upplåsning</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Ange dina biometrimarkörer i Android-inställningar först</string>
+    <string name="preferences__autoupdate_molly">Uppdatera Molly automatiskt</string>
+    <string name="preferences__include_beta_updates">Inkludera betauppdateringar</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Betaversioner är till för testning och kan innehålla buggar</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Kolla regelbundet efter uppdateringar och fråga innan installation</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Den här versionen av Molly stödjer inte automatiska uppdateringar, kolla efter uppdateringar pp din app-platform.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nya händelser medan enhet var låst</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Få notiser om meddelanden och missade samtal när appen är låst.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Kontrollera uppdateringar</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Senast kontrollerat: %s</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Ett fel inträffade med registreringen för push-meddelanden. %s</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Tyvärr kräver den här funktionen push-meddelanden som levereras via FCM eller UnifiedPush, som för närvarande inte är tillgängliga.</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Kolla så att Google Play Services har installerats och aktiverats, eller byt till annan notistjänst.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Notistjänst</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Välj vilken notistjänst du vill använda. Om den inte fungerar, kommer appen automatiskt att använda WebSocket för att leverera notiser.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Notisleverantör</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Konfigurera UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">För att använda UnifiedPush måste du ha en MollySocket-server att koppla ditt Signalkonto till.\n\nBörja med att skanna den QR-kod din server visar.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket-server</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play-tjänster uppdateras eller är tillfälligt otillgängliga. Försök igen.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Meddela när…</string>
 </resources>

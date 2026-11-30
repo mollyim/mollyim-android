@@ -10,10 +10,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.util.logging.Log
+import org.signal.remoteconfig.RemoteConfig
+import org.thoughtcrime.securesms.dependencies.AppRemoteConfigDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testutil.LogRecorder
-import org.thoughtcrime.securesms.util.RemoteConfig
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, manifest = Config.NONE)
@@ -26,6 +27,7 @@ class SubmitDebugLogRepositoryTest {
     wasUnderTest = RemoteConfig.underTest
 
     SignalStore.testInject(null)
+    RemoteConfig.initDependencies(AppRemoteConfigDependencies)
     RemoteConfig.initialized = false
     RemoteConfig.underTest = true
     Log.initialize(LogRecorder())

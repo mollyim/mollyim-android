@@ -4,7 +4,6 @@
     <string name="arrays__daily">Zilnic</string>
     <string name="arrays__weekly">Săptămânal</string>
     <string name="BackupsPreferenceFragment__change_schedule">Schimbă planificarea</string>
-    <string name="preferences__autoupdate_molly">Actualizează automat Molly</string>
     <string name="preferences__map_hybrid">Hibrid</string>
     <string name="preferences__map_satellite">Satelit</string>
     <string name="preferences__map_terrain">Teren</string>
@@ -25,7 +24,6 @@
     <string name="arrays__none">Nimic</string>
     <string name="arrays__on_inactivity_timeout">Dacă trece o perioadă de timp fără să fi deblocat aparatul</string>
     <string name="preferences__passphrase_changed">Parola a fost schimbată</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Verifică periodic dacă există versiuni noi și cere să le instalezi</string>
     <string name="preferences__map_normal">Normal</string>
     <string name="preferences_network__hostname_or_ip_address">Nume gazdă sau adresa IP</string>
     <string name="preferences_network__check_connection">Verifică conexiunea</string>
@@ -49,8 +47,6 @@
     <string name="NetworkPreferenceFragment_missing_orbot_app">Aplicația Orbot lipsește</string>
     <string name="NetworkPreferenceFragment_a_valid_port_number_is_between_0_and_65535">Un număr de port valabil este între 0 și 65535</string>
     <string name="DeviceAddFragment__link_without_scanning">Asociază fără scanare</string>
-    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Versiunile beta sunt versiuni de test și pot conține erori</string>
-    <string name="preferences__include_beta_updates">Include versiuni beta</string>
     <string name="BiometricDialogFragment__biometric_verification">Verificare biometrică</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Confirmă că ești tu pentru a folosi Molly</string>
     <string name="BioTextPreference_no_linked_devices">Niciun aparat asociat</string>
@@ -61,18 +57,12 @@
     </plurals>
     <string name="DonateMegaphone_we_maintain_molly_with_your_support_consider_donating_at_open_collective">Noi menținem Molly cu sprijinul vostru! Consideră posibilitatea de a dona pe Open Collective.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates_automatically">Caută automat actualizările\?</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">Caută actualizări</string>
     <string name="EnableAppUpdatesMegaphone_molly_can_periodically_check_for_new_releases_and_ask_you_to_install_them">Molly poate verifica periodic dacă există versiuni noi și te poate întreba dacă vrei să le instalezi.</string>
     <string name="EnableAppUpdatesMegaphone_you_will_be_notified_when_updates_are_available">Vei fi notificat când sunt disponibile actualizări</string>
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$s nu este înscris în Signal</string>
     <string name="RegistrationActivity_device_name_description">Numele aparatului</string>
     <string name="RegistrationActivity_link_device">Asociere cu un aparat existent</string>
-    <string name="NotificationsSettingsFragment__new_activity_while_locked">Activitate nouă pe durata blocării</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Primește notificări pentru mesaje sau apeluri pierdute dacă aplicația este blocată.</string>
-    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Această caracteristică necesită notificări transmise prin FCM sau UnifiedPush, care nu sunt disponibile în prezent.</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Pentru actualizări, verifică magazinul tău de aplicații. Această versiune nu include un actualizator în aplicație.</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">Ultima verificare: %s</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Molly este blocat</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Folosește Molly cu alt aparat. Mesajele tale vor fi sincronizate cu aparatele tale asociate.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Molly în alt aparat</string>
@@ -84,15 +74,7 @@
     <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Permite ca Molly să transmită rapid notificările, chiar și atunci când aparatul tău nu este utilizat.</string>
     <string name="DozeReminder_disable_battery_restrictions">Dezactivează restricțiile bateriei</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Treci la un serviciu alternativ de notificare în Reglări &gt; Notificări sau rezolvă problema cu Play Services.</string>
-    <string name="NotificationsSettingsFragment__push_notifications">Notificări</string>
-    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">A apărut o eroare în timpul înregistrării pentru notificări. %s</string>
-    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Verifică dacă Google Play Services este instalat și activat sau treci la un serviciu alternativ de notificare.</string>
-    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Alege serviciul preferat pentru notificări. Dacă nu este disponibil, aplicația va utiliza automat WebSocket pentru a se asigura că notificările vor fi livrate.</string>
-    <string name="NotificationsSettingsFragment__delivery_service">Serviciul de livrare</string>
     <string name="IncomingMessageObserver_websocket_service">Serviciul WebSocket</string>
-    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configurează UnifiedPush</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Pentru a utiliza UnifiedPush, este nevoie de acces la un server MollySocket pentru a conecta contul tău Signal.\n\nÎncepe prin scanarea codului QR furnizat de serverul tău.</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Server MollySocket</string>
     <string name="UnifiedPushSettingsFragment__none_available">Niciunul disponibil</string>
     <string name="UnifiedPushSettingsFragment__distributor_app">Aplicație distribuitor</string>
     <string name="UnifiedPushSettingsFragment__status">Stare</string>
@@ -129,9 +111,6 @@
     <string name="app_icon_label_moon">Luna</string>
     <string name="app_icon_label_music">Muzică</string>
     <string name="preferences__follow_system">Ca sistemul</string>
-    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Versiunea instalată a serviciilor Google Play din acest aparat este depășită.</string>
-    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Serviciile Google Play se actualizează sau sunt temporar indisponibile. Te rugăm încearcă din nou.</string>
     <string name="please_wait">Te rugăm așteaptă…</string>
-    <string name="NotificationsSettingsFragment__notify_when">Anunță-mă când…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">Copiază sau trimite un link pentru numele de utilizator</string>
 </resources>

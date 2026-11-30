@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Verrouillez Molly par empreinte digitale ou reconnaissance faciale</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Aucune fonction biométrique n\'est disponible sur cet appareil</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Veuillez d\'abord configurer vos données biométriques dans les paramètres Android</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Vérifier régulièrement les nouvelles versions et proposer de les installer</string>
+    <string name="preferences__autoupdate_molly">Mettre à jour Molly automatiquement</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Les versions bêta sont destinées à des fins de test et peuvent contenir des erreurs</string>
+    <string name="preferences__include_beta_updates">Inclure les mises à jour bêta</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Rechercher des mises à jour</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Désolé, cette fonctionnalité nécessite des notifications poussées livrées via FCM ou UnifiedPush, qui sont actuellement indisponibles.</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Nouvelle activité pendant le verrouillage</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Recevoir des notifications pour des messages ou des appels interrompus quand l\'application est verrouillée.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Pour les mises à jour, veuillez consulter votre magasin d\'applications. Cette version n\'inclut pas les mises à jour depuis l\'application.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Dernière vérification : %s</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Notifications poussées</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Sélectionnez votre service préféré pour les notifications poussées. Si elle n\'est pas disponible, l\'application utilisera automatiquement WebSocket pour assurer la distribution des notifications.</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Une erreur s\'est produite lors de l\'enregistrement pour les notifications poussées. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Veuillez vérifier si Google Play Services est installé et activé, ou passer à un autre service de notifications poussées.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Service de distribution</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configurer UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Serveur MollySocket</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Pour utiliser UnifiedPush, vous devez accéder à un serveur MollySocket pour lier votre compte Signal.\n\nCommencez par scanner le code QR fourni par votre serveur.</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">La version installée des services Google Play sur cet appareil est obsolète.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Les services Google Play sont en cours de mise à jour ou temporairement indisponibles. Veuillez réessayer.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Me prévenir quand…</string>
 </resources>

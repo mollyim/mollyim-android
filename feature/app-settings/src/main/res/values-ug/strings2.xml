@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Molly زىيارىتىنى بارماق ئىزى ياكى چىراي پەرقلەندۈرۈشتە قۇلۇپلايدۇ</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">بۇ ئۈسكۈنىدە بىيولوگىيەلىك خاسلىق ئىقتىدارى يوق</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">ئالدى بىلەن Android تەڭشىكىدە بىيولوگىيەلىك خاسلىقنى تەڭشەڭ</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">سىناق نەشرى سىناش مەقسىتىدە ئىشلىتىلىدۇ، كەمتۈكلۈك بار بولۇشى مۇمكىن</string>
+    <string name="preferences__autoupdate_molly">Molly نى ئۆزلۈكىدىن يېڭىلايدۇ</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">يېڭى نەشرىنى قەرەللىك تەكشۈرۈپ يېڭىلاشنى سورايدۇ</string>
+    <string name="preferences__include_beta_updates">سىناق نەشرى يېڭىلىنىشىنى ئۆز ئىچىگە ئالىدۇ</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">يېڭىلاش ئۈچۈن ئەپ دۇكىنىڭىزنى تەكشۈرۈڭ. بۇ نەشرىدە ئەپ ئىچىدە يېڭىلىغۇچ يوق.</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">يېڭىلاش تەكشۈر</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">قۇلۇپلانغان ۋاقىتتىكى يېڭى پائالىيەت</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">كەچۈرۈڭ، بۇ ئىقتىدار FCM ياكى UnifiedPush ئۇقتۇرۇش يەتكۈزۈش مۇلازىمىتى ئارقىلىق يوللىنىدۇ، نۆۋەتتە بۇلارنى ئىشلەتكىلى بولمايدۇ.</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Google Play مۇلازىمىتىنىڭ ئورنىتىلغان ياكى قوزغىتىلغانلىقىنى تەكشۈرۈڭ ياكى كاندىدات ئۇقتۇرۇش يەتكۈزۈش مۇلازىمىتىگە يۆتكىلىڭ.</string>
+    <string name="NotificationsSettingsFragment__push_notifications">ئۇقتۇرۇش يەتكۈزۈش</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">ئۇقتۇرۇش يەتكۈزۈش مايىللىقىڭىزنى تاللاڭ. ئەگەر ئىشلەتكىلى بولسا، ئەپ ئۆزلۈكىدىن WebSocket نى ئىشلىتىپ ئۇقتۇرۇشنىڭ يەتكۈزۈلۈشىگە كاپالەتلىك قىلىدۇ.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">يەتكۈزۈش مۇلازىمىتى</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">UnifiedPush سەپلەش</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">UnifiedPush ئىشلىتىشتە، سىز MollySocket مۇلازىمېتىردىن بىرنى زىيارەت قىلىپ Signal ھېساباتىڭىز بىلەن باغلىشىڭىز كېرەك.\n\nباشلاشتا مۇلازىمېتىر تەمىنلىگەن QR كودىنى تاراڭ.</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">ئەپ قۇلۇپلانغاندا ئۇچۇر تاپشۇرۇۋېلىش ياكى ئالمىغان چاقىرىش ئۇقتۇرۇشى.</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">ئۇقتۇرۇش يەتكۈزۈشنى تىزىملىتىۋاتقاندا خاتالىق كۆرۈلدى: %s</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">MollySocket مۇلازىمېتىر</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">ئاخىرقى قېتىم تەكشۈرۈلگەن ۋاقىت: %s</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">بۇ ئۈسكۈنىگە ئورنىتىلغان Google Play مۇلازىمىتىنىڭ ۋاقتى ئۆتكەن.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play مۇلازىمەتلىرى يېڭىلىنىۋاتىدۇ ياكى ئۇلارنى ۋاقىتلىق ئىشلەتكىلى بولمايدۇ. سەل تۇرۇپ قايتا سىناڭ.</string>
+    <string name="NotificationsSettingsFragment__notify_when">ئۇقتۇرۇش ۋاقتى…</string>
 </resources>

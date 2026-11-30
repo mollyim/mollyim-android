@@ -16,4 +16,25 @@
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Blochează accesul la Molly cu amprentă sau recunoaștere facială</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Funcțiile biometrice nu sunt disponibile pentru acest aparat</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Configurează mai întâi funcțiile biometrice în Android</string>
+    <string name="preferences__autoupdate_molly">Actualizează automat Molly</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Verifică periodic dacă există versiuni noi și cere să le instalezi</string>
+    <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Versiunile beta sunt versiuni de test și pot conține erori</string>
+    <string name="preferences__include_beta_updates">Include versiuni beta</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">Caută actualizări</string>
+    <string name="NotificationsSettingsFragment__new_activity_while_locked">Activitate nouă pe durata blocării</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Primește notificări pentru mesaje sau apeluri pierdute dacă aplicația este blocată.</string>
+    <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">Această caracteristică necesită notificări transmise prin FCM sau UnifiedPush, care nu sunt disponibile în prezent.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Pentru actualizări, verifică magazinul tău de aplicații. Această versiune nu include un actualizator în aplicație.</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">Ultima verificare: %s</string>
+    <string name="NotificationsSettingsFragment__push_notifications">Notificări</string>
+    <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">A apărut o eroare în timpul înregistrării pentru notificări. %s</string>
+    <string name="NotificationsSettingsFragment__please_check_if_google_play_services_is_installed_and_enabled">Verifică dacă Google Play Services este instalat și activat sau treci la un serviciu alternativ de notificare.</string>
+    <string name="NotificationsSettingsFragment__select_your_preferred_service_for_push_notifications">Alege serviciul preferat pentru notificări. Dacă nu este disponibil, aplicația va utiliza automat WebSocket pentru a se asigura că notificările vor fi livrate.</string>
+    <string name="NotificationsSettingsFragment__delivery_service">Serviciul de livrare</string>
+    <string name="NotificationsSettingsFragment__configure_unifiedpush">Configurează UnifiedPush</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Pentru a utiliza UnifiedPush, este nevoie de acces la un server MollySocket pentru a conecta contul tău Signal.\n\nÎncepe prin scanarea codului QR furnizat de serverul tău.</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Server MollySocket</string>
+    <string name="NotificationsSettingsFragment__the_installed_version_of_google_play_services_on_this_device_is_outdated">Versiunea instalată a serviciilor Google Play din acest aparat este depășită.</string>
+    <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Serviciile Google Play se actualizează sau sunt temporar indisponibile. Te rugăm încearcă din nou.</string>
+    <string name="NotificationsSettingsFragment__notify_when">Anunță-mă când…</string>
 </resources>

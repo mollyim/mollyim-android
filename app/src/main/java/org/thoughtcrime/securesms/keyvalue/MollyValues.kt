@@ -7,6 +7,13 @@ package org.thoughtcrime.securesms.keyvalue
 
 import android.content.Context
 import org.signal.core.util.StringStringSerializer
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.LegacySharedPrefs
+import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
+import org.signal.storage.keyvalue.integerValue
+import org.signal.storage.keyvalue.longValue
+import org.signal.storage.keyvalue.stringValue
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.database.model.databaseprotos.SignalStoreList
 import org.thoughtcrime.securesms.net.ProxyType
@@ -66,7 +73,8 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
 
   public override fun onFirstEverAppLaunch() = Unit
 
-  public override fun getKeysToIncludeInBackup(): List<String> = listOf(
+  override val keysToIncludeInBackup: List<String>
+    get() = listOf(
     LOG_ENABLED,
     UPDATE_APK_ENABLED,
     UPDATE_APK_INCLUDE_BETA,
