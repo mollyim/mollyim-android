@@ -33,6 +33,7 @@ import android.provider.ContactsContract
 import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.Menu
@@ -312,6 +313,7 @@ import org.thoughtcrime.securesms.keyboard.KeyboardUtil
 import org.thoughtcrime.securesms.keyboard.sticker.StickerSearchDialogFragment
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.MediaKeyboardMode
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.keyvalue.reactions
 import org.thoughtcrime.securesms.linkpreview.LinkPreview
 import org.thoughtcrime.securesms.linkpreview.LinkPreviewViewModelV2
 import org.thoughtcrime.securesms.longmessage.LongMessageFragment
@@ -4213,7 +4215,36 @@ class ConversationFragment :
 
     override fun onItemDoubleClick(item: MultiselectPart) {
       Log.d(TAG, "onItemDoubleClick")
-      onDoubleTapToEdit(item.conversationMessage)
+      onDoubleTap(item.conversationMessage)
+    }
+
+    // MOLLY: Upstream double taps edit an outgoing message. An incoming one has nothing to edit, so
+    // we send the first preferred reaction instead.
+    private fun onDoubleTap(conversationMessage: ConversationMessage) {
+      if (conversationMessage.messageRecord.isOutgoing) {
+        onDoubleTapToEdit(conversationMessage)
+      } else {
+        onDoubleTapToQuickReact(conversationMessage)
+      }
+    }
+
+    private fun onDoubleTapToQuickReact(conversationMessage: ConversationMessage) {
+      if (isActionModeStarted()) {
+        return
+      }
+
+      val messageRecord = conversationMessage.messageRecord
+      if (messageRecord.isInMemoryMessageRecord || !messageRecord.isValidReactionTarget()) {
+        return
+      }
+
+      val recipient = viewModel.recipientSnapshot ?: return
+      if (recipient.isBlocked || viewModel.hasMessageRequestState || (recipient.isGroup && !recipient.isActiveGroup)) {
+        return
+      }
+
+      chatHost.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+      disposables += viewModel.updateReaction(messageRecord, SignalStore.emoji.reactions.first()).subscribe()
     }
 
     private fun onDoubleTapToEdit(conversationMessage: ConversationMessage) {

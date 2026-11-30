@@ -417,6 +417,7 @@ class ConversationAdapterV2(
   private inner class IncomingMediaViewHolder(itemView: View) : ConversationViewHolder<IncomingMedia>(itemView) {
     override fun bind(model: IncomingMedia) {
       bindable.setEventListener(clickListener)
+      bindable.setGestureDetector(gestureDetector) // MOLLY: also double-tap-to-react incoming
 
       if (bindPayloadsIfAvailable()) {
         return
