@@ -51,6 +51,10 @@ Molly has unique features compared to Signal:
 
 Additionally, you will find all the features of Signal, along with some minor tweaks and improvements.
 
+Over the time, some Molly features have been supported by Signal. It includes:
+- **Multi-device support** - Link multiple devices to a single Signal account, including Android tablets
+- **Disappearing call history** - Clear call logs together with expiring messages
+
 ## Free and Open-Source
 
 Molly is open-source just like Signal. But Signal depends on proprietary Google software for some features.
