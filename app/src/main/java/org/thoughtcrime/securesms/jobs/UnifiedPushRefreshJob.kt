@@ -108,7 +108,6 @@ class UnifiedPushRefreshJob private constructor(
     }
   }
 
-  @Throws(IOException::class)
   private suspend fun checkRegistrationStatus(): RegistrationStatus {
     val endpoint = SignalStore.unifiedpush.endpoint
     val airGapped = SignalStore.unifiedpush.airGapped
@@ -144,7 +143,7 @@ class UnifiedPushRefreshJob private constructor(
         Log.d(TAG, "Created new MollySocket device: $newDevice")
       }
     } catch (e: DeviceLimitExceededException) {
-      Log.e(TAG, "Device limit exceeded: ${e.max} total devices already.")
+      Log.e(TAG, "Device limit exceeded: max ${e.max} devices.")
       UnifiedPushNotificationBuilder(context).setNotificationDeviceLimitExceeded(e.max)
       return RegistrationStatus.PENDING
     }

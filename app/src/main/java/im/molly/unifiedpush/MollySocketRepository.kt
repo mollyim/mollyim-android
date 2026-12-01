@@ -24,6 +24,7 @@ import org.signal.libsignal.protocol.SignalProtocolAddress
 import org.signal.libsignal.protocol.util.KeyHelper
 import org.signal.network.api.RegistrationApiV2
 import org.signal.network.api.RegistrationApiV2.DeviceAttributes
+import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.crypto.ReentrantSessionLock
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.dependencies.AppDependencies.keysApi
@@ -47,7 +48,6 @@ object MollySocketRepository {
 
   private const val DEVICE_NAME = "MollySocket"
 
-  @Throws(IOException::class, DeviceLimitExceededException::class)
   suspend fun createDevice(): MollySocketDevice {
     Log.d(TAG, "Creating device for MollySocket")
 
@@ -60,7 +60,6 @@ object MollySocketRepository {
     )
   }
 
-  @Throws(IOException::class, DeviceLimitExceededException::class)
   private suspend fun verifyNewDevice(password: String): Int {
     val fetchResult = AppDependencies.linkDeviceApi.getDeviceVerificationCode()
     val verificationCode = fetchResult.successOrThrow()
@@ -110,7 +109,7 @@ object MollySocketRepository {
     }
 
     val result = AppDependencies.registrationApiV2.registerAsSecondaryDevice(
-      SignalStore.account.aci!!,
+      Recipient.self().requireAci(),
       password,
       verificationCode.verificationCode,
       deviceAttributes,
@@ -119,23 +118,24 @@ object MollySocketRepository {
       null
     )
 
-    when (result) {
+    return when (result) {
       is RequestResult.Success -> {
         val deviceId = result.result.deviceId
         SignalStore.account.isMultiDevice = true
         loadPreKeys(deviceId)
-        return deviceId
+        deviceId
       }
       is RequestResult.NonSuccess<RegistrationApiV2.RegisterAsLinkedDeviceError> -> {
         if (result.error is RegistrationApiV2.RegisterAsLinkedDeviceError.MaxLinkedDevices) {
-          throw DeviceLimitExceededException(DeviceLimit())
+          // The mapped 411 error doesn't carry the server's current/max, so use the configured limit.
+          // +1 to match the server's count, which includes the primary device.
+          throw DeviceLimitExceededException(DeviceLimit(max = RemoteConfig.maxLinkedDevices + 1))
         } else {
           throw IOException("NonSuccess linked device response: ${result.error}")
         }
       }
-      else -> {
-        throw IOException("Unexpected error: $result")
-      }
+      is RequestResult.RetryableNetworkError -> throw result.networkError
+      is RequestResult.ApplicationError -> throw result.cause
     }
   }
 
