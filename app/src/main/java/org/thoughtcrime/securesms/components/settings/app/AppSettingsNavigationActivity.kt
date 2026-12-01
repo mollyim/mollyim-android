@@ -37,6 +37,7 @@ import org.thoughtcrime.securesms.components.settings.app.notifications.register
 import org.thoughtcrime.securesms.components.settings.app.privacy.registerPrivacyRoutes
 import org.thoughtcrime.securesms.components.settings.app.storage.registerDataAndStorageRoutes
 import org.thoughtcrime.securesms.components.settings.app.subscription.completed.InAppPaymentsBottomSheetDelegate
+import org.thoughtcrime.securesms.components.settings.app.subscription.registerDonationsRoutes
 import org.thoughtcrime.securesms.components.settings.app.updates.registerAppUpdatesRoutes
 import org.thoughtcrime.securesms.components.settings.app.usernamelinks.registerUsernameLinkScreens
 import org.thoughtcrime.securesms.devicetransfer.olddevice.OldDeviceTransferActivity
@@ -93,6 +94,7 @@ class AppSettingsNavigationActivity : PassphraseRequiredActivity() {
               registerAppearanceRoutes(router::onEvent)
               registerChatsRoutes(router::onEvent)
               registerChatFoldersRoutes(router::onEvent)
+              registerDonationsRoutes(router::onEvent)
               registerNotificationsRoutes(router::onEvent)
               registerLabsRoutes(router::onEvent)
               registerAppUpdatesRoutes(router::onEvent)
