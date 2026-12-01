@@ -19,9 +19,7 @@ import org.thoughtcrime.securesms.components.settings.DSLSettingsFragment
 import org.thoughtcrime.securesms.components.settings.DSLSettingsIcon
 import org.thoughtcrime.securesms.components.settings.DSLSettingsText
 import org.thoughtcrime.securesms.components.settings.configure
-import org.thoughtcrime.securesms.dependencies.AppDependencies.jobManager
 import org.thoughtcrime.securesms.events.PushServiceEvent
-import org.thoughtcrime.securesms.jobs.UnifiedPushRefreshJob
 import org.thoughtcrime.securesms.util.adapter.mapping.MappingAdapter
 
 class UnifiedPushSettingsFragment : DSLSettingsFragment(AppSettingsR.string.NotificationDeliveryMethod__unifiedpush) {
@@ -44,7 +42,8 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(AppSettingsR.string.Noti
   private val pickDistributor: ActivityResultLauncher<Unit> =
     registerForActivityResult(UnifiedPushDefaultDistributorLinkActivity.Contract(useDefault = false)) { success ->
       if (success == true) {
-        jobManager.add(UnifiedPushRefreshJob())
+        viewModel.refresh()
+        viewModel.updateRegistration()
       } else {
         Log.w(TAG, "Couldn't select new distributor")
       }
@@ -85,7 +84,7 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(AppSettingsR.string.Noti
         },
       )
 
-      if (state.nDistributors < 0) {
+      if (state.nDistributors < 1) {
         textPref(
           title = DSLSettingsText.from(R.string.UnifiedPushSettingsFragment__distributor_app),
           summary = DSLSettingsText.from(R.string.UnifiedPushSettingsFragment__none_available)
@@ -93,7 +92,9 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(AppSettingsR.string.Noti
       } else {
         clickPref(
           title = DSLSettingsText.from(R.string.UnifiedPushSettingsFragment__distributor_app),
-          summary = DSLSettingsText.from(state.selected?.name ?: ""),
+          summary = DSLSettingsText.from(
+            state.selected?.name ?: getString(R.string.UnifiedPushSettingsFragment__status_summary_distributor_not_selected)
+          ),
           onClick = { pickDistributor.launch() }
         )
       }
