@@ -70,12 +70,16 @@ object MollySocketRepository {
       DEVICE_NAME.toByteArray(), SignalStore.account.aciIdentityKey
     )
 
+    // Numberless accounts have no PNI, and the service omits both its registration ID and its
+    // prekeys for them.
+    val pniIdentityKey = SignalStore.account.pniIdentityKeyOrNull
+
     // The server checks the optionalPhoneNumber capability with numberless accounts
     // https://github.com/signalapp/Signal-Server/blob/398888f224289f2e52baa78e2df285ae179eaad0/service/src/main/java/org/whispersystems/textsecuregcm/controllers/DeviceController.java#L247
     val deviceAttributes = DeviceAttributes(
       fetchesMessages = true,
       registrationId = registrationId,
-      pniRegistrationId = RegistrationRepository.getPniRegistrationId(),
+      pniRegistrationId = pniIdentityKey?.let { RegistrationRepository.getPniRegistrationId() },
       name = Base64.encodeWithPadding(encryptedDeviceName),
       capabilities = RegistrationApiV2.AccountAttributes.Capabilities(
         storage = false,
@@ -95,7 +99,7 @@ object MollySocketRepository {
       )
     }
 
-    val pniPreKeyCollection = SignalStore.account.pniIdentityKeyOrNull?.let { pniKey ->
+    val pniPreKeyCollection = pniIdentityKey?.let { pniKey ->
       RegistrationRepository.generateSignedAndLastResortPreKeys(pniKey, SignalStore.account.pniPreKeys).let {
         RegistrationApiV2.PreKeyCollection(
           it.identityKey,
