@@ -4,17 +4,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  push_tag:
-    name: Push version tag
+  extract_version:
+    name: Extract release version
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     outputs:
       version: ${{ steps.extract_version.outputs.version }}
-      should_call_release: ${{ steps.release_trigger.outputs.should_call_release }}
 
     steps:
       - uses: actions/checkout@v6
         with:
-          token: ${{ secrets.PUBLISH_PAT || secrets.GITHUB_TOKEN }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -28,16 +30,41 @@ jobs:
           ver=$(./gradlew -q :app:printVersion | jq -r .android.versionName)
           echo "version=v$ver" >> $GITHUB_OUTPUT
 
+  push_tag:
+    name: Push version tag
+    needs: extract_version
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ needs.extract_version.outputs.version }}
+      should_call_release: ${{ steps.release_trigger.outputs.should_call_release }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
       - name: Tag current commit and push
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT || secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.extract_version.outputs.version }}
         run: |
-          git tag -f "${{ steps.extract_version.outputs.version }}"
-          git push -f origin "${{ steps.extract_version.outputs.version }}"
+          if ! git check-ref-format "refs/tags/$VERSION"; then
+            echo "Invalid release tag: $VERSION" >&2
+            exit 1
+          fi
+          git tag -f "$VERSION"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          git -c http.https://github.com/.extraheader="$auth_header" push -f origin "$VERSION"
 
       - name: Determine release trigger
         id: release_trigger
         run: echo "should_call_release=$IS_PAT_MISSING" >> $GITHUB_OUTPUT
         env:
-          IS_PAT_MISSING: ${{ secrets.PUBLISH_PAT == '' }}
+          IS_PAT_MISSING: ${{ secrets.RELEASE_PUBLISH_PAT == '' }}
 
   call_release_workflow:
     name: Release workflow
