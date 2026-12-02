@@ -116,18 +116,33 @@ apksigner sign --ks my-release-key.jks --out Molly-$VERSION.apk Molly-unsigned-$
 
 ### Automatic Signing via GitHub Actions
 
-Configure automatic signing if you trust GitHub to safeguard your private key.
+The release workflows use a protected GitHub Actions environment named `release`.
+Create and configure this environment before running the workflows:
 
-1. **Encode Keystore File**
+1. In `Settings > Environments`, create `release`.
+2. Require approval from trusted release maintainers and restrict deployments to the
+   `main` branch and `v*` tags. Protect the `v*` tag pattern so only trusted release
+   maintainers can create or update release tags.
+3. Set the repository's Actions `GITHUB_TOKEN` default permission to read-only in
+   `Settings > Actions > General > Workflow permissions`.
+4. Add the following secrets to the `release` environment. `RELEASE_PUBLISH_PAT` is
+   required for tagging and publishing:
+
+   - `RELEASE_SECRET_KEYSTORE`: Base64-encoded keystore contents.
+   - `RELEASE_SECRET_KEYSTORE_ALIAS`: The key alias (e.g., `my-alias`).
+   - `RELEASE_SECRET_KEYSTORE_PASSWORD`: The keystore password.
+   - `RELEASE_PUBLISH_PAT`: A token with the minimum permissions required to push
+     release tags and publish GitHub releases.
+
+   Encode the keystore with:
 
    ```sh
    base64 my-release-key.jks
    ```
 
-2. **Add Secrets to GitHub**
-
-   Go to your repository's `Settings > Secrets > Actions` and add the following secrets:
-   - `SECRET_KEYSTORE`: Paste the base64 encoded content of your keystore file.
-   - `SECRET_KEYSTORE_ALIAS`: Your key alias (e.g., `my-alias`).
-   - `SECRET_KEYSTORE_PASSWORD`: Your keystore password.
+5. Remove any repository- or organization-level copies of the `RELEASE_*` secrets
+   and the legacy `SECRET_KEYSTORE`, `SECRET_KEYSTORE_ALIAS`,
+   `SECRET_KEYSTORE_PASSWORD`, and `PUBLISH_PAT` secrets after migrating them.
+   The environment protections are only effective when release credentials are
+   available exclusively as secrets in the protected `release` environment.
 
