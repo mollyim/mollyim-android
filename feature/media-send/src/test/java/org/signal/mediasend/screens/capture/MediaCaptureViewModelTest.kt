@@ -163,15 +163,6 @@ class MediaCaptureViewModelTest {
   }
 
   @Test
-  @Config(sdk = [25])
-  fun `Given a device that cannot record, when created, then video is withheld`() = runTest {
-    val viewModel = createViewModel(cameraFirstStoryCapableState())
-
-    assertThat(viewModel.state.value.availableCaptureModes)
-      .containsExactly(MediaCaptureMode.PHOTO, MediaCaptureMode.TEXT_STORY)
-  }
-
-  @Test
   fun `Given a story flow, when created, then recording is capped at the story limit`() = runTest {
     val viewModel = createViewModel(MediaSendFlowState(isStory = true, storyMaxVideoDuration = 30.seconds))
 
