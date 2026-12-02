@@ -140,7 +140,7 @@ jobs:
         if: "steps.check_release.outputs.release_exists == 'false'"
         run: gh release create -d --verify-tag -t "$TAG_REF" "$TAG_REF"
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT }}
 
   upload:
     name: Upload
@@ -185,4 +185,4 @@ jobs:
       - name: Upload APKs to GitHub release
         run: gh release upload "$TAG_REF" ./apk/*/release/*.apk --clobber
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT }}

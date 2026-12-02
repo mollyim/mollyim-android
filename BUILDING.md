@@ -123,7 +123,10 @@ Create and configure this environment before running the workflows:
 2. Require approval from trusted release maintainers and restrict deployments to the
    `main` branch and `v*` tags. Protect the `v*` tag pattern so only trusted release
    maintainers can create or update release tags.
-3. Add the following secrets to the `release` environment:
+3. Set the repository's Actions `GITHUB_TOKEN` default permission to read-only in
+   `Settings > Actions > General > Workflow permissions`.
+4. Add the following secrets to the `release` environment. `RELEASE_PUBLISH_PAT` is
+   required for tagging and publishing:
 
    - `RELEASE_SECRET_KEYSTORE`: Base64-encoded keystore contents.
    - `RELEASE_SECRET_KEYSTORE_ALIAS`: The key alias (e.g., `my-alias`).
@@ -137,7 +140,7 @@ Create and configure this environment before running the workflows:
    base64 my-release-key.jks
    ```
 
-4. Remove any repository- or organization-level copies of the `RELEASE_*` secrets
+5. Remove any repository- or organization-level copies of the `RELEASE_*` secrets
    and the legacy `SECRET_KEYSTORE`, `SECRET_KEYSTORE_ALIAS`,
    `SECRET_KEYSTORE_PASSWORD`, and `PUBLISH_PAT` secrets after migrating them.
    The environment protections are only effective when release credentials are

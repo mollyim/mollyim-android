@@ -36,10 +36,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: release
     permissions:
-      contents: write
-    outputs:
-      version: ${{ needs.extract_version.outputs.version }}
-      should_call_release: ${{ steps.release_trigger.outputs.should_call_release }}
+      contents: read
 
     steps:
       - uses: actions/checkout@v6
@@ -49,9 +46,13 @@ jobs:
 
       - name: Tag current commit and push
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_PUBLISH_PAT }}
           VERSION: ${{ needs.extract_version.outputs.version }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "RELEASE_PUBLISH_PAT is required in the release environment" >&2
+            exit 1
+          fi
           if ! git check-ref-format "refs/tags/$VERSION"; then
             echo "Invalid release tag: $VERSION" >&2
             exit 1
@@ -59,18 +60,3 @@ jobs:
           git tag -f "$VERSION"
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
           git -c http.https://github.com/.extraheader="$auth_header" push -f origin "$VERSION"
-
-      - name: Determine release trigger
-        id: release_trigger
-        run: echo "should_call_release=$IS_PAT_MISSING" >> $GITHUB_OUTPUT
-        env:
-          IS_PAT_MISSING: ${{ secrets.RELEASE_PUBLISH_PAT == '' }}
-
-  call_release_workflow:
-    name: Release workflow
-    if: "needs.push_tag.outputs.should_call_release == 'true'"
-    needs: push_tag
-    uses: ./.github/workflows/release.yml
-    with:
-      version: ${{ needs.push_tag.outputs.version }}
-    secrets: inherit
