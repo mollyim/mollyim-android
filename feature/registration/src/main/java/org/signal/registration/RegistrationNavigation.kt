@@ -527,8 +527,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
         parentState = registrationViewModel.state,
         parentEventEmitter = registrationViewModel::onEvent,
         enableNetwork = RegistrationDependencies.get().networkEnableCallback,
-        hasPermissions = { RegistrationPermissions.hasAllRequiredPermissions(context) },
-        getRequiredLinkedDevicePermission = { registrationViewModel.getRequiredLinkedDevicePermission() }
+        hasPermissions = { RegistrationPermissions.hasAllRequiredPermissions(context) }
       )
     }
     val state by viewModel.state.collectAsStateWithLifecycle()

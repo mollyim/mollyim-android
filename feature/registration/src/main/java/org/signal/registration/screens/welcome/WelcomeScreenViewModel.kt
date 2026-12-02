@@ -32,8 +32,7 @@ class WelcomeScreenViewModel(
   private val parentState: StateFlow<RegistrationFlowState>,
   private val parentEventEmitter: (RegistrationFlowEvent) -> Unit,
   private val enableNetwork: () -> Unit,
-  private val hasPermissions: () -> Boolean,
-  private val getRequiredLinkedDevicePermission: () -> String?
+  private val hasPermissions: () -> Boolean
 ) : EventDrivenViewModel<WelcomeScreenEvents>(TAG, shouldLogEvents = false) {
 
   companion object {

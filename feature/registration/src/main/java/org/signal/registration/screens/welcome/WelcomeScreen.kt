@@ -189,6 +189,7 @@ private fun CompactLayout(
           PrimaryDeviceCallToActionButtons(
             onEvent = onEvent,
             onRestoreOrTransferClick = onRestoreOrTransferClick,
+            isLinkAndSyncAvailable = state.isLinkAndSyncAvailable,
             showRestoreOrTransfer = state.showRestoreOrTransfer
           )
 
@@ -249,6 +250,7 @@ private fun MediumLayout(
           PrimaryDeviceCallToActionButtons(
             onEvent = onEvent,
             onRestoreOrTransferClick = onRestoreOrTransferClick,
+            isLinkAndSyncAvailable = state.isLinkAndSyncAvailable,
             showRestoreOrTransfer = state.showRestoreOrTransfer
           )
         }
@@ -313,6 +315,7 @@ private fun LargeLayout(
               PrimaryDeviceCallToActionButtons(
                 onEvent = onEvent,
                 onRestoreOrTransferClick = onRestoreOrTransferClick,
+                isLinkAndSyncAvailable = state.isLinkAndSyncAvailable,
                 showRestoreOrTransfer = state.showRestoreOrTransfer
               )
             }
@@ -414,6 +417,7 @@ private fun TermsAndPrivacy(
 private fun PrimaryDeviceCallToActionButtons(
   onEvent: (WelcomeScreenEvents) -> Unit,
   onRestoreOrTransferClick: () -> Unit,
+  isLinkAndSyncAvailable: Boolean,
   showRestoreOrTransfer: Boolean
 ) {
   Buttons.LargeTonal(
@@ -442,16 +446,19 @@ private fun PrimaryDeviceCallToActionButtons(
 
     Spacer(modifier = Modifier.height(16.dp))
 
-    Buttons.LargeTonal(
-      onClick = { onEvent(WelcomeScreenEvents.LinkDevice) },
-      colors = ButtonDefaults.filledTonalButtonColors(
-        containerColor = SignalTheme.colors.colorSurface2
-      ),
-      modifier = Modifier
-        .fillMaxWidth()
-        .testTag(TestTags.WELCOME_LINK_DEVICE_BUTTON)
-    ) {
-      Text(stringResource(R.string.WelcomeScreen__link_your_account))
+    // MOLLY: keep the link-device option on the first screen when linking is available.
+    if (isLinkAndSyncAvailable) {
+      Buttons.LargeTonal(
+        onClick = { onEvent(WelcomeScreenEvents.LinkDevice) },
+        colors = ButtonDefaults.filledTonalButtonColors(
+          containerColor = SignalTheme.colors.colorSurface2
+        ),
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag(TestTags.WELCOME_LINK_DEVICE_BUTTON)
+      ) {
+        Text(stringResource(R.string.WelcomeScreen__link_your_account))
+      }
     }
   }
 }

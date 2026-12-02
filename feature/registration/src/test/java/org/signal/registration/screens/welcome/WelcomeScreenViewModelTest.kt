@@ -135,8 +135,8 @@ class WelcomeScreenViewModelTest {
   }
 
   @Test
-  fun `LinkDevice navigates straight to link account when no linked device permission is required`() {
-    val viewModel = createViewModel(requiredLinkedDevicePermission = null)
+  fun `LinkDevice navigates straight to link account when permissions are granted`() {
+    val viewModel = createViewModel(hasPermissions = true)
 
     viewModel.applyEvent(WelcomeScreenState(), WelcomeScreenEvents.LinkDevice, parentEventEmitter, stateEmitter)
 
@@ -147,15 +147,15 @@ class WelcomeScreenViewModelTest {
   }
 
   @Test
-  fun `LinkDevice routes through allow notifications when a linked device permission is required`() {
-    val viewModel = createViewModel(requiredLinkedDevicePermission = "android.permission.POST_NOTIFICATIONS")
+  fun `LinkDevice routes through the permissions screen when permissions are missing`() {
+    val viewModel = createViewModel(hasPermissions = false)
 
     viewModel.applyEvent(WelcomeScreenState(), WelcomeScreenEvents.LinkDevice, parentEventEmitter, stateEmitter)
 
     assertThat(emittedParentEvents.last())
       .isInstanceOf<RegistrationFlowEvent.NavigateToScreen>()
       .prop(RegistrationFlowEvent.NavigateToScreen::route)
-      .isInstanceOf<RegistrationRoute.AllowNotifications>()
+      .isEqualTo(RegistrationRoute.Permissions(nextRoute = RegistrationRoute.LinkAccount()))
   }
 
   @Test
@@ -176,9 +176,8 @@ class WelcomeScreenViewModelTest {
 
   private fun createViewModel(
     parentState: RegistrationFlowState = RegistrationFlowState(),
-    hasPermissions: Boolean = true,
-    requiredLinkedDevicePermission: String? = null
+    hasPermissions: Boolean = true
   ): WelcomeScreenViewModel {
-    return WelcomeScreenViewModel(mockRepository, MutableStateFlow(parentState), parentEventEmitter, hasPermissions = { hasPermissions }, getRequiredLinkedDevicePermission = { requiredLinkedDevicePermission }, enableNetwork = { })
+    return WelcomeScreenViewModel(mockRepository, MutableStateFlow(parentState), parentEventEmitter, hasPermissions = { hasPermissions }, enableNetwork = { })
   }
 }

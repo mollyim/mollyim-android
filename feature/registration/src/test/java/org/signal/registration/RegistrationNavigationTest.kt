@@ -5,7 +5,6 @@
 
 package org.signal.registration
 
-import android.Manifest
 import android.app.Application
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
@@ -27,6 +26,8 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.signal.core.ui.CoreUiDependenciesRule
 import org.signal.core.ui.compose.theme.SignalTheme
+import org.signal.registration.fakes.FakeNetworkController
+import org.signal.registration.fakes.FakeStorageController
 import org.signal.registration.screens.util.MockMultiplePermissionsState
 import org.signal.registration.screens.util.MockPermissionsState
 import org.signal.registration.test.TestTags
@@ -57,6 +58,22 @@ class RegistrationNavigationTest {
     viewModel = RegistrationViewModel(mockRepository, SavedStateHandle())
     // Allow the init coroutine to complete so isRestoring becomes false.
     Shadows.shadowOf(Looper.getMainLooper()).idle()
+
+    RegistrationDependencies.provide(
+      RegistrationDependencies(
+        networkController = FakeNetworkController(),
+        storageController = FakeStorageController(),
+        isLinkAndSyncAvailable = false,
+        isPhoneNumberlessRegistrationAvailable = false,
+        isGooglePlayBillingAvailable = false,
+        webAuthnRelyingPartyId = "login.signal.org",
+        sensitiveLogger = null,
+        debugLogCallback = null,
+        networkEnableCallback = {},
+        proxyConfigCallback = null,
+        contactSupportController = null
+      )
+    )
   }
 
   @Test
@@ -231,7 +248,7 @@ class RegistrationNavigationTest {
   }
 
   @Test
-  fun `when isLinkAndSyncAvailable is true on compact display, link device button is not shown`() {
+  fun `when isLinkAndSyncAvailable is true on compact display, link device button is shown`() {
     // Given
     every { mockRepository.isLinkAndSyncAvailable } returns true
     val permissionsState = createMockPermissionsState()
@@ -245,15 +262,15 @@ class RegistrationNavigationTest {
       }
     }
 
-    // Then - compact layout always uses the primary buttons regardless of the flag
-    composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).assertDoesNotExist()
+    // Then - the compact layout shows the link option alongside the primary buttons
+    composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).assertIsDisplayed()
     composeTestRule.onNodeWithTag(TestTags.WELCOME_GET_STARTED_BUTTON).assertIsDisplayed()
     composeTestRule.onNodeWithTag(TestTags.WELCOME_RESTORE_OR_TRANSFER_BUTTON).assertIsDisplayed()
   }
 
   @Test
   @Config(qualifiers = "w800dp-h800dp-xhdpi")
-  fun `when isLinkAndSyncAvailable is true on medium display, link device button is not shown`() {
+  fun `when isLinkAndSyncAvailable is true on medium display, link device button is shown`() {
     // Given
     every { mockRepository.isLinkAndSyncAvailable } returns true
     val permissionsState = createMockPermissionsState()
@@ -267,8 +284,8 @@ class RegistrationNavigationTest {
       }
     }
 
-    // Then - medium layout always uses the primary buttons regardless of the flag
-    composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).assertDoesNotExist()
+    // Then - the medium layout shows the link option alongside the primary buttons
+    composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).assertIsDisplayed()
     composeTestRule.onNodeWithTag(TestTags.WELCOME_GET_STARTED_BUTTON).assertIsDisplayed()
     composeTestRule.onNodeWithTag(TestTags.WELCOME_RESTORE_OR_TRANSFER_BUTTON).assertIsDisplayed()
   }
@@ -296,7 +313,7 @@ class RegistrationNavigationTest {
 
   @Test
   @Config(qualifiers = "w1280dp-h800dp-xhdpi")
-  fun `clicking Link Device on Welcome navigates to AllowNotifications when notifications permission is required`() {
+  fun `clicking Link Device on Welcome navigates to Permissions when permissions are required`() {
     // Given
     every { mockRepository.isLinkAndSyncAvailable } returns true
     val permissionsState = createMockPermissionsState()
@@ -314,18 +331,42 @@ class RegistrationNavigationTest {
     composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).performClick()
     Shadows.shadowOf(Looper.getMainLooper()).idle()
 
-    // Then - notifications permission is required on the default Robolectric SDK (>= 33)
-    composeTestRule.onNodeWithTag(TestTags.ALLOW_NOTIFICATIONS_SCREEN).assertIsDisplayed()
+    // Then - registration permissions are requested before opening the link account screen
+    composeTestRule.onNodeWithTag(TestTags.PERMISSIONS_SCREEN).assertIsDisplayed()
   }
 
   @Test
   @Config(qualifiers = "w1280dp-h800dp-xhdpi")
-  fun `clicking Next on AllowNotifications navigates to LinkAccount`() {
+  fun `clicking Link Device on Welcome navigates to LinkAccount when permissions are granted`() {
     // Given
     every { mockRepository.isLinkAndSyncAvailable } returns true
-    val permissionsState = createMockPermissionsState()
-    Shadows.shadowOf(ApplicationProvider.getApplicationContext<Application>())
-      .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    Shadows.shadowOf(context).grantPermissions(*RegistrationPermissions.getRequiredPermissions(context).toTypedArray())
+    val permissionsState = createMockPermissionsState(allPermissionsGranted = true)
+
+    composeTestRule.setContent {
+      SignalTheme {
+        RegistrationNavHost(
+          registrationViewModel = viewModel,
+          permissionsState = permissionsState
+        )
+      }
+    }
+
+    // When
+    composeTestRule.onNodeWithTag(TestTags.WELCOME_LINK_DEVICE_BUTTON).performClick()
+    Shadows.shadowOf(Looper.getMainLooper()).idle()
+
+    // Then - the permissions screen is skipped
+    composeTestRule.onNodeWithTag(TestTags.LINK_ACCOUNT_SCREEN).assertIsDisplayed()
+  }
+
+  @Test
+  @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+  fun `clicking Next on Permissions navigates to LinkAccount`() {
+    // Given
+    every { mockRepository.isLinkAndSyncAvailable } returns true
+    val permissionsState = createMockPermissionsState(allPermissionsGranted = true)
 
     composeTestRule.setContent {
       SignalTheme {
@@ -340,7 +381,7 @@ class RegistrationNavigationTest {
     Shadows.shadowOf(Looper.getMainLooper()).idle()
 
     // When
-    composeTestRule.onNodeWithTag(TestTags.ALLOW_NOTIFICATIONS_NEXT_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TestTags.PERMISSIONS_NEXT_BUTTON).performClick()
     Shadows.shadowOf(Looper.getMainLooper()).idle()
 
     // Then
@@ -349,7 +390,7 @@ class RegistrationNavigationTest {
 
   @Test
   @Config(qualifiers = "w1280dp-h800dp-xhdpi")
-  fun `clicking Not now on AllowNotifications navigates to LinkAccount`() {
+  fun `clicking Not now on Permissions navigates to LinkAccount`() {
     // Given
     every { mockRepository.isLinkAndSyncAvailable } returns true
     val permissionsState = createMockPermissionsState()
@@ -367,7 +408,7 @@ class RegistrationNavigationTest {
     Shadows.shadowOf(Looper.getMainLooper()).idle()
 
     // When
-    composeTestRule.onNodeWithTag(TestTags.ALLOW_NOTIFICATIONS_NOT_NOW_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TestTags.PERMISSIONS_NOT_NOW_BUTTON).performClick()
     Shadows.shadowOf(Looper.getMainLooper()).idle()
 
     // Then
