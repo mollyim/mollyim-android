@@ -18,7 +18,9 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +67,7 @@ class StickerPageViewModelTest {
     every { repository.observeStickerPacks() } returns packsFlow
     RemoteConfig.initDependencies(FakeRemoteConfigDependencies())
     mockkObject(RemoteConfig)
+    mockkStatic(RemoteConfig::class)
     every { RemoteConfig.internalUser } returns false
 
     actions = mutableListOf()
@@ -74,6 +77,7 @@ class StickerPageViewModelTest {
   @After
   fun tearDown() {
     collectorScope.cancel()
+    unmockkStatic(RemoteConfig::class)
     unmockkObject(RemoteConfig)
     Dispatchers.resetMain()
   }

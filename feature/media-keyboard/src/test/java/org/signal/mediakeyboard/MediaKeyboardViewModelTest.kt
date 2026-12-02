@@ -12,7 +12,9 @@ import assertk.assertions.isTrue
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,10 +43,12 @@ class MediaKeyboardViewModelTest {
     isEnteringText = MutableStateFlow(false)
     RemoteConfig.initDependencies(FakeRemoteConfigDependencies())
     mockkObject(RemoteConfig)
+    mockkStatic(RemoteConfig::class)
   }
 
   @After
   fun tearDown() {
+    unmockkStatic(RemoteConfig::class)
     unmockkObject(RemoteConfig)
     Dispatchers.resetMain()
   }
