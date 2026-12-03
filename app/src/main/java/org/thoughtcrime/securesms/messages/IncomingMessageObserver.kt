@@ -179,7 +179,7 @@ class IncomingMessageObserver(
     MessageRetrievalThread().start()
 
     val registered = SignalStore.account.isRegistered && !SignalStore.account.isUnauthorizedReceived
-    if (registered && (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled))) {
+    if (registered && (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.pushAvailable))) {
       ForegroundService.startIfNotRunning(context)
     }
 
@@ -253,7 +253,7 @@ class IncomingMessageObserver(
     val pushAvailable = SignalStore.account.pushAvailable
     val hasNetwork = internetConnection.isAssumedOnline
     val hasProxy = AppDependencies.networkManager.isProxyEnabled
-    val forceWebsocket = SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled)
+    val forceWebsocket = SignalStore.settings.forceWebsocketMode.shouldStayConnected(pushAvailable)
     val websocketAlreadyOpen = isConnectionAvailable()
     val clockSkewDetected = ClockSkewDetector.isDetected
     val clockSkew = ClockSkewDetector.skew
@@ -464,7 +464,7 @@ class IncomingMessageObserver(
       Log.i(TAG, "Initializing! (${this.hashCode()})")
       uncaughtExceptionHandler = this
 
-      sleepTimer = if (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.fcmEnabled)) AlarmSleepTimer(context) else UptimeSleepTimer()
+      sleepTimer = if (!SignalStore.account.pushAvailable || SignalStore.settings.forceWebsocketMode.shouldStayConnected(SignalStore.account.pushAvailable)) AlarmSleepTimer(context) else UptimeSleepTimer()
 
       canProcessMessages = !SignalStore.registration.restoreDecisionState.isDecisionPending
     }
