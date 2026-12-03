@@ -63,7 +63,7 @@ public class OrbotHelper implements ProxyHelper {
     public final static String ORBOT_PACKAGE_NAME = "org.torproject.android";
     public final static String ORBOT_MARKET_URI = "market://details?id=" + ORBOT_PACKAGE_NAME;
 
-    public final static String ORBOT_INSTALL_URL = "https://www.torproject.org/docs/android.html";
+    public final static String ORBOT_INSTALL_URL = "https://orbot.app/download";
 
     public final static String DEFAULT_PROXY_HOST = "localhost";//"127.0.0.1";
     public final static int DEFAULT_PROXY_HTTP_PORT = 8118;
