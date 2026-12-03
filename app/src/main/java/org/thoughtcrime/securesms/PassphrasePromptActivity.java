@@ -123,6 +123,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
   public void onStop() {
     super.onStop();
     passphraseInput.setText("");
+    passphraseLayout.setError(null);
   }
 
   @Override
@@ -209,6 +210,8 @@ public class PassphrasePromptActivity extends PassphraseActivity {
       }
     } else {
       showFailureAndEnableInput(true);
+      // MOLLY: The shake animation used to be the only feedback for an empty field.
+      passphraseLayout.setError(getString(R.string.PassphrasePromptActivity_enter_passphrase));
     }
   }
 
@@ -226,6 +229,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
 
   private void handlePassphrase(char[] passphrase) {
     SetMasterSecretTask task = new SetMasterSecretTask(passphrase);
+    passphraseLayout.setError(null);
     task.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
   }
 
@@ -363,6 +367,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
       } else {
         showProgress(0f);
         showFailureAndEnableInput(true);
+        passphraseLayout.setError(getString(R.string.PassphrasePromptActivity_invalid_passphrase_exclamation));
       }
     }
 
