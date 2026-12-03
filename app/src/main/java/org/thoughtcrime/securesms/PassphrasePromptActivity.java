@@ -32,7 +32,6 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
 
 import com.google.android.material.textfield.TextInputLayout;
@@ -73,7 +72,6 @@ public class PassphrasePromptActivity extends PassphraseActivity {
 
   private static final String TAG = PassphrasePromptActivity.class.getSimpleName();
 
-  private View                           passphraseAuthContainer;
   private View                           headerText;
   private TextInputLayout                passphraseLayout;
   private EditText                       passphraseInput;
@@ -242,7 +240,6 @@ public class PassphrasePromptActivity extends PassphraseActivity {
   }
 
   private void initializeResources() {
-    passphraseAuthContainer = findViewById(R.id.password_auth_container);
     headerText              = findViewById(R.id.header_text);
     passphraseLayout        = findViewById(R.id.passphrase_layout);
     passphraseInput         = findViewById(R.id.passphrase_input);
@@ -299,11 +296,6 @@ public class PassphrasePromptActivity extends PassphraseActivity {
       InputMethodManager imm = ServiceUtil.getInputMethodManager(this);
       imm.showSoftInput(passphraseInput, InputMethodManager.SHOW_IMPLICIT);
     }
-
-    TranslateAnimation shake = new TranslateAnimation(0, 30, 0, 0);
-    shake.setDuration(50);
-    shake.setRepeatCount(7);
-    passphraseAuthContainer.startAnimation(shake);
   }
 
   private void onSuccessfulPassphrase(MasterSecret masterSecret) {
