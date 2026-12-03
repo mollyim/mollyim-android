@@ -317,7 +317,8 @@ class RecipientBottomSheetDialogFragment : FixedRoundedCornerBottomSheetDialogFr
       removeFromGroupButton.visible = adminStatus.isCanRemove
 
       if (adminStatus.isCanRemove) {
-        removeFromGroupButton.setOnClickListener { viewModel.onRemoveFromGroupClicked(requireActivity(), adminStatus.isLinkActive) { this.dismiss() } }
+        // MOLLY: The removal completes asynchronously, so the user may have already left the screen.
+        removeFromGroupButton.setOnClickListener { viewModel.onRemoveFromGroupClicked(requireActivity(), adminStatus.isLinkActive) { this@RecipientBottomSheetDialogFragment.dismissAllowingStateLoss() } }
       }
     }
 
