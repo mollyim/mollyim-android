@@ -477,7 +477,14 @@ fun NotificationsSettingsScreen(
     NotificationsSettingsState.Dialog.NotifyWhileLockedUnavailable -> {
       Dialogs.SimpleAlertDialog(
         title = "",
-        body = stringResource(R.string.NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush),
+        // MOLLY: UnifiedPush is not offered on linked devices, so do not suggest it is merely unavailable there.
+        body = stringResource(
+          if (state.isLinkedDevice) {
+            R.string.NotificationsSettingsFragment__sorry_this_feature_is_unavailable_on_linked_devices
+          } else {
+            R.string.NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush
+          }
+        ),
         confirm = stringResource(android.R.string.ok),
         onConfirm = { onEvent(NotificationsSettingsEvent.DialogDismissed) },
         onDismissRequest = { onEvent(NotificationsSettingsEvent.DialogDismissed) }
