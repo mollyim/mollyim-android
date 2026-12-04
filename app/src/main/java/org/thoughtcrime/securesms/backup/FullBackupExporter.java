@@ -518,7 +518,7 @@ public class FullBackupExporter extends FullBackupBase {
     return count;
   }
 
-  private static long calculateVeryOldStreamLength(@NonNull AttachmentSecret attachmentSecret, @Nullable byte[] random, @NonNull String data) {
+  private static long calculateVeryOldStreamLength(@NonNull AttachmentSecret attachmentSecret, @Nullable byte[] random, @NonNull String data) throws IOException {
     long result = 0;
 
     try (InputStream inputStream = openAttachmentStream(attachmentSecret, random, data)) {
@@ -529,10 +529,8 @@ public class FullBackupExporter extends FullBackupBase {
         result += read;
       }
     } catch (FileNotFoundException e) {
+      // MOLLY: A missing file is tolerated elsewhere in this class, so treat it the same way here.
       Log.w(TAG, "Missing attachment for size calculation", e);
-      return 0;
-    } catch (IOException e) {
-      Log.w(TAG, "Failed to determine stream length", e);
       return 0;
     }
 
