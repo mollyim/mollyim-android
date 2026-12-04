@@ -175,7 +175,7 @@ osmdroid-android = "org.osmdroid:osmdroid-android:6.1.20"
 libsignal-client = { module = "im.molly:libsignal-client", version.ref = "libsignal-client" }
 libsignal-android = { module = "im.molly:libsignal-android", version.ref = "libsignal-client" }
 protobuf-gradle-plugin = { module = "com.google.protobuf:protobuf-gradle-plugin", version.ref = "protobuf-gradle-plugin" }
-signal-aesgcmprovider = "org.signal:aesgcmprovider:0.0.4"
+signal-aesgcmprovider = "im.molly:aesgcmprovider:0.0.4-1"
 signal-ringrtc = "im.molly:ringrtc-android:2.75.0-1"
 
 # Third Party

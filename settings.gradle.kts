@@ -35,15 +35,9 @@ dependencyResolutionManagement {
       }
     }
     maven {
-      url = uri("https://raw.githubusercontent.com/signalapp/maven/master/sqlcipher/release/")
+      url = uri(rootDir.resolve("prebuilts/libaesgcm"))
       content {
-        includeModule("org.signal", "sqlcipher-android")
-      }
-    }
-    maven {
-      url = uri("https://raw.githubusercontent.com/signalapp/maven/master/aesgcmprovider/release/")
-      content {
-        includeModule("org.signal", "aesgcmprovider")
+        includeModule("im.molly", "aesgcmprovider")
       }
     }
     maven("https://maven-central.storage.googleapis.com/maven2")
