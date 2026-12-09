@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.contract.ActivityResultContract;
 import androidx.annotation.NonNull;
+import org.signal.core.util.WebViewProxyGate;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -80,7 +81,13 @@ public class RecaptchaProofActivity extends PassphraseRequiredActivity {
     });
 
     SignalStore.misc().setCaptchaLastViewedAt(System.currentTimeMillis());
-    webView.loadUrl(BuildConfig.RECAPTCHA_PROOF_URL);
+    WebViewProxyGate.loadWhenReady(webView, BuildConfig.RECAPTCHA_PROOF_URL);
+  }
+
+  @Override
+  protected void onDestroy() {
+    WebViewProxyGate.remove(findViewById(R.id.recaptcha_webview));
+    super.onDestroy();
   }
 
   @Override
