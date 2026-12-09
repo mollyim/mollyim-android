@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.signal.core.ui.compose.AllDevicePreviews
 import org.signal.core.ui.compose.Previews
+import org.signal.core.util.WebViewProxyGate
 import org.signal.registration.R
 import org.signal.registration.test.TestTags
 
@@ -100,10 +101,11 @@ fun CaptchaScreen(
               }
             }
 
-            loadUrl(state.captchaUrl)
+            WebViewProxyGate.loadWhenReady(this, state.captchaUrl)
           }
         },
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
+        onRelease = { WebViewProxyGate.remove(it) }
       )
 
       when (loadState) {

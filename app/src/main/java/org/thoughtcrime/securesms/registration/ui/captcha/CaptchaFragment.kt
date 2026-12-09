@@ -12,6 +12,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.navigation.fragment.findNavController
 import org.signal.core.ui.logging.LoggingFragment
+import org.signal.core.util.WebViewProxyGate
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.ViewBinderDelegate
@@ -42,7 +43,12 @@ abstract class CaptchaFragment : LoggingFragment(R.layout.fragment_registration_
         return false
       }
     }
-    binding.registrationCaptchaWebView.loadUrl(BuildConfig.SIGNAL_CAPTCHA_URL)
+    WebViewProxyGate.loadWhenReady(binding.registrationCaptchaWebView, BuildConfig.SIGNAL_CAPTCHA_URL)
+  }
+
+  override fun onDestroyView() {
+    WebViewProxyGate.remove(binding.registrationCaptchaWebView)
+    super.onDestroyView()
   }
 
   abstract fun handleCaptchaToken(token: String)
