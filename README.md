@@ -69,7 +69,7 @@ Here's how some key features work in different versions of the app:
 
 | Feature                           | Molly                | Signal               |
 | --------------------------------- | -------------------- | -------------------- |
-| Push notifications <sup>(1)</sup> | ✔ [Open-Source](https://github.com/mollyim/mollyim-android/issues/637) FCM implementation ✔ WebSocket<br>✔ UnifiedPush | ⚠ FCM<br>✔ WebSocket |
+| Push notifications <sup>(1)</sup> | ✔ [Open-Source](https://github.com/mollyim/mollyim-android/issues/637) FCM implementation<br>✔ WebSocket<br>✔ UnifiedPush | ⚠ FCM<br>✔ WebSocket |
 | Location sharing                 | ✔ OpenStreetMap  | ⚠ Google Maps        |
 
 <sup>(1)</sup> You might need to turn off system-level battery restrictions for the app to receive messages when the app isn't open.
